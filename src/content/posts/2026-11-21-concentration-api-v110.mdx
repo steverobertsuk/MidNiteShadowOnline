@@ -1,7 +1,7 @@
 ---
 title: 'Concentration v1.1.0'
-summary: 'Concentration v1.1.0 says when concentration ends and on which spell, switches spells, fixes players’ Roll buttons and unlinked tokens, and adds Help and Command Deck handouts and 24 languages.'
-date: 2026-11-02T12:45:00Z
+summary: 'Concentration v1.1.0 says when concentration ends and on which spell, switches spells, fixes players’ Roll buttons and unlinked tokens, calls for saves on damage from other mods such as AlterBars, and adds Help and Command Deck handouts and 24 languages.'
+date: 2026-11-21T14:00:00Z
 category: 'Concentration'
 tags: ['Roll20 API Mod', 'Feature Release']
 hero: '../../assets/images/mods/mod-concentration-cover.jpg'
@@ -24,6 +24,7 @@ Concentration v1.1.0 started with the new how-to video. When concentration ended
 - A failed save on one goblin no longer takes the marker off every token made from the same sheet. Unlinked tokens now concentrate on their own.
 - Send Reminder To `character` whispered to the first word of the token's name. Whispers now go to the character by its full name, with a copy to the GM.
 - 5e OGL spell cards that list `charname` before `name` no longer give the caster's name as the spell.
+- Damage dealt by other mods, such as AlterBars, called for no save, because Roll20 raises no event when a mod changes a token bar. Concentration now checks the hit points of everyone concentrating shortly after each mod command, and when a linked hit point attribute changes. Thank you to Ed W. for reporting it on the Roll20 forum.
 
 ### Added
 
