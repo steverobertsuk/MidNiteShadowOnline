@@ -15,7 +15,7 @@ versions:
   - label: 'Direct Download'
     version: 'v1.1.0'
     url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/concentration-v1.1.0/Concentration_v1.1.0.zip'
-lastUpdated: 2026-11-02
+lastUpdated: 2026-11-21
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -98,7 +98,7 @@ Naming a different spell switches to it, as casting a new concentration spell do
 
 ### Concentration Saves
 
-Change a token's hit points in its bar bubble, and a Constitution save is rolled at DC 10 or half the damage, whichever is higher, up to DC 30. A failed save ends concentration, and so does dropping to 0 hit points.
+Change a token's hit points in its bar bubble, or deal damage with another mod such as AlterBars, and a Constitution save is rolled at DC 10 or half the damage, whichever is higher, up to DC 30. A failed save ends concentration, and so does dropping to 0 hit points.
 
 Turn **Auto Roll Save** off, and the reminder has **Roll** and **Advantage** buttons instead, which the GM or the token's players can press. The **Advantage Menu** gives a character advantage on saves, as the War Caster feat does.
 
@@ -132,6 +132,7 @@ Other mods can send `!concentration` commands, and can read and change concentra
 
 - **End messages**: ending concentration now always says so, and on which spell. Before, it posted nothing, so the earlier "is now concentrating on…" was left as the last line.
 - **Spell switching**, and an **End at 0 HP** setting.
+- **Damage from other mods**, such as AlterBars, now calls for a save within 2 seconds of their command.
 - **Players' Roll buttons** roll the save, instead of starting or ending concentration on whatever the player had selected.
 - **Unlinked tokens** concentrate on their own, so one goblin's failed save no longer ends it for the whole pack.
 - **The One-Click settings** now apply, and changing the HP Bar no longer needs a restart.
@@ -147,7 +148,7 @@ The full list is in the changelog.
 
 Concentration works in Jumpgate games and has been tested with the D&D 5e 2014 and D&D 2024 sheets. D&D 2024 spell detection may need the Experimental API server; Debug Mode explains what was detected.
 
-Only changes made in Roll20 itself, such as the bar bubbles, are seen. Changes other mods make through the API raise no events.
+Roll20 raises no event when another mod changes a token bar, so Concentration checks the hit points of everyone concentrating shortly after each mod command. Damage from mods such as AlterBars is noticed within 2 seconds. AlterBars itself cannot change a D&D 2024 token whose bar is linked to the sheet's hit points.
 
 Concentration has no dependencies.
 
