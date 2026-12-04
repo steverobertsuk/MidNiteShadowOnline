@@ -219,10 +219,15 @@ pre {
 .nav-links a[aria-current='page']:not(.button)::after {
   width: 100%;
 }
+/* Font Awesome replaces the <i> with an <svg>, so style both. */
 .nav-links a i,
 .nav-toggle i,
 .mobile-nav-close i,
-.mobile-nav-links a i {
+.mobile-nav-links a i,
+.nav-links a svg,
+.nav-toggle svg,
+.mobile-nav-close svg,
+.mobile-nav-links a svg {
   display: inline-block;
   width: 1em;
   height: 1em;
@@ -260,10 +265,12 @@ pre {
   transform: translateY(-1px);
   color: var(--white);
 }
-.button i {
+.button i,
+.button svg {
   transition: transform 0.2s ease;
 }
-.button:hover i {
+.button:hover i,
+.button:hover svg {
   transform: translateX(1px);
 }
 .tag {
@@ -271,7 +278,8 @@ pre {
   gap: 6px;
   font-size: 0.78rem;
 }
-.tag i {
+.tag i,
+.tag svg {
   font-size: 0.68rem;
   color: rgba(230, 223, 255, 0.85);
 }
@@ -486,7 +494,8 @@ h3 {
   gap: 8px;
   margin-bottom: 18px;
 }
-.tag-cta i {
+.tag-cta i,
+.tag-cta svg {
   font-size: 0.72rem;
   color: rgba(230, 223, 255, 0.85);
 }
@@ -578,7 +587,8 @@ h3 {
     box-shadow 0.18s ease,
     background 0.18s ease;
 }
-.post-card .button.read-more-cta i {
+.post-card .button.read-more-cta i,
+.post-card .button.read-more-cta svg {
   font-size: 0.85rem;
   transition: transform 0.18s ease;
 }
@@ -590,7 +600,8 @@ h3 {
     inset 0 1px 0 rgba(230, 223, 255, 0.26),
     0 12px 26px rgba(5, 7, 15, 0.42);
 }
-.post-card .button.read-more-cta:hover i {
+.post-card .button.read-more-cta:hover i,
+.post-card .button.read-more-cta:hover svg {
   transform: translateX(2px);
 }
 .post-card .meta a.tag,
@@ -627,7 +638,8 @@ h3 {
   background: rgba(179, 136, 255, 0.1);
   color: var(--arcane-silver);
 }
-.tag-cta i {
+.tag-cta i,
+.tag-cta svg {
   font-size: 0.72rem;
   color: rgba(230, 223, 255, 0.85);
 }
@@ -812,7 +824,8 @@ h3 {
   font-weight: 800;
   text-shadow: 0 0 10px rgba(179, 136, 255, 0.18);
 }
-.post-details-label:not(.post-details-label-inline) i {
+.post-details-label:not(.post-details-label-inline) i,
+.post-details-label:not(.post-details-label-inline) svg {
   color: var(--violet);
   width: 14px;
   text-align: center;
@@ -828,7 +841,8 @@ h3 {
   font-weight: 800;
   text-shadow: 0 0 10px rgba(179, 136, 255, 0.18);
 }
-.post-details-label-inline i {
+.post-details-label-inline i,
+.post-details-label-inline svg {
   color: var(--violet);
   width: 14px;
   text-align: center;
@@ -1272,7 +1286,8 @@ h6 a:hover {
   color: var(--violet);
   background: rgba(179, 136, 255, 0.1);
 }
-.mobile-nav-links a i {
+.mobile-nav-links a i,
+.mobile-nav-links a svg {
   color: var(--violet);
   width: 16px;
   text-align: center;
