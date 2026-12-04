@@ -1,5 +1,5 @@
 ---
-import { getIframeLoadingPolicy, type IframePriorityTier } from '../lib/mediaPriority';
+import { getImageLoadingPolicy, type IframePriorityTier } from '../lib/mediaPriority';
 
 interface Props {
   /** The 11-character YouTube video ID. */
@@ -11,19 +11,51 @@ interface Props {
 }
 
 const { id, title, priority = 'embed' } = Astro.props;
-const loadingPolicy = getIframeLoadingPolicy(priority);
-const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`;
+const posterLoading = getImageLoadingPolicy(priority === 'hero' ? 'hero' : 'card');
+const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+const embedUrl = `https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+const posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
 ---
 
-<div class="video-embed">
-  <iframe
-    src={src}
-    title={title}
-    {...loadingPolicy}
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen></iframe>
-</div>
-<p>
-  <a href={`https://www.youtube.com/watch?v=${encodeURIComponent(id)}`}>Watch on YouTube</a>
+<figure class="video-embed" data-embed-src={embedUrl} data-embed-title={title}>
+  <button class="video-embed-play" type="button">
+    <img class="video-embed-poster" src={posterUrl} alt="" {...posterLoading} />
+    {/* Inline play glyph: the site's Font Awesome kit is subset and lacks fa-circle-play. */}
+    <svg viewBox="0 0 512 512" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+      <path
+        fill-rule="evenodd"
+        d="M16 256a240 240 0 1 0 480 0 240 240 0 1 0-480 0Zm192-96 160 96-160 96V160Z"></path>
+    </svg>
+    <span class="video-embed-label">Play “{title}”</span>
+    <span class="video-embed-note">Plays from YouTube, which may set its own cookies.</span>
+  </button>
+</figure>
+<p class="video-embed-link">
+  <a href={watchUrl}>Watch on YouTube</a>
 </p>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('.video-embed')) {
+    const button = figure.querySelector('button');
+    const poster = figure.querySelector<HTMLImageElement>('.video-embed-poster');
+    poster?.addEventListener(
+      'error',
+      () => {
+        // Not every video has a maxresdefault thumbnail; hqdefault always exists.
+        poster.src = poster.src.replace('maxresdefault', 'hqdefault');
+      },
+      { once: true }
+    );
+    button?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = figure.dataset.embedSrc ?? '';
+      iframe.title = figure.dataset.embedTitle ?? '';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allowFullscreen = true;
+      button.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+</script>
