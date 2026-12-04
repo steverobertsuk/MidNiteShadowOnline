@@ -1,0 +1,60 @@
+---
+title: 'How I Built STO Info 1.5 - Engineering Video'
+summary: 'A two-minute video on the engineering behind STO Info 1.5: TypeScript end to end, every upload quarantined and virus-scanned by its own microservice, 100% test coverage, zero SonarCloud issues and a fully automated release pipeline.'
+date: 2026-12-04
+category: 'STO Info'
+tags: ['Star Trek Online', 'Announcement']
+heroForeground: '../../assets/images/sto-info-icon.webp'
+heroAlt: 'The STO Info logo, featuring a Star Trek delta with a stylized design and an information icon.'
+---
+
+import YouTube from '../../components/YouTube.astro';
+
+<YouTube id="A5QW71cmnnM" title="Engineering STO Info 1.5" priority="hero" />
+
+The other STO Info 1.5 videos show what is new on the site. This one is about how it is built.
+
+I designed, built and run STO Info, a free companion site for Star Trek Online players, and [version 1.5](/posts/sto-info-version-1-5-1-release/) is its biggest release yet. In two minutes, this video goes under the bonnet of the parts you never see.
+
+## What the video covers
+
+### Architecture
+
+STO Info is TypeScript end to end: an Angular front end, a NestJS API on Node 24, PostgreSQL 18, and Socket.IO for live Fleet chat.
+
+Every upload is held in quarantine and queued through Redis and BullMQ to a separate scan microservice running ClamAV. Only clean files reach Cloudflare's signed URLs.
+
+### What's new in 1.5
+
+[Fleet Communities](/posts/sto-info-introducing-fleet-communities/) brings Fleets and Armadas with four roles, recruitment, and rosters imported straight from the game, along with real-time chat in channels, with moderation and reporting built in.
+
+### Quality and security
+
+- The repositories are public, with live badges for OpenSSF, CodeQL, fuzzing and OWASP ZAP.
+- The code has 100% test coverage, and Stryker mutation testing proves those tests catch real faults.
+- SonarCloud passes all three services, with zero issues, zero duplication and every security hotspot reviewed.
+
+### Built and shipped
+
+Each change is signed off under the DCO, then linted, tested, scanned, mutation tested and checked end to end, before it is versioned, tagged and deployed. That is more than 260,000 lines of code across three services, with no technical debt.
+
+Even the video itself was recorded with Playwright and put together by a TypeScript pipeline.
+
+## Chapters
+
+- [0:00](https://www.youtube.com/watch?v=A5QW71cmnnM&t=0s) Introduction
+- [0:12](https://www.youtube.com/watch?v=A5QW71cmnnM&t=12s) Architecture
+- [0:40](https://www.youtube.com/watch?v=A5QW71cmnnM&t=40s) What's new in 1.5
+- [0:58](https://www.youtube.com/watch?v=A5QW71cmnnM&t=58s) Quality and security
+- [1:26](https://www.youtube.com/watch?v=A5QW71cmnnM&t=86s) Built and shipped
+- [1:48](https://www.youtube.com/watch?v=A5QW71cmnnM&t=108s) Explore
+
+## Links
+
+- ➡️ [**STO Info Project Page**](/projects/sto-info/)
+- [STO Info 1.5 release post](/posts/sto-info-version-1-5-1-release/)
+- [STO Info on GitHub](https://github.com/sto-info-app)
+
+---
+
+🌐 You can check it out here: [https://startrekonline.info](https://startrekonline.info)
