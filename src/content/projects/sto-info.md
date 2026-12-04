@@ -1,6 +1,6 @@
 ---
 title: 'STO Info'
-summary: 'A free community app for Star Trek Online players, combining account and character tracking with a growing roadmap for fleet management.'
+summary: 'A free community app for Star Trek Online players, combining account and character tracking with Fleet Communities, Storytime and Custom Tracking.'
 category: 'Star Trek Online'
 status: ''
 heroForeground: '../../assets/images/sto-info-icon.webp'
@@ -27,7 +27,7 @@ The Star Trek Online Info Portal was born from my need to track my characters an
 
 My solution was to create the Star Trek Online Info Portal.
 
-The plan is for this companion app to help you track player STO accounts, characters, fleets, reputations, duty officers, statistics, and, eventually, a lot more.
+This companion app helps you track your STO accounts, characters, reputations, progress and statistics, run your fleet through Fleet Communities, and, eventually, a lot more.
 
 This app will also provide players with a way to track their progress in Star Trek Online, share their data with friends, and help them plan their next steps. Additionally, it will include feature updates that enhance gameplay and user engagement. Stay tuned for exciting new functionalities in future updates!
 
