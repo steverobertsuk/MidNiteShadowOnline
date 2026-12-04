@@ -17,33 +17,34 @@
     "release:major": "npm version major --no-git-tag-version"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@astrojs/cloudflare": "^14.3.3",
-    "@astrojs/mdx": "^8.0.2",
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/cinzel": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/raleway": "^5.3.0",
     "@fontsource/marcellus-sc": "^5.3.0",
     "@resvg/resvg-wasm": "^2.6.2",
-    "astro": "^7.3.5",
-    "satori": "^0.33.4",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
     "typescript": "^6.0.3"
   },
   "overrides": {
     "yaml-language-server": {
       "yaml": "^2.9.0"
     },
-    "fflate": "^0.7.5"
+    "fflate": "^0.7.5",
+    "ws": "^8.22.3"
   },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^0.14.1",
-    "sharp": "^0.35.4"
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6"
   }
 }
