@@ -10,9 +10,12 @@ versions:
     version: 'v1.2.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.2.0'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/ConditionTracker/1.2.0'
-lastUpdated: 2026-10-05
+    version: 'v1.3.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.3.0/ConditionTracker'
+  - label: 'Direct Download'
+    version: 'v1.3.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.3.0/ConditionTracker_v1.3.0.zip'
+lastUpdated: 2026-12-07
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -30,7 +33,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/3/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/Roll20/roll20-api-scripts/blob/master/ConditionTracker/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ConditionTracker-v1.3.0/ConditionTracker/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:ConditionTracker'
 links:
@@ -169,6 +172,12 @@ The built-in classification system automatically identifies:
 
 This helps keep menus clean and reduces accidental application of conditions to scenery, spell templates, and utility tokens.
 
+### Works with Other Mods
+
+Other Mods can add and remove conditions too. A trap from It's a Trap!, a TaskAutomation task or a ScriptCards card can leave a creature Poisoned or Restrained, and the condition is announced in chat and gets its Turn Tracker row and marker, just as if the GM had applied it.
+
+Each Mod tags its conditions with its own reference, so it can remove them again later. The **For Mod Authors** section of the Help handout explains how.
+
 ### Available in 24 Languages
 
 Condition Tracker is available in 24 languages.
@@ -176,6 +185,18 @@ Condition Tracker is available in 24 languages.
 Chat messages, menus, help content, handouts, and configuration screens are translated, allowing Game Masters and players worldwide to use the mod in their preferred language.
 
 Right-to-left language support is also included for Hebrew.
+
+---
+
+## What's New in Version 1.3.0
+
+Version 1.3.0 adds an API for other Mods. Nothing changes in how you use the Mod yourself.
+
+- **`ConditionTracker.apply`, `remove` and `getConditions`** let a trap, a task or a card add, remove and look up conditions. Before, a Mod could not: the chat command only accepts GMs.
+- **Conditions added by a Mod** are announced in chat and get their Turn Tracker row and marker, as if the GM had applied them.
+- **References**: each condition keeps the calling Mod's `reference` and `origin`, so the Mod can remove its own conditions.
+- **`ConditionTracker.addCondition`** is the same as `apply`, for It's a Trap! 4.0.
+- **A For Mod Authors section** in the Help handout, in every language.
 
 ---
 
