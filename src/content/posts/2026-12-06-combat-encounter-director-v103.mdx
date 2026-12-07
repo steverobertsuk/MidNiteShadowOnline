@@ -1,0 +1,51 @@
+---
+title: 'Combat Encounter Director v1.0.3'
+summary: 'Combat Encounter Director v1.0.3 works with the Blood and Honor Mod: resetting a page, resetting everything or loading a saved encounter can now clear the blood left on the map, so a fight starts again on a clean floor.'
+date: 2026-12-06T20:00:00Z
+category: 'Combat Encounter Director'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-combatencounterdirector-cover.jpg'
+heroAlt: 'Combat Encounter Director mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Combat Encounter Director v1.0.3 works with the [Blood and Honor](https://midniteshadow.online/projects/roll20-mods/blood-and-honor/) Mod (1.0 or later), which leaves blood on the map as tokens are wounded. When you reset a fight or load a saved encounter, CED can now clear that blood too, so the fight starts again on a clean floor.
+
+Nothing changes for games without Blood and Honor: the new setting and buttons only appear when it is installed.
+
+## Change Log
+
+### Added
+
+- **Clearing Blood and Honor's blood.** `!ced reset page`, `!ced reset all` and `!ced encounter load` can now clear the blood as well. `!ced reset selected` leaves blood alone. Loading an encounter clears the page it was saved on.
+- **A Clear blood setting**, also a One-Click option:
+  - _ask_ (the default) adds a **Clear blood** button, with the count, to the reset and load cards;
+  - _always_ clears the blood and reports how much was removed;
+  - _off_ leaves it where it is.
+- **`!ced blood clear page`** and **`!ced blood clear all`** clear the blood directly, and Reset & Recovery in the Command Deck has a new **Clear blood** button.
+- Automated tests (`npm test`) for the above.
+
+You can choose the setting by typing it, for example:
+
+```
+!ced config clear-blood always
+```
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.0.3; until then One-Click installs v1.0.1).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.0.3/CombatEncounterDirector)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.0.3/CombatEncounterDirector_v1.0.3.zip).
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Combat Encounter Director Project Page**](https://midniteshadow.online/projects/roll20-mods/combat-encounter-director/)
+
+Feedback and suggestions are always welcome. I hope Combat Encounter Director helps you spend less time on admin and more time on the story unfolding at your table.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
