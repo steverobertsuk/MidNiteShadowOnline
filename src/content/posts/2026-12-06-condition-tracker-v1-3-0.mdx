@@ -1,0 +1,51 @@
+---
+title: 'Condition Tracker v1.3.0 Released'
+summary: "Condition Tracker v1.3.0 adds an API for other Mods, so a trap from It's a Trap!, a TaskAutomation task or a ScriptCards card can add and remove conditions, with the same announcement, Turn Tracker row and marker as the GM's own."
+date: 2026-12-06T21:00:00Z
+category: 'Condition Tracker'
+tags: ['Roll20 API Mod', 'Feature Release']
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Condition Tracker v1.3.0 lets other Mods add and remove conditions. Before, a Mod could not: the chat command only accepts GMs. Now a poison needle trap from It's a Trap! can leave its victim Poisoned for three rounds, and the condition is announced in chat and gets its Turn Tracker row and marker, just as if the GM had applied it. Nothing changes in how you use the Mod yourself.
+
+## Change Log
+
+### Added
+
+- **An API for other Mods.** `ConditionTracker.apply`, `remove` and `getConditions` let a trap, a task or a card add, remove and look up conditions.
+- **References.** Each condition keeps the `reference` and `origin` the calling Mod gave it, so that Mod can later remove its own conditions with `remove({ reference })`.
+- `ConditionTracker.addCondition` is the same as `apply`, for It's a Trap! 4.0.
+- A **For Mod Authors** section in the Help handout, in every language.
+
+For Mod authors, adding and removing a condition looks like this:
+
+```js
+ConditionTracker.apply({
+  sourceId: trapToken.id,
+  targetId: victim.id,
+  condition: 'Poisoned',
+  duration: '3 rounds',
+  reference: 'MyMod:42',
+  origin: 'MyMod',
+});
+
+ConditionTracker.remove({ reference: 'MyMod:42' });
+```
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.3.0; until then One-Click installs v1.2.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.3.0/ConditionTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.3.0/ConditionTracker_v1.3.0.zip).
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Condition Tracker Project Page**](https://midniteshadow.online/projects/roll20-mods/condition-tracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
