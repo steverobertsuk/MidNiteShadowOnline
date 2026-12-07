@@ -1,0 +1,136 @@
+---
+title: 'GMEyesOnly'
+summary: 'Menus for secret and super-secret rolls in any game system: saves, checks, skills and death saves, with DCs, reveals, group rolls, dice trays and trap triggers.'
+order: 19
+category: 'Dice and rolls'
+postCategory: 'gmeyesonly'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/GMEyesOnly-v1.0.0/GMEyesOnly'
+  - label: 'Direct Download'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/GMEyesOnly-v1.0.0/GMEyesOnly_v1.0.0.zip'
+lastUpdated: 2026-12-07
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Legacy'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/GMEyesOnly-v1.0.0/GMEyesOnly'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/GMEyesOnly-v1.0.0/GMEyesOnly/CHANGELOG.md'
+indexMedia: '../../assets/images/mods/mod-gmeyesonly-cover.jpg'
+indexMediaAlt: 'GMEyesOnly mod cover image'
+hero: '../../assets/images/mods/mod-gmeyesonly-hero.jpg'
+heroAlt: 'GMEyesOnly mod hero image'
+---
+
+## GMEyesOnly Overview
+
+Roll20 has Secret Rolls (`/sr`) and Super-Secret Rolls (`/ssr`), but no character sheet has buttons for them. A secret Stealth or Perception roll means typing the command and looking up the modifier by hand, in the middle of the game.
+
+GMEyesOnly gives the GM and players menus for them instead. Pick a save, ability check, skill or death save, and the modifier is read from the sheet, so nobody types attribute names. The GM sees pass or fail against a DC, can reveal any roll when the moment comes, and keeps every secret roll in a log.
+
+GMEyesOnly is organised by tool, so more GM-only tools can be added later. Secret Rolls is the first.
+
+---
+
+## Key Features
+
+### Secret Rolls From a Menu
+
+Select a token and type `!eyesonly`. Click **Roll for selected**, a kind of roll (Saves, Ability checks, Skills …), the roll, and the options: **Normal**, **Advantage**, **Disadvantage** or an extra modifier, as a **Secret** or **Super-secret** roll. Typed commands work too:
+
+```
+!eyesonly roll skill stealth --dc 15 --ssr
+```
+
+Every roll goes out as a real `/sr` or `/ssr`, so the GM sees **Roll20's own secret card**. When there's a DC, one short line under it adds the DC, success or failure, and a **Reveal** button. A plain secret roll with no DC gets Roll20's card alone.
+
+### Rolls for Any Game System
+
+| System                       | Rolls                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| D&D 5e, 2014 and 2024 sheets | Saves, ability checks, 18 skills, passive scores, death saves, initiative and concentration; NPC stat blocks too |
+| Pathfinder 2e (Roll20 sheet) | Fortitude, Reflex, Will, Perception, 16 skills and every Lore row, flat checks and recovery checks               |
+| Generic (any game)           | d20 + modifier, d100 under a target, 2d6 + modifier, 3d6 under a target, X in 6                                  |
+
+On **Auto**, the system follows each character's sheet. Outcomes follow the system: a total against the DC for D&D, and four degrees of success for Pathfinder 2e.
+
+### Players
+
+Players type `!eyesonly` and roll for the characters they control. They see just what Roll20 shows them: "You have sent a secret roll to the GM" for a secret roll, and nothing at all for a super-secret one. Super-secret rolls stay with the GM unless a setting allows them, and only the GM is ever asked for a DC.
+
+### Reveal and the Log
+
+**Reveal** shows a roll to its player, or to everyone, when the moment comes, with the DC and outcome if you like. The GM-only **Secret Rolls Log** handout keeps every secret roll, with a Reveal button for those not yet revealed. Rolls typed by hand, or made with Roll20's Dice Roller, are logged too.
+
+### Group Rolls
+
+The GM-only **Party** handout lists every player character with a tick box. Tick who takes part, click a roll, and one group card shows each total, pass or fail, and how many passed. Reveal each row, to each player (each sees only their own roll) or to all.
+
+### Death Saves
+
+Death saves are counted and ticked on the sheet, so DeathTracker and HealthColors count them as usual, or kept on the GM's card only. With **DeathTracker**, the GM is offered a secret or super-secret death save when a player character starts dying, and **Death saves** in the menu rolls for everyone dying.
+
+### Dice Trays
+
+Two handouts laid out like Roll20's Dice Roller. Roll20's own roller has no super-secret tab, so the **Super-Secret Dice Tray** is the GM's: one click rolls any dice, and only the GM ever knows. Players get the **Secret Dice Tray** in their Journal when the GM allows it.
+
+### Trap Triggers
+
+Select a token (a hidden one on the GM layer works well) and type:
+
+```
+!eyesonly trigger set save dex --dc 13
+```
+
+When a character's token stops on it, GMEyesOnly rolls a super-secret save for them and whispers the GM the trigger, the DC and the outcome. Each character rolls once, or set the trigger to fire only for the first one in, or every time. Moves made with TokenMod are seen.
+
+### Legacy Client Games
+
+Roll20's secret cards only show in games on its new client. `!eyesonly check` finds out with a tiny secret roll from the GM's own browser. In a game still on the Legacy client, GMEyesOnly sends its own cards instead, so the GM still sees every roll.
+
+### Available in 24 Languages
+
+The menus, cards and handouts are available in 24 languages, chosen on the settings card.
+
+### Works With Other Mods
+
+None of these is needed: each is used when it's found.
+
+- **DeathTracker 1.0**: death save prompts for the dying, death saves for everyone dying, and results counted at once.
+- **HealthColors 2.5**: death saves ticked on the sheet are counted as usual.
+- **TokenMod**: trap triggers see the moves it makes.
+- **Customizable Roll Listener**: it sees secret rolls like any roll, so a listener that answers in public could give one away.
+
+The API offers `GMEyesOnly.roll`, `onRoll`, `reveal`, `secretRollSupport` and `rolls` for other Mods.
+
+---
+
+## Compatibility
+
+GMEyesOnly works in Jumpgate games on Roll20's new client, where the GM sees Roll20's own secret cards, and in games on the Legacy client, where it sends its own. D&D 2024 sheets need Mod Script Sandbox 1.5 (or Experimental). It has no dependencies.
+
+Roll20 may still play its chat notification sound when a super-secret roll arrives, which can give a trap away at a table that can hear the GM's computer.
+
+---
+
+## Why Use It?
+
+Some rolls are better kept secret: the Stealth roll that might have failed, the Insight check on a lying merchant, the save against a trap nobody has noticed. GMEyesOnly makes them as quick as any other roll, for any game system, and leaves the reveal up to you.
