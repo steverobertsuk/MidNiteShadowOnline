@@ -1,0 +1,54 @@
+---
+title: 'GMEyesOnly v1.0.0'
+summary: 'GMEyesOnly v1.0.0 is a new Mod with menus for Roll20 secret and super-secret rolls in any game system: saves, checks, skills and death saves, with DCs, reveals, group rolls, dice trays, trap triggers and 24 languages.'
+date: 2026-12-07T06:00:00Z
+category: 'GMEyesOnly'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-gmeyesonly-cover.jpg'
+heroAlt: 'GMEyesOnly mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Roll20 has Secret Rolls (`/sr`) and Super-Secret Rolls (`/ssr`), but no character sheet has buttons for them. **GMEyesOnly** gives the GM and players menus for them: pick a save, ability check, skill or death save, and the modifier is read from the sheet, so nobody types attribute names. The GM sees pass or fail against a DC, can reveal any roll when the moment comes, and keeps every secret roll in a log.
+
+GMEyesOnly is a new Mod, organised by tool so that more GM-only tools can be added later. Secret Rolls is the first.
+
+## Change Log
+
+### Added
+
+- **Secret roll menus**: `!eyesonly`, then who rolls, the kind of roll, the roll, and the options: Normal, Advantage, Disadvantage or an extra modifier, as a secret or super-secret roll. Players roll for the characters they control.
+- **Roll20's own secret card** for every roll, a real `/sr` or `/ssr`, with one short GM line for what it can't show: the DC, success or failure, a group roll, a death save count, and **Reveal**.
+- **Game systems**: D&D 5e (2014 and 2024 sheets, NPC stat blocks included), Pathfinder 2e (with every Lore row, flat checks, recovery checks and four degrees of success) and generic dice for any other game.
+- **Group rolls** from the GM-only **Party** handout, with one group card showing each total, pass or fail and how many passed, and reveals per row, to each player or to all.
+- **Reveal** and **Re-roll** for any roll, and the GM-only **Secret Rolls Log** handout, including rolls typed by hand.
+- **Death saves** counted and ticked on the sheet, with **DeathTracker** prompts for the dying and death saves for everyone dying.
+- **Dice trays**: a **Super-Secret Dice Tray** for the GM and a **Secret Dice Tray** for players, when the GM allows it, laid out like Roll20's Dice Roller.
+- **Trap triggers**: a token that rolls a super-secret save for a character who stops on it, once per character, only for the first one in, or every time. Moves made with TokenMod are seen.
+- **Secret roll check**: Roll20's secret cards only show in games on its new client. `!eyesonly check` finds out, and in Legacy client games GMEyesOnly sends its own cards instead.
+- **GMEyesOnly - Help** and **GMEyesOnly - Command Deck** handouts with the GMEyesOnly icon in the Journal, a settings card, 24 languages, and an API for other Mods.
+
+```
+!eyesonly
+!eyesonly roll skill stealth --dc 15 --ssr
+!eyesonly party
+!eyesonly trigger set save dex --dc 13
+```
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/GMEyesOnly-v1.0.0/GMEyesOnly)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/GMEyesOnly-v1.0.0/GMEyesOnly_v1.0.0.zip).
+
+GMEyesOnly isn't in the Roll20 One-Click installer yet. Until it is, upload `GMEyesOnly.js` from the download to your game's Mod scripts. It works in games on Roll20's new client and the Legacy client, has no dependencies, and needs Mod Script Sandbox 1.5 for D&D 2024 sheets.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**GMEyesOnly Project Page**](https://midniteshadow.online/projects/roll20-mods/gmeyesonly/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
