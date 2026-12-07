@@ -10,12 +10,12 @@ versions:
     version: 'v1.0.1'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.2'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector-v1.0.2/CombatEncounterDirector'
+    version: 'v1.0.4'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.0.4/CombatEncounterDirector'
   - label: 'Direct Download'
-    version: 'v1.0.2'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector-v1.0.2/CombatEncounterDirector_v1.0.2.zip'
-lastUpdated: 2026-11-05
+    version: 'v1.0.4'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.0.4/CombatEncounterDirector_v1.0.4.zip'
+lastUpdated: 2026-12-07
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,7 +33,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/6/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CombatEncounterDirector-v1.0.2/CombatEncounterDirector/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CombatEncounterDirector_v1.0.4/CombatEncounterDirector/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Combat_Encounter_Director'
 links:
@@ -135,6 +135,18 @@ Every tracked modification retains its original values.
 
 Game Masters can safely experiment with scaling and adjustments knowing that tokens can be restored individually, across a page, or throughout the entire campaign.
 
+### Clearing Blood and Honor's Blood
+
+If you also use the [Blood and Honor](https://midniteshadow.online/projects/roll20-mods/blood-and-honor/) Mod, resetting a page, resetting everything or loading a saved encounter can clear the blood it left on the map, so a fight starts again on a clean floor.
+
+The **Clear blood** setting chooses whether CED asks first, always clears it, or leaves it alone. The setting and its buttons only appear when Blood and Honor is installed.
+
+### Commands from Other Mods
+
+Other Mods, such as It's a Trap!, TaskAutomation and ScriptCards, can run CED's token commands. A trap can reveal an ambush, or a task can bring in reinforcements, with no tokens selected.
+
+Every command that works on selected tokens also takes token IDs with `--ids`, such as `!ced reveal --ids id1,id2`. Settings, handouts and menus still only answer a GM, and players can't use any command.
+
 ### Status Reporting
 
 Generate a detailed encounter report directly into a Roll20 journal.
@@ -150,6 +162,21 @@ Menus, journals, chat output, and interface elements can all be displayed in the
 Choose the language with the **Language** button in the Config section of the Command Deck, or type `!ced config language <code>`, such as `!ced config language fr`.
 
 ---
+
+## What's New in Version 1.0.4
+
+Version 1.0.4 lets other Mods drive Combat Encounter Director:
+
+- **`--ids`**: every command that works on selected tokens also takes token IDs, in place of the selection.
+- **Commands from other Mods**: It's a Trap!, TaskAutomation, ScriptCards and other Mods can send the token commands (`scale`, `boss`, `reinforce`, `layer`, `hide`, `reveal`, `position`, `encounter`, `reset` and `blood`) with `--ids`. The replies go to the GM. Settings, handouts and menus still only answer a GM, and players still can't use any command.
+
+## What's New in Version 1.0.3
+
+Version 1.0.3 works with the Blood and Honor Mod (1.0 or later). Nothing changes for games without it.
+
+- **Reset and encounter load can clear the blood**: `!ced reset page`, `!ced reset all` and `!ced encounter load` can clear the blood Blood and Honor left on the map. `!ced reset selected` leaves it alone.
+- **A Clear blood setting** (`!ced config clear-blood ask|always|off`, also a One-Click option): _ask_ adds a **Clear blood** button with the count to the reset and load cards, _always_ clears it straight away, and _off_ leaves it.
+- **`!ced blood clear page`** and **`!ced blood clear all`**, and a **Clear blood** button in Reset & Recovery on the Command Deck.
 
 ## What's New in Version 1.0.2
 
