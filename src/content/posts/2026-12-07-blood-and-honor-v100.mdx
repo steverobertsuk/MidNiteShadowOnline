@@ -1,0 +1,73 @@
+---
+title: 'Blood and Honor v1.0.0'
+summary: 'Blood and Honor v1.0.0 is a full rewrite for Jumpgate of the 2015 Mod that leaves blood on the map: spatters, trails and pools, with images included, blood levels, colours, real clearing and 24 languages.'
+date: 2026-12-07T05:00:00Z
+category: 'Blood and Honor'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-bloodandhonor-cover.jpg'
+heroAlt: 'Blood and Honor mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+By the end of a fight, a Roll20 map looks exactly as it did at the start. **Blood and Honor** changes that: as tokens are wounded, it leaves a spatter when a hurt token is hit, a trail when it moves, and a pool when it drops to 0 hit points. No commands are needed, and nothing has to be edited.
+
+Version 1.0.0 is a full rewrite of John C.'s Blood and Honor 0.8 from 2015, patched by The Aaron in 0.8.1 and 0.8.2, which was taken out of the Roll20 script library in 2019. The old script needed image addresses pasted into it before any blood appeared. Version 1.0 works as soon as it's installed.
+
+## Change Log
+
+### Fixed
+
+- No blood appeared until image addresses were pasted into the script. Six spatter images and three pool images are now included.
+- Hit points were only read from bar 3. The bar is now a setting, and on Auto it follows DeathTracker or HealthColors.
+- An empty bar, or one that didn't hold a number, could bleed or pool. Such bars are now left alone.
+- A token already at 0 laid another pool each time its bar changed. A pool is laid once for each fall to 0.
+- A trail was one drop where the token stopped, with a pause shared by every token. Drops now follow the path the token took, waypoints included, and each token has its own pause.
+- Blood was always sized for a 70-pixel token. Sizes now follow the token and the page's grid.
+- `bloodcolor_purple`, `bloodcolor_blue` and `bloodcolor_orange` gave blue, cyan and yellow. Each name now gives its own colour.
+- `!clearblood` moved the blood to the top-left corner for the GM to delete by hand. `!blood clear` removes it.
+- Any player could clear the blood unless the script was edited. Players now can't unless the GM allows it.
+- Hit points changed by other Mods were missed. TokenMod and SmartAoE are seen at once, and bars set quietly by Mods such as AlterBars are looked at again after each Mod command.
+
+### Added
+
+- One command, `!blood`, with a chat menu and cards for settings, levels, amounts, images and status.
+- **Blood levels** by share of maximum hit points (50% light, 30% moderate, 10% heavy, pool at 0), one to five of them, and **amounts** that say what light, moderate and heavy mean.
+- **Who bleeds**: everyone, players, NPCs or chosen tokens, with bleed and colour rules kept for each character.
+- Eight named blood colours and any hex colour, as a default and for each character.
+- Every mark is turned to a random angle, and each of the nine images can be replaced with your own, switched off, or added to.
+- Clearing by page, around the selected tokens or everywhere; undo for the last hit or move; a cap for each page; an optional lifetime; pages switched off one at a time.
+- `!blood spatter`, `pool` and `trail` lay blood by hand, and `!blood front` brings blood back in front of a map image laid after it.
+- **DeathTracker 1.0**: the same hit point bar, the first level can follow its Bloodied threshold, and the pool can wait until a token is dead. **Combat Encounter Director 1.0.3** can clear the blood on reset.
+- **Blood and Honor - Help** and **Blood and Honor - Command Deck** handouts with the Blood and Honor icon in the Journal, a start-up message, One-Click options for every setting, 24 languages, and an API for other Mods.
+
+```
+!blood
+!blood clear
+!blood set colour green
+!blood level 1 60 light
+```
+
+### Changed
+
+- **Breaking:** `!clearblood` is replaced by `!blood clear`. Blood left by 0.8 is removed with `!blood clear all --sweep`.
+- The chance of blood is set by the amounts, in place of 0.8's share of hit points missing.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/BloodAndHonor-v1.0.0/Blood-and-Honor)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/BloodAndHonor-v1.0.0/BloodAndHonor_v1.0.0.zip).
+
+Blood and Honor isn't in the Roll20 One-Click installer yet. Until it is, upload `BloodAndHonor.js` from the download to your game's Mod scripts. If 0.8 is installed, replace it rather than running both. Blood and Honor works in Jumpgate games and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Blood and Honor Project Page**](https://midniteshadow.online/projects/roll20-mods/blood-and-honor/)
+
+Thank you to John C. for creating Blood and Honor, and to The Aaron for keeping it running.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
