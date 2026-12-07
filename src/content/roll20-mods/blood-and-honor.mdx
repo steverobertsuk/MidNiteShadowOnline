@@ -1,0 +1,144 @@
+---
+title: 'Blood and Honor'
+summary: 'Leaves blood on the map as the fight goes on: a spatter when a wounded token is hit, a trail when it moves, and a pool when it drops to 0 hit points.'
+order: 18
+category: 'Visual feedback'
+postCategory: 'blood-and-honor'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/BloodAndHonor-v1.0.0/Blood-and-Honor'
+  - label: 'Direct Download'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/BloodAndHonor-v1.0.0/BloodAndHonor_v1.0.0.zip'
+lastUpdated: 2026-12-07
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+  - name: 'John C.'
+    url: 'https://app.roll20.net/users/242509'
+  - name: 'The Aaron'
+    url: 'https://app.roll20.net/users/104025/the-aaron'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/BloodAndHonor-v1.0.0/Blood-and-Honor'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/BloodAndHonor-v1.0.0/Blood-and-Honor/CHANGELOG.md'
+links:
+  - label: 'Original Blood and Honor by John C.'
+    url: 'https://gist.github.com/097dac3e427ec50f32c9'
+  - label: 'Original Blood and Honor forum thread'
+    url: 'https://app.roll20.net/forum/post/1477230'
+indexMedia: '../../assets/images/mods/mod-bloodandhonor-cover.jpg'
+indexMediaAlt: 'Blood and Honor mod cover image'
+hero: '../../assets/images/mods/mod-bloodandhonor-hero.jpg'
+heroAlt: 'Blood and Honor mod hero image'
+---
+
+## Blood and Honor Overview
+
+By the end of a fight, a Roll20 map looks exactly as it did at the start. Nothing shows where the ogre fell, which way the wounded goblin ran, or how hard the fight at the door was.
+
+Blood and Honor leaves blood where it happened: a **spatter** when a wounded token is hit, a **trail** when it moves, and a **pool** when it drops to 0 hit points. No commands are needed, and nothing has to be edited. The blood is ordinary graphics on the Map layer, so it stays where it fell until you clear it.
+
+Blood and Honor was created by **John C.** in 2015 and patched by **The Aaron** in 0.8.1 and 0.8.2. It was taken out of the Roll20 script library in 2019. Version 1.0.0 is a full rewrite by me, MidNiteShadow7, for Jumpgate, with blood images included.
+
+---
+
+## Key Features
+
+### Ready as Soon as It's Installed
+
+Six spatter images and three pool images are included, so there's nothing to paste into the script. Keep hit points in a token bar with a maximum: on **Auto**, Blood and Honor uses the bar DeathTracker or HealthColors uses, or bar 1. Type `!blood` in chat for the menu. The **Command Deck** handout has a button for every command, and the **Help** handout explains everything.
+
+### Spatters, Trails and Pools
+
+- **Spatter:** a token inside a blood level is hit. A bigger hit makes a bigger spatter.
+- **Trail:** a token inside a blood level moves. The drops follow the path it took, waypoints included.
+- **Pool:** a token drops to 0 hit points, once for each fall. With DeathTracker, the pool can wait until the token is dead.
+
+Sizes follow the token and the page's grid, so a Large ogre leaves larger blood than a goblin. Every mark is turned to a random angle, so no two look the same.
+
+### Blood Levels and Amounts
+
+A level is a share of maximum hit points and an amount of blood:
+
+| Hit points   | Default amount |
+| ------------ | -------------- |
+| 50% or below | Light          |
+| 30% or below | Moderate       |
+| 10% or below | Heavy          |
+| 0            | Pool           |
+
+Change, add or remove levels (one to five) from the **Levels** card. The **Amounts** card says what light, moderate and heavy mean: how many spatters, how big, and the chance of blood on a hit or a move. With DeathTracker, the first level can start at its Bloodied threshold.
+
+### Who Bleeds, and in What Colour
+
+**Who bleeds** is a setting: everyone, players only, NPCs only, or only the tokens you choose. The default colour can be red, green, black, blue, purple, orange, yellow, white or any hex colour. Select tokens to give a character its own colour or make it never bleed. The rule is kept for the character, so every goblin bleeds green.
+
+### Clearing Blood
+
+**Clear page**, **Clear around selected** and **Clear all pages** remove the blood, and **Undo last** removes the blood from the last hit or move. Each page has a cap, the oldest blood going first, and a lifetime can remove blood on its own. A page can be switched off, for a town or a world map. Players can't clear blood unless you allow it.
+
+### Your Own Images
+
+Each of the nine images can be replaced with your own, restored or switched off, and more can be added. Drop your art on the map, select it, and press **Replace** or **Add selected** on the **Images** card. Red blood uses the red images as they are, and other colours use a dark-grey set that's tinted.
+
+### Available in 24 Languages
+
+The menu, messages and handouts are available in 24 languages, chosen on the settings card.
+
+### Works With Other Mods
+
+None of these is needed: each is used when it's found.
+
+- **DeathTracker 1.0**: the same hit point bar, a first level at its Bloodied threshold, and the pool laid when it marks a token dead.
+- **HealthColors**: its hit point bar is used when DeathTracker isn't installed. HealthColors colours the token, DeathTracker marks it, and Blood and Honor marks the floor.
+- **TokenMod** and **SmartAoE**: damage and moves they make are seen at once.
+- **AlterBars** and other Mods that set a bar quietly: hit points are looked at again after each Mod command.
+- **Combat Encounter Director 1.0.3**: resetting a page or loading an encounter can clear the blood.
+
+The API offers `BloodAndHonor.spatter`, `pool`, `trail`, `check`, `clear`, `count` and `isEnabled` for other Mods.
+
+---
+
+## What's New in Version 1.0.0
+
+Version 1.0.0 is a full rewrite of 0.8.2:
+
+- **Images included**, so blood appears as soon as the Mod is installed.
+- **The hit point bar is a setting**, instead of always bar 3.
+- **Blood levels** and **amounts**, all set by you.
+- **Trails** that follow the path a token took, and sizes that follow the token.
+- **Who bleeds**, eight named colours and any hex colour, kept for each character.
+- **Real clearing**: `!blood clear` removes the blood instead of moving it to the corner of the map. Undo, a page cap and a lifetime too.
+- Damage from **other Mods** is seen.
+- A **chat menu**, **Help** and **Command Deck** handouts, One-Click options for every setting, an API, and **24 languages**.
+
+`noblood` and `bloodcolor_` in a token's GM notes still work, now with the right colours. The full list is in the changelog.
+
+---
+
+## Compatibility
+
+Blood and Honor works in Jumpgate games, with any game system that keeps hit points in a token bar with a maximum. It has no dependencies.
+
+If 0.8 is installed, replace it rather than running both, then run `!blood clear all --sweep` to remove the blood 0.8 left behind. Set **Hit point bar** to 3 to keep your tokens as 0.8 had them.
+
+---
+
+## Why Use It?
+
+The floor tells the story of the fight. Players can see where the battle was hardest, follow a trail to a fleeing enemy, and find the pool where their friend fell, while you run the fight as you always do.
