@@ -1,0 +1,46 @@
+---
+title: 'Combat Encounter Director v1.0.4'
+summary: "Combat Encounter Director v1.0.4 lets other Mods, such as It's a Trap!, TaskAutomation and ScriptCards, run its token commands, and every token command now takes token IDs with --ids as well as the selection."
+date: 2026-12-07T08:00:00Z
+category: 'Combat Encounter Director'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-combatencounterdirector-cover.jpg'
+heroAlt: 'Combat Encounter Director mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Combat Encounter Director v1.0.4 lets other Mods drive it. A trap from It's a Trap! can reveal an ambush, a TaskAutomation task can bring in reinforcements, and a ScriptCards card can scale a boss, all without anyone selecting a token first. Your macros, settings and saved encounters keep working as before.
+
+## Change Log
+
+### Added
+
+- **`--ids`.** Every command that works on selected tokens also takes token IDs in place of the selection, for example:
+
+  ```
+  !ced reveal --ids -Nabc123,-Ndef456
+  ```
+
+- **Commands from other Mods.** It's a Trap!, TaskAutomation, ScriptCards and other Mods can send the token commands (`scale`, `boss`, `reinforce`, `layer`, `hide`, `reveal`, `position`, `encounter`, `reset` and `blood`) with `--ids`. The replies go to the GM.
+  - Settings, handouts and menus still only answer a GM.
+  - Players still can't use any command.
+- Automated tests for commands from other Mods.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.0.4; until then One-Click installs v1.0.1).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.0.4/CombatEncounterDirector)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.0.4/CombatEncounterDirector_v1.0.4.zip).
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Combat Encounter Director Project Page**](https://midniteshadow.online/projects/roll20-mods/combat-encounter-director/)
+
+Feedback and suggestions are always welcome. I hope Combat Encounter Director helps you spend less time on admin and more time on the story unfolding at your table.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
