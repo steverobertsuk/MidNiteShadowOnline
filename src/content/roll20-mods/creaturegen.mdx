@@ -1,0 +1,143 @@
+---
+title: 'CreatureGen'
+summary: 'Turns a Pathfinder first edition statblock into a creature that is ready to fight: a journal with its attributes and abilities, and a token with its name, hit points, Armour Class, size and vision.'
+order: 21
+category: 'Creature import'
+postCategory: 'creaturegen'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'v2.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CreatureGen-v2.0.0/CreatureGen'
+  - label: 'Direct Download'
+    version: 'v2.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CreatureGen-v2.0.0/CreatureGen_v2.0.0.zip'
+lastUpdated: 2026-12-08
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+  - name: 'Ken L.'
+    url: 'https://app.roll20.net/users/438119'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CreatureGen-v2.0.0/CreatureGen'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CreatureGen-v2.0.0/CreatureGen/CHANGELOG.md'
+  - label: 'Sheet templates'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CreatureGen-v2.0.0/CreatureGen/README.md#sheet-templates'
+links:
+  - label: 'Original CreatureGen by Ken L.'
+    url: 'https://github.com/Roll20KenL/Roll20_API_Scripts'
+indexMedia: '../../assets/images/mods/mod-creaturegen-cover.jpg'
+indexMediaAlt: 'CreatureGen mod cover image'
+hero: '../../assets/images/mods/mod-creaturegen-hero.jpg'
+heroAlt: 'CreatureGen mod hero image'
+---
+
+import YouTube from '../../components/YouTube.astro';
+
+## CreatureGen Overview
+
+Running a Pathfinder monster in Roll20 usually means typing it in: its hit points onto the token, its attacks into macros, its saves and skills into a sheet, before it has done anything at all.
+
+CreatureGen does that for you. Copy a Pathfinder first edition statblock, paste it into a token's GM notes, select the token and type `!creaturegen`. CreatureGen makes a journal with the creature's attributes and abilities, and sets up its token: name, hit points, Armour Class, size and vision. Its abilities appear as token actions, and the Mod rolls the dice and draws the cards.
+
+CreatureGen was created by **Ken L.** in 2015, with later fixes by Dan Power and Riley D. Version 2.0.0 is a rewrite by me, MidNiteShadow7, for today's Roll20 and Jumpgate. Journals made by 1.32 keep working and can be updated.
+
+---
+
+## How-To
+
+<YouTube
+  id="QcqG7wHAWL8"
+  title="CreatureGen v2.0.0 for Roll20: Turn Any Pathfinder Statblock into a Ready-to-Fight Creature"
+/>
+
+This seven-minute video starts with an ogre statblock pasted into a token and imported, then goes through every feature of version 2.0.0: getting started, importing several tokens and from a handout, the creature's abilities, updating a journal, the settings, sheet templates and the check, and translations.
+
+---
+
+## Key Features
+
+### Paste a Statblock, Get a Creature
+
+CreatureGen reads statblocks from the **Archives of Nethys**, **d20pfsrd**, **Paizo PDFs** and **Hero Lab**, from the name line down. Headings can be in any case, lines wrapped by a PDF are joined back together, and the GM notes can be plain text, rich text or formatted as code. Text above the name line is kept as the creature's description.
+
+Select several tokens to import them all at once. Each gets its own journal, and one statblock that can't be read doesn't stop the rest. A statblock can also come from a handout.
+
+### The Token, Set Up
+
+The token gets the creature's **name**, its **hit points** in one bar and its **Armour Class** in another, a **size** from its space, and **vision** with darkvision from its senses. Hit points can be the statblock's average, or rolled for each token, including tokens dragged from the journal later.
+
+### The Creature's Abilities
+
+Each ability is a token action that names the journal by its ID, so renaming the journal is safe:
+
+- **Init** rolls initiative and adds the selected tokens to the turn order.
+- **Fort**, **Ref** and **Will** roll saves, with any conditional bonuses.
+- **Attacks** lists each attack option. Picking one rolls every attack in it, with damage, critical threats, confirmation rolls and critical damage, as full or compact cards.
+- **Skills** lists the skills and ability checks, and links the feats to the rules.
+- **Spells** lists each spell block with the save DCs and links to every spell, plus concentration and caster level checks.
+- **Specials** lists auras, special attacks, defences and qualities, with each special ability's text.
+- **Statblock** shows the GM a summary, and **Describe** shows the creature's description to everyone.
+
+Rolls are whispered to the GM or shown to everyone, and players can use the abilities of creatures they control.
+
+### Update After an Edit
+
+The journal keeps the statblock in its GM notes. Edit it, select the token and choose **Update selected journals**. The journal is rebuilt, and its name, its tokens' links and the abilities you added yourself are kept. A wounded token keeps its hit points; one at full health stays at full.
+
+### Sheet Templates
+
+CreatureGen always writes its own `CGen_` attributes (`CGen_AC`, `CGen_hp`, `CGen_Fort` and so on), which work with any character sheet or none. A **sheet template** also fills a sheet's own fields:
+
+- **Pathfinder by Roll20** fills the NPC sheet directly.
+- **Pathfinder Community** fills the NPC statblock import fields: open the NPC tab and press **Parse**.
+- **Your own template**: copy a built-in one into a handout and change it, or map another sheet's attributes line by line.
+
+**Check the sheet template** compares the template with your game's own sheets and, for selected tokens, shows every value an import would write. It writes nothing.
+
+### Available in 24 Languages
+
+The menus, cards, ability names and handouts are available in 24 languages, chosen in the settings. Statblocks are read in English.
+
+---
+
+## What's New in Version 2.0.0
+
+Version 2.0.0 is a full rewrite of 1.32 for today's Roll20:
+
+- Imports work again: 1.32 crashed on every import in new games, and couldn't read statblocks pasted into the rich-text GM notes.
+- **One script** in place of three, with a menu, settings cards and One-Click options for every setting.
+- Abilities are **Mod commands**: the Mod rolls the dice, with critical confirmations built in.
+- **Init** adds tokens to the turn order, and **Describe** shows the creature's description.
+- **Import from a handout**, and **update** a journal from its edited statblock, including journals made by 1.32.
+- **Sheet templates** and the **check**.
+- Token vision for Jumpgate, with darkvision.
+- Rule links to the Archives of Nethys or d20pfsrd.
+- **Help** and **Command Deck** handouts, and **24 languages**.
+
+The full list is in the changelog.
+
+---
+
+## Compatibility
+
+CreatureGen works in Jumpgate games, with any character sheet. If CreatureGen 1.32 is installed, remove `cgen.js`, `cgen_tmp.js` and `cgen_confirm.js` first: 2.0.0 replaces all three. Macros written for 1.32's `CGen_` attributes keep working.
+
+---
+
+## Why Use It?
+
+A whole bestiary is a paste away. Monsters arrive with their numbers right and their attacks ready to roll, so you spend your preparation on the encounter, not on typing in statblocks.
