@@ -1,0 +1,78 @@
+---
+title: "It's a Trap! v4.0.0"
+summary: "It's a Trap! v4.0.0 is a rewrite for Jumpgate of Ada Lindberg's trap Mod: one command, eight built-in trap themes, re-arm and reset, scenery, actions that wait for the result, other Mod integrations and 24 languages."
+date: 2026-12-08T05:00:00Z
+category: "It's a Trap!"
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-itsatrap-cover.jpg'
+heroAlt: "It's a Trap! mod hero image"
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+**It's a Trap!** hides traps, secret doors and other surprises on the GM layer. When a token moves into one, the trap goes off: it stops the token, shows a message, plays sounds and effects, and hands each victim to a **trap theme** that rolls attacks, saving throws and damage for your game system.
+
+Version 4.0.0 is a rewrite of Ada Lindberg's It's a Trap! 3.13.3 for Jumpgate. Your 3.x traps, themes, macros and the Mods that call It's a Trap! keep working. The trap themes, which were separate Mods, are now built in.
+
+## Change Log
+
+### Added
+
+- One command, `!itsatrap`, with a menu, a trap list, a page check, delayed traps, settings and help. The 3.x commands still work.
+- **Built-in trap themes**, chosen with the **Trap theme** setting: D&D 5E, Pathfinder, Starfinder, D&D 3.5, Gamma World 7E, Roleplaying is Magic 4E, Burn Bryte and World of Darkness (classic). **Auto**, the default, uses a theme Mod that's still installed, and otherwise the built-in theme your game used with It's a Trap! 3.
+- The built-in **D&D 5E** theme reads the 2024 sheet as well as the 2014, Community, Shaped and custom sheets. Damage can have types (`2d6 acid + 1d6 necrotic`), each rolled and reported on its own, and a trap can have **steps**: an attack, then a saving throw that only happens on a hit. Natural 20s always hit and natural 1s always miss.
+- **Re-arm** hides again what the trap revealed, switches it back on and puts the scenery back. **Reset detection** lets characters spot a trap again. **Recreate** makes a deleted trap again.
+- **Scenery**: hide, show or turn other tokens to another side when the trap goes off, such as a rope bridge turning to its broken side, and put them back on re-arm.
+- Action targets (each victim, once, the token that set it off, the trap, chosen tokens), and actions that wait for the result: hit, missed, failed or made the save, or affected.
+- **Condition Tracker 1.3.0** conditions, **TaskAutomation** tasks, **Combat Encounter Director 1.0.4** token commands, **Locksmith 1.0.2** linked locks, and **ScriptCards** through API commands.
+- For other Mods: `ItsATrap.activate()`, `rearm()` and `resetDetection()`, outcome events with each step and typed damage, and `ItsATrap.checkDice()` for themes.
+- A settings card and One-Click options for the language, trap theme, announcer, spotted-trap marker and its colour, chain length, how long to wait for a theme's result, problem warnings, and delayed traps after a restart.
+- **It's a Trap! - Help** and **It's a Trap! - Command Deck** handouts, and 24 languages.
+
+```
+!itsatrap
+!itsatrap trapmaker
+!itsatrap settings
+!itsatrap check
+```
+
+### Changed
+
+- The **TrapMaker** macro sends `!itsatrap trapmaker` and is made for every GM.
+- Trap messages read in Roll20's light and dark modes.
+
+### Removed
+
+- The old `ItsATrap_trapCreationWizard` macro.
+- The separate trap theme Mods for It's a Trap! 3, from GitHub and One-Click. Their themes are built in, and your traps and sheet choice carry over.
+
+### Fixed
+
+- "ERROR: invalid TrapEffect JSON" no longer breaks a trap or the sandbox. The error names the trap, and TrapMaker offers to restore the last settings that worked.
+- Sounds, special effects, TokenMod and API commands, KABOOM, areas of effect and chained traps ran once for each victim. They now run once per activation. Commands that use `VICTIM_ID` still run for each victim.
+- A trap with a delay stopped the token that set it off. It no longer does, and the wait survives a sandbox restart.
+- Chained traps could loop forever. A trap already in the chain is skipped, and **Longest trap chain** caps long chains.
+- Lines and shapes drawn with the Jumpgate drawing tools work as triggers and activation areas.
+- Shapes for the activation area must be filled and closed, and are checked when you pick them.
+- Revealing a trap with reveal artwork disarmed it. The trap now stays armed.
+- Several TrapMaker prompts broke on commas and braces in their values.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ItsATrap-v4.0.0/Its%20A%20Trap)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ItsATrap-v4.0.0/ItsATrap_v4.0.0.zip).
+- Roll20 One-Click Installer (once Roll20 merges v4.0.0; until then One-Click installs v3.13.3).
+
+If you installed a theme Mod by hand for It's a Trap! 3, choose the matching built-in theme with the **Trap theme** setting and remove the theme Mod. It's a Trap! works in Jumpgate games. One-Click also installs Token Collisions, Path Math, Vector Math, Matrix Math and HTML Builder, which it needs.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**It's a Trap! Project Page**](https://midniteshadow.online/projects/roll20-mods/its-a-trap/)
+
+Thank you to Ada Lindberg for creating It's a Trap! and its themes, and to The Aaron for keeping it running on Jumpgate.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
