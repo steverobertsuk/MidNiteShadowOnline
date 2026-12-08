@@ -1,0 +1,103 @@
+---
+title: 'CreatureGen v2.0.0'
+summary: "CreatureGen v2.0.0 is a rewrite of Ken L.'s Pathfinder statblock importer for today's Roll20: paste a statblock, get a ready-to-fight creature, with Mod-rolled abilities, updates, sheet templates and 24 languages."
+date: 2026-12-08T06:00:00Z
+category: 'CreatureGen'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-creaturegen-cover.jpg'
+heroAlt: 'CreatureGen mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+import YouTube from '../../components/YouTube.astro';
+
+**CreatureGen** turns a Pathfinder first edition statblock into a creature that's ready to fight. Paste the statblock into a token's GM notes, select the token and type `!creaturegen`: CreatureGen makes a journal with the creature's attributes and abilities, and sets up its token with its name, hit points, Armour Class, size and vision.
+
+Version 2.0.0 is a full rewrite of Ken L.'s CreatureGen 1.32 (2015) for today's Roll20 and Jumpgate. 1.32 crashed on every import in new games and couldn't read statblocks pasted into the rich-text GM notes. 2.0.0 reads them in any shape, and needs no extra scripts.
+
+## How-To Video
+
+<YouTube
+  id="QcqG7wHAWL8"
+  title="CreatureGen v2.0.0 for Roll20: Turn Any Pathfinder Statblock into a Ready-to-Fight Creature"
+/>
+
+A seven-minute video shows CreatureGen at work: an ogre imported from its statblock, the Command Deck and menu, importing goblins and a lich, each of the creature's abilities, updating a journal, the settings, sheet templates and the check, and translations.
+
+- [0:00](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=0s) Intro
+- [0:14](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=14s) CreatureGen
+- [0:21](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=21s) What Does It Do?
+- [1:08](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=68s) Getting Started
+- [1:39](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=99s) Importing
+- [2:26](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=146s) The Creature's Abilities
+- [3:46](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=226s) Updating
+- [4:15](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=255s) Settings
+- [4:47](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=287s) Sheet Templates
+- [6:09](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=369s) Translations
+- [6:35](https://www.youtube.com/watch?v=QcqG7wHAWL8&t=395s) More
+
+## Change Log
+
+### Added
+
+- One script in place of three: `cgen_tmp.js` and `cgen_confirm.js` are no longer needed.
+- A chat menu, settings cards and One-Click options for every setting.
+- Abilities are short Mod commands that name the journal by its ID, so renaming it is safe. The Mod rolls the dice and draws the cards.
+- **Init** adds the selected tokens to the turn order.
+- **Attacks** rolls every attack in an option, including "2 claws" and iterative attacks, with critical threats, confirmation rolls and critical damage, as full or compact cards.
+- **Describe** shows the text above the statblock's name line to everyone.
+- `!creaturegen --from-handout <name>` imports a statblock from a handout.
+- `!creaturegen --update` rebuilds a journal from its edited statblock, keeping its name, its tokens' links and your own abilities. A wounded token keeps its hit points; one at full health stays at full. It also converts journals made by 1.32.
+- **Sheet templates** fill a character sheet's own fields as well as the `CGen_` attributes: built in for **Pathfinder by Roll20** and **Pathfinder Community**, or your own `CreatureGen Template: <name>` handout. `!creaturegen template` copies a built-in one to change.
+- `!creaturegen check` tests the sheet template without writing anything, and the full report goes in the **CreatureGen - Check** handout.
+- Settings for the hit point and Armour Class bars, average or rolled hit points, whether players see hit points, the token's name, size, vision and default token, who sees rolls, critical confirmation and rule links.
+- Token vision for Jumpgate and Updated Dynamic Lighting, with darkvision from the statblock's senses.
+- Rule links to the Archives of Nethys (the default) or d20pfsrd.
+- **CreatureGen - Help** and **CreatureGen - Command Deck** handouts, and 24 languages.
+- A public API: `CreatureGen.parse(text)` and `CreatureGen.creature(charId)`.
+
+```
+!creaturegen
+!creaturegen --from-handout <name>
+!creaturegen --update
+!creaturegen check
+```
+
+### Changed
+
+- **Breaking:** the chat-card art from `cgen_tmp.js` is gone, and with it `-set-design` and `-set-attack`, which now point to the attack-card setting. The art's addresses no longer load.
+- Rule links point to the Archives of Nethys or d20pfsrd, in place of the Paizo PRD and a Google search.
+- `-name`, `-player` and `-help` still work; the new forms are `--name`, `--player` and `help`.
+
+### Fixed
+
+- Every import crashed in new games ("Cannot read properties of undefined").
+- A statblock pasted into the rich-text GM notes collapsed into one line and couldn't be read. GM notes are now read in any shape.
+- Accented letters, fractions, dashes, `×` and HTML entities came through as junk.
+- Every chat card showed broken images.
+- Tokens got no vision in Jumpgate and Updated Dynamic Lighting.
+- A journal dragged onto the map was sometimes not sized or filled.
+- Renaming a journal broke its abilities.
+- Lines wrapped by Hero Lab and PDFs lost everything after the first line.
+- A failed import in a batch could leave the Mod "BUSY" until it was restarted.
+- Attack and damage results could be swapped on cards.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CreatureGen-v2.0.0/CreatureGen)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CreatureGen-v2.0.0/CreatureGen_v2.0.0.zip).
+- Roll20 One-Click Installer (once Roll20 merges v2.0.0).
+
+If CreatureGen 1.32 is installed, remove `cgen.js`, `cgen_tmp.js` and `cgen_confirm.js` first: 2.0.0 replaces all three. CreatureGen works in Jumpgate games, with any character sheet.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**CreatureGen Project Page**](https://midniteshadow.online/projects/roll20-mods/creaturegen/)
+
+Thank you to Ken L. for creating CreatureGen, to Dan Power and Riley D. for their later fixes, and to Jake W. for asking for it back.
+
+<InfoNotice>
+  Like Ken L.'s original, CreatureGen is free software under the GNU General Public License version
+  3 or later: you may use, share and change it, provided your changes are shared under the same
+  licence. Pathfinder statblocks are Open Game Content, and Pathfinder is a trademark of Paizo Inc.
+</InfoNotice>
