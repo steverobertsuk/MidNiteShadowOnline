@@ -1,0 +1,153 @@
+---
+title: "It's a Trap!"
+summary: 'Hides traps, secret doors and other surprises on the GM layer, and springs them when a token walks in: it stops the token, shows a message, and rolls attacks, saves and damage for your game system.'
+order: 20
+category: 'Traps and hazards'
+postCategory: 'it-s-a-trap'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'v3.13.3'
+    url: ''
+  - label: 'GitHub'
+    version: 'v4.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ItsATrap-v4.0.0/Its%20A%20Trap'
+  - label: 'Direct Download'
+    version: 'v4.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ItsATrap-v4.0.0/ItsATrap_v4.0.0.zip'
+lastUpdated: 2026-12-08
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+  - name: 'Ada Lindberg'
+    url: 'https://app.roll20.net/users/46544/ada-l'
+  - name: 'The Aaron'
+    url: 'https://app.roll20.net/users/104025/the-aaron'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ItsATrap-v4.0.0/Its%20A%20Trap'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ItsATrap-v4.0.0/Its%20A%20Trap/CHANGELOG.md'
+  - label: 'Trap themes'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ItsATrap-v4.0.0/Its%20A%20Trap/THEMES.md'
+links:
+  - label: 'Ada Lindberg on the Roll20 Marketplace'
+    url: 'https://marketplace.roll20.net/browse/publisher/165/ada-lindberg'
+indexMedia: '../../assets/images/mods/mod-itsatrap-cover.jpg'
+indexMediaAlt: "It's a Trap! mod cover image"
+hero: '../../assets/images/mods/mod-itsatrap-hero.jpg'
+heroAlt: "It's a Trap! mod hero image"
+---
+
+## It's a Trap! Overview
+
+A trap on a Roll20 map is usually a note in the GM's head: remember where the pressure plate is, watch every token move, stop the one that steps on it, then look up the attack and roll it by hand.
+
+It's a Trap! does that for you. Hide a trap, a secret door or a lurking enemy on the GM layer, and when a token moves into it the trap goes off. It stops the token, shows a message, plays sounds and effects, changes the scenery, and hands each victim to a **trap theme** that rolls attacks, saving throws and damage against their character sheet. As tokens move, the theme also lets characters spot traps with their passive searches.
+
+It's a Trap! was created by **Ada Lindberg**, with Jumpgate support from **The Aaron**. Version 4.0.0 is a rewrite by me, MidNiteShadow7, for Jumpgate. Your 3.x traps, themes, macros and the Mods that call It's a Trap! keep working.
+
+---
+
+## Key Features
+
+### Any Token Can Be a Trap
+
+Put a token where the trap is, select it and click the **TrapMaker** macro. The token moves to the GM layer, where players can't see it, and gets the cobweb marker. **TrapMaker** opens in chat with a button for every setting, grouped into sections: the trap, its trigger, what happens when it goes off, detection, actions, scenery, other Mods and the theme's own settings.
+
+Every change is checked before it's saved. A change that fails leaves the old settings in place and says why, and if a trap's settings are ever damaged, TrapMaker offers to put back the last ones that worked.
+
+### Triggers: Tokens, Tripwires and Delays
+
+- **This token**: a rectangle or a circle the size of the trap token.
+- **Selected lines**: draw a line with Roll20's drawing tools, and any token that crosses it sets the trap off, like a tripwire. The Jumpgate drawing tools work too.
+- **Stop tokens** at the centre of the trap, at the edge of the trigger, or not at all.
+- **Ignored tokens** never set it off, and flying tokens are ignored unless you say otherwise.
+- A **delay** sets the trap off after a number of seconds. The wait survives a sandbox restart.
+
+### When It Goes Off
+
+The **activation area** is the trap token, a burst of any radius, or shapes you've drawn, and every token inside is a victim. A trap can play a jukebox track and a Roll20 special effect, set off **chained traps**, and delete itself once it's gone off. Sounds, effects and chained traps run **once per activation**, however many tokens are caught.
+
+### Trap Themes for Your Game System
+
+Eight themes are built in: **D&D 5E**, **Pathfinder**, **Starfinder**, **D&D 3.5**, **Gamma World 7E**, **Roleplaying is Magic 4E**, **Burn Bryte** and **World of Darkness (classic)**. Choose yours with the **Trap theme** setting. The theme rolls the trap's attack against each victim's armour class, or makes them roll a saving throw, and rolls the damage.
+
+The **D&D 5E** theme reads the 2014 and 2024 sheets, the Community and Shaped sheets or your own attribute names. Damage can have types (`2d6 acid + 1d6 necrotic`), and a trap can have **steps**: an attack, then a saving throw that only happens on a hit, and so on.
+
+### Spotting Traps and Secret Doors
+
+Give a trap a search distance and a passive Perception DC, and characters spot it as they walk past. Walls block the search. A spotted trap gets a circle and a ping, its trigger lines are shown, and a message names who spotted it. A trap with no trigger suits a **secret door** that is only ever found.
+
+**Reveal** moves a trap onto the map when it goes off, when it's spotted, or both, and **reveal artwork** can show other tokens in its place, such as an open pit.
+
+### Actions and Scenery
+
+- **TokenMod** and **API commands** run on each victim, once, on the token that set it off, on the trap, or on chosen tokens. Commands on each victim can wait for the theme's result: hit, missed, failed the save, made the save, or affected.
+- **Scenery** hides, shows or turns other tokens to another side when the trap goes off. The rope bridge turns to its broken side.
+
+### Re-arm and Reset
+
+**Re-arm** puts everything back: what the trap revealed is hidden again, the trap goes back to the GM layer and is switched back on, and scenery is put back. **Reset detection** takes the circle away, so characters can spot the trap again. A trap deleted after it went off can be made again.
+
+### Works With Other Mods
+
+None of these is needed: each is used when it's found.
+
+- **TokenMod**: changes the targets' markers, bars and light.
+- **TaskAutomation**: starts a task once per activation, passing the trap, the token that set it off and the tokens it caught.
+- **Condition Tracker 1.3.0**: adds a condition to each affected token, with its marker and Turn Tracker row. A poison gas trap can leave everyone who failed the save poisoned.
+- **Locksmith 1.0.2**: links a trap to a locked door or window, so a pick that fails by at least the margin sets it off.
+- **Combat Encounter Director 1.0.4**: reveals, hides or reinforces tokens when the trap goes off, so an ambush can spring with the trap.
+- **ScriptCards**: runs a script from an API command, with the trap's IDs passed in.
+- **Areas of Effect** and **KABOOM**: their options appear in TrapMaker when they're installed.
+
+Other Mods can set traps off, re-arm them and hear every result through the API.
+
+### Available in 24 Languages
+
+TrapMaker, the menus, the settings card and both handouts are available in 24 languages, chosen on the settings card.
+
+---
+
+## What's New in Version 4.0.0
+
+Version 4.0.0 is a rewrite of 3.13.3 for Jumpgate:
+
+- **One command**, `!itsatrap`, with a menu, a list of traps, a page check, delayed traps, settings and help. The 3.x commands still work.
+- **Built-in trap themes**, chosen with a setting, in place of the separate theme Mods.
+- The **D&D 5E** theme adds the 2024 sheet, damage types and steps.
+- **Re-arm**, **reset detection** and **recreate**, so a trap can be tried again.
+- **Scenery** that changes when the trap goes off and is put back on re-arm.
+- Actions that **wait for the result**: a hit, a miss or a saving throw.
+- Sounds, effects and chained traps run **once per activation**, not once per victim.
+- Delayed traps no longer stop the token, and their wait survives a restart.
+- Chained traps can't loop forever.
+- The Jumpgate drawing tools work for trigger lines and activation shapes.
+- "ERROR: invalid TrapEffect JSON" no longer breaks a trap: TrapMaker offers to restore the last good settings.
+- **Condition Tracker**, **Locksmith**, **Combat Encounter Director** and **TaskAutomation** integration.
+- **Help** and **Command Deck** handouts, One-Click options for every setting, and **24 languages**.
+
+The full list is in the changelog.
+
+---
+
+## Compatibility
+
+It's a Trap! works in Jumpgate games. One-Click installs what it needs: Token Collisions, Path Math, Vector Math, Matrix Math and HTML Builder.
+
+If you used a separate theme Mod with It's a Trap! 3, choose the matching built-in theme and remove the theme Mod. Your traps and your sheet choice carry over. Until you do, a theme Mod that's still installed keeps working.
+
+---
+
+## Why Use It?
+
+The dungeon fights back without you having to watch every move. Traps spring at the right moment, roll their own attacks and saves, and leave their mark, while you keep your attention on the players.
