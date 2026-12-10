@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Hero from '../../../components/Hero.astro';
+import mns7Profile from '../../../assets/images/mns7_profile.webp';
+
+const title = 'Mod Panel for Roll20 Privacy Statement | MidNite Shadow Online';
+const description =
+  'What the Mod Panel for Roll20 browser extension reads, what it keeps, and why nothing leaves your browser.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Hero
+    eyebrow="Legal"
+    title="Mod Panel for Roll20"
+    lede="Privacy statement for the Mod Panel for Roll20 browser extension."
+    heroImage={mns7Profile}
+    heroImageAlt="MidNiteShadow7 — hooded figure with glowing purple eyes"
+  />
+  <section class="section">
+    <div class="container prose">
+      <p>
+        <strong>Last updated:</strong> 10th December 2026
+      </p>
+
+      <p>
+        Mod Panel for Roll20 is a browser extension made by MidNiteShadow7 (MidNite Shadow Online).
+        It moves Mod cards out of your Roll20 chat and into a panel.
+      </p>
+      <p>
+        <strong>In short:</strong> the extension works entirely in your browser. It doesn't send
+        your chat, your settings or anything else about you to us or to anyone else.
+      </p>
+      <p>
+        This statement covers the extension. For visits to this website, see the{' '}
+        <a href="/privacy/">site's privacy policy</a>.
+      </p>
+
+      <h2>What it reads</h2>
+      <p>
+        The extension reads nothing until you agree to it, in a notice shown the first time you open
+        a game. After that, while a Roll20 game is open, it reads that game's chat to find Mod
+        cards. It looks at:
+      </p>
+      <ul>
+        <li>who sent each message, and whether it's a whisper</li>
+        <li>the hidden marker some Mods add to their cards</li>
+        <li>the content of Mod cards, so it can show a copy of them in the panel</li>
+      </ul>
+      <p>
+        Chat can include personal messages and whispers sent to you. The extension checks messages
+        only to decide which are Mod cards, and leaves the rest in chat. It doesn't run on any other
+        website.
+      </p>
+
+      <h2>What it keeps</h2>
+      <p>
+        <strong>Chat:</strong> none is saved. Copies of Mod cards exist only while the game is open,
+        and go when you dismiss them or close or reload the game.
+      </p>
+      <p>
+        <strong>Settings:</strong> these are saved in your browser's extension storage, on your
+        device:
+      </p>
+      <ul>
+        <li>that you agreed to the notice</li>
+        <li>your theme, and whether Mod cards are moved out of chat</li>
+        <li>where the panel is, its size, and how it's displayed</li>
+        <li>the sender names you list, and the Mods you choose to show</li>
+      </ul>
+
+      <h2>What it shares</h2>
+      <p>
+        Nothing. The extension has no analytics, advertising or tracking, and no server to send data
+        to. We never see, sell or share your data.
+      </p>
+      <p>Two things can still use the internet, as they would from chat:</p>
+      <ul>
+        <li>
+          <strong>Buttons and links:</strong> clicking one in a card does what it does in chat. A
+          Mod button sends its command to Roll20, and a web link opens that website.
+        </li>
+        <li>
+          <strong>Images and styles:</strong> your browser may load a card's pictures, or Roll20's
+          own fonts and colours, from wherever they are hosted.
+        </li>
+      </ul>
+      <p>Roll20 has its own privacy policy, which covers your chat and games on its service.</p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>
+          <strong>Say no:</strong> choose <strong>Not now</strong> on the notice, and the extension
+          reads nothing.
+        </li>
+        <li>
+          <strong>Put cards back in chat:</strong> open the panel's settings, untick{' '}
+          <strong>Move Mod cards out of chat</strong>, and save.
+        </li>
+        <li>
+          <strong>Clear the panel:</strong> choose <strong>Clear panel</strong> in its settings.
+        </li>
+        <li>
+          <strong>Delete your settings:</strong> remove the extension from your browser.
+        </li>
+      </ul>
+
+      <h2>Why it needs its permissions</h2>
+      <ul>
+        <li>
+          <strong>Access to Roll20 game pages:</strong> to find Mod cards in chat and show the
+          panel.
+        </li>
+        <li>
+          <strong>Storage:</strong> to remember your settings.
+        </li>
+      </ul>
+
+      <h2>Limited use</h2>
+      <p>
+        Mod Panel for Roll20's use of user data complies with the Chrome Web Store User Data Policy,
+        including the Limited Use requirements.
+      </p>
+
+      <h2>Changes and contact</h2>
+      <p>
+        If what the extension does with data changes, this page will be updated first, with a new
+        date.
+      </p>
+      <p>
+        Questions? Use the contact details on the{' '}
+        <a href="https://steveroberts.me/contact/" target="_blank" rel="noopener noreferrer">
+          Steve Roberts site
+        </a>
+        .
+      </p>
+      <p>Mod Panel for Roll20 is unofficial. It is not made, endorsed or supported by Roll20.</p>
+    </div>
+  </section>
+</BaseLayout>
