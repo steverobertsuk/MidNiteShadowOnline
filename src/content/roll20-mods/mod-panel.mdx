@@ -1,0 +1,155 @@
+---
+title: 'ModPanel'
+summary: 'The companion Mod to the Mod Panel for Roll20 browser extension, which moves Mod cards out of chat and into a panel of their own.'
+order: 22
+category: 'Chat tools'
+status: 'In Development'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'Unavailable'
+    url: ''
+  - label: 'Browser extension'
+    version: 'Unavailable'
+    url: ''
+lastUpdated: 2026-12-10
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Legacy'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'Extension privacy statement'
+    url: '/privacy/mod-panel/'
+links:
+  - label: 'Mod Panel for Roll20 privacy statement'
+    url: '/privacy/mod-panel/'
+indexMedia: '../../assets/images/mods/mod-modpanel-cover.jpg'
+indexMediaAlt: 'ModPanel mod cover image'
+hero: '../../assets/images/mods/mod-modpanel-hero.jpg'
+heroAlt: 'ModPanel mod hero image'
+---
+
+import docked from '../../assets/images/mods/mod-panel-docked.webp';
+import floating from '../../assets/images/mods/mod-panel-floating.webp';
+
+## ModPanel Overview
+
+Roll20 Mods talk through chat. Menus, prompts and status cards soon push what your players said off the screen.
+
+**Mod Panel for Roll20** is a browser extension that gives those cards a panel of their own, with their buttons still working. **ModPanel** is the Mod that goes with it. It has test cards to try the panel with, a Help handout, and a simple way for other Mods to send their cards there.
+
+<img
+  src={floating.src}
+  width={floating.width}
+  height={floating.height}
+  alt="A Roll20 game with Mod cards in a floating Mod Panel window, and only the players' conversation in chat"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+Neither has been released yet. Download links will be added here when they are.
+
+---
+
+## Which Parts Do I Need?
+
+The **extension alone** is enough to:
+
+- move whispers from the Mods you list into the panel
+- show cards from Mods made to work with it, unless one of them needs ModPanel
+
+Add **ModPanel to the game as well** to:
+
+- try the test cards, or read the Help handout
+- use `ModPanel.tag` to send your own Mod's cards to the panel
+
+Each person who wants the panel installs the extension in their own browser. The GM adds the Mod to the game once. A Mod can also mark its cards for the panel by itself, so it doesn't have to rely on ModPanel.
+
+---
+
+## Key Features
+
+### The Panel
+
+The extension shows Mod cards in a floating window, in a panel docked on the left, or in a separate window for a second screen. Cards are grouped by Mod, with a filter to show only the ones you want, and light and dark themes that match Roll20.
+
+It changes only what you see. Everyone else's chat, and the chat archive, stay as they are. Untick one setting and every card goes back to chat.
+
+<img
+  src={docked.src}
+  width={docked.width}
+  height={docked.height}
+  alt="The panel docked on the left of a Roll20 game, in the dark theme"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+### Test Cards
+
+Type `!modpanel test` and pick a card:
+
+- **Wizard**: three steps, each replacing the last in the panel.
+- **Status**: a card that refreshes in place.
+- **Note**: cards that stack up.
+- **Plain whispers**: for trying the extension's list of sender names.
+- **Public message**: always stays in chat.
+
+Players can send them to themselves too, unless the GM turns that off.
+
+### Help Handout
+
+The GM gets a Help handout covering how to install and use the extension, and how to mark cards for it.
+
+### For Mod Authors
+
+With ModPanel installed, one call makes the hidden marker that sends a card to the panel. Put it anywhere in your card's HTML:
+
+```js
+const marker = ModPanel.tag('mymod', 'turn');
+```
+
+A new card with the same Mod and key replaces the one before, so a wizard shows only its current step. Anyone without the extension sees the card in chat as usual.
+
+### Available in 24 Languages
+
+The Mod's cards and Help handout are available in 24 languages, chosen on the settings card. The extension itself is in English.
+
+---
+
+## Commands
+
+| Command          | What it does                        |
+| ---------------- | ----------------------------------- |
+| `!modpanel`      | Open the menu                       |
+| `!modpanel test` | Open the test cards menu            |
+| `!modpanel set`  | Open the settings (GM only)         |
+| `!modpanel help` | Show the list of commands (GM only) |
+
+---
+
+## Your Privacy
+
+To find Mod cards, the extension has to read the chat in the game you have open. It asks you first, and reads nothing until you agree. Everything happens in your browser: your chat isn't saved or sent anywhere.
+
+The [Mod Panel for Roll20 privacy statement](/privacy/mod-panel/) has the details.
+
+A card in the panel is no more private than a whisper in chat, so Mods shouldn't put secrets in either.
+
+---
+
+## Compatibility
+
+The extension is made for Chrome, Microsoft Edge and Firefox, and works in both Jumpgate and Legacy games. It's unofficial: not made, endorsed or supported by Roll20.
+
+As with any Mod, adding ModPanel to a game needs the game's owner to have a Roll20 Pro or Elite subscription. Players who only use the extension don't need one.
