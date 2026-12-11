@@ -11,9 +11,18 @@ versions:
   - label: 'GitHub'
     version: 'Unavailable'
     url: ''
-  - label: 'Browser extension'
-    version: 'Unavailable'
-    url: ''
+  - label: 'Mod download'
+    version: 'v1.0.0.beta.1'
+    url: 'https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0'
+  - label: 'Chrome extension'
+    version: 'v1.0.0.beta.1'
+    url: 'https://www.dropbox.com/scl/fi/qef0rwxfh4n8wz6ez4rrm/mod-panel-for-roll20-chrome-1.0.0.beta.1.zip?rlkey=yk364j40lg9w6h3l57xz8ndb0&dl=0'
+  - label: 'Edge extension'
+    version: 'v1.0.0.beta.1'
+    url: 'https://www.dropbox.com/scl/fi/1ggokkdjd3y03fnpkc364/mod-panel-for-roll20-edge-1.0.0.beta.1.zip?rlkey=2xc3clglrumjjmclqo22z9met&dl=0'
+  - label: 'Firefox extension'
+    version: 'v1.0.0.beta.1'
+    url: 'https://www.dropbox.com/scl/fi/aj578lh6k06g7vrr5c426/mod-panel-for-roll20-firefox-1.0.0.beta.1.zip?rlkey=w5qql6itayhmbnhz87bo2m4x0&dl=0'
 lastUpdated: 2026-12-10
 compatibility:
   - label: 'Jumpgate'
@@ -58,7 +67,7 @@ Roll20 Mods talk through chat. Menus, prompts and status cards soon push what yo
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-Neither has been released yet. Download links will be added here when they are.
+Both are in beta. Until they reach the browser stores and Roll20's One-Click library, you can [download and install them](#downloads) yourself.
 
 ---
 
@@ -75,6 +84,61 @@ Add **ModPanel to the game as well** to:
 - use `ModPanel.tag` to send your own Mod's cards to the panel
 
 Each person who wants the panel installs the extension in their own browser. The GM adds the Mod to the game once. A Mod can also mark its cards for the panel by itself, so it doesn't have to rely on ModPanel.
+
+---
+
+## Downloads
+
+| Download                     | Version                                                                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension for Chrome         | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/qef0rwxfh4n8wz6ez4rrm/mod-panel-for-roll20-chrome-1.0.0.beta.1.zip?rlkey=yk364j40lg9w6h3l57xz8ndb0&dl=0)  |
+| Extension for Microsoft Edge | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/1ggokkdjd3y03fnpkc364/mod-panel-for-roll20-edge-1.0.0.beta.1.zip?rlkey=2xc3clglrumjjmclqo22z9met&dl=0)    |
+| Extension for Firefox        | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/aj578lh6k06g7vrr5c426/mod-panel-for-roll20-firefox-1.0.0.beta.1.zip?rlkey=w5qql6itayhmbnhz87bo2m4x0&dl=0) |
+| ModPanel Mod for Roll20      | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0)                    |
+
+The files are on Dropbox. You don't need an account: close the sign-up message if one appears, then choose **Download**.
+
+---
+
+## Installing the Beta
+
+### Chrome or Microsoft Edge
+
+1. Download the ZIP file for your browser and extract it into a folder you'll keep. The browser runs the extension from there, so don't move or delete it.
+2. Type `chrome://extensions` (Chrome) or `edge://extensions` (Edge) in the address bar and press Enter.
+3. Switch on **Developer mode**.
+4. Click **Load unpacked** and choose the folder that has `manifest.json` in it.
+
+### Firefox
+
+Firefox only keeps an extension from outside its store until you close the browser, so repeat these steps each time. You need Firefox 128 or later.
+
+1. Download the Firefox ZIP file. There's no need to extract it.
+2. Type `about:debugging#/runtime/this-firefox` in the address bar and press Enter.
+3. Click **Load Temporary Add-on…** and choose the ZIP file.
+
+### Open Your Game
+
+1. Open your Roll20 game, or reload it if it's already open.
+2. Read the notice about reading chat, then click **Agree and start**. The panel appears.
+3. To move whispers from Mods you already use, click the panel's cog, list the names they whisper under, such as `Condition Tracker`, and click **Save**.
+
+### The ModPanel Mod
+
+The Mod is optional: see [Which Parts Do I Need?](#which-parts-do-i-need) Adding it needs a Pro or Elite game, and only the GM does it.
+
+1. Download the Mod's ZIP file and extract it.
+2. On your game's details page in Roll20, choose **Settings**, then **Mod (API) Scripts**.
+3. Click **New Mod Script** and name it `ModPanel.js`.
+4. Open `ModPanel.js` from the extracted files in a text editor. Copy everything into the script box on Roll20, then click **Save Mod Script**.
+5. Open the game. ModPanel whispers the GM a welcome card, with a button to try the test cards.
+
+### Updating, or Moving to the Store Version
+
+- **Chrome and Edge beta updates:** replace the files in your folder with the new ones, click the reload arrow on the extension's card, then reload your game.
+- **Firefox beta updates:** load the new ZIP file in place of the old one.
+- **Mod beta updates:** paste the new `ModPanel.js` over the old one and save.
+- **When it reaches your browser's store:** remove the beta extension first, so you don't have two copies running.
 
 ---
 
