@@ -1,0 +1,93 @@
+---
+title: 'ModPanel v1.0.0 Beta 1'
+summary: 'Try the beta of Mod Panel for Roll20, a browser extension for Chrome, Edge and Firefox that moves Mod cards out of chat and into a panel of their own, with ModPanel, its companion Mod.'
+date: 2026-12-11
+category: 'ModPanel'
+tags: ['Roll20 API Mod', 'Browser Extension', 'Beta Release']
+hero: '../../assets/images/mods/mod-modpanel-cover.jpg'
+heroAlt: 'ModPanel mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+import docked from '../../assets/images/mods/mod-panel-docked.webp';
+import floating from '../../assets/images/mods/mod-panel-floating.webp';
+
+Roll20 Mods talk through chat. Run a few of them and their menus, prompts and status cards soon push what your players said off the screen.
+
+**Mod Panel for Roll20** is a new browser extension that moves those cards into a panel of their own, so chat is left for the conversation. **ModPanel** is its companion Mod. Both are ready for testing, and I'd like your help before they're released.
+
+<img
+  src={floating.src}
+  width={floating.width}
+  height={floating.height}
+  alt="A Roll20 game with Mod cards in a floating Mod Panel window, and only the players' conversation in chat"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+## What's in the Beta?
+
+### The browser extension
+
+- **Three ways to show it**: a floating window, a panel docked on the left, or a separate window for your second screen.
+- **Works with Mods you already use**: list the names they whisper under, and those whispers go to the panel. Their buttons still work.
+- **Mod filter**: cards are grouped by Mod, and you choose which Mods to show.
+- **Light and dark themes** that match Roll20.
+- **Tidier wizards**: in Mods made to work with the panel, each step replaces the last.
+- **An easy way back**: untick one setting and every card returns to chat.
+
+It changes only what you see. Everyone else's chat, and the chat archive, stay as they are, so some players can use it while others don't.
+
+<img
+  src={docked.src}
+  width={docked.width}
+  height={docked.height}
+  alt="The panel docked on the left of a Roll20 game, in the dark theme"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+### The ModPanel Mod
+
+You don't need the Mod to use the extension. Add it to your game for:
+
+- **Test cards**: type `!modpanel test` to try the panel out.
+- **A Help handout** for the GM.
+- **A helper for Mod authors**: `ModPanel.tag` marks a card so that it opens in the panel.
+- **24 languages** for its cards and handout. The extension is in English for now.
+
+## Your Privacy
+
+To find Mod cards, the extension has to read the chat in the game you have open, including whispers you can see. It asks you first, and reads nothing until you agree. Everything happens in your browser: your chat isn't saved or sent anywhere. The [privacy statement](/privacy/mod-panel/) has the details.
+
+## Download the Beta
+
+- [Extension for Chrome](https://www.dropbox.com/scl/fi/qef0rwxfh4n8wz6ez4rrm/mod-panel-for-roll20-chrome-1.0.0.beta.1.zip?rlkey=yk364j40lg9w6h3l57xz8ndb0&dl=0)
+- [Extension for Microsoft Edge](https://www.dropbox.com/scl/fi/1ggokkdjd3y03fnpkc364/mod-panel-for-roll20-edge-1.0.0.beta.1.zip?rlkey=2xc3clglrumjjmclqo22z9met&dl=0)
+- [Extension for Firefox](https://www.dropbox.com/scl/fi/aj578lh6k06g7vrr5c426/mod-panel-for-roll20-firefox-1.0.0.beta.1.zip?rlkey=w5qql6itayhmbnhz87bo2m4x0&dl=0)
+- [ModPanel Mod for Roll20](https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0) (needs a Pro or Elite game)
+
+They aren't in the browser stores or the Roll20 One-Click installer yet, so you install them by hand. The [installation steps](/projects/roll20-mods/mod-panel/#installing-the-beta) are on the project page.
+
+## Before You Start
+
+- **Firefox** removes the extension each time you close the browser, so you load it again next time. That ends once it's in the Firefox store.
+- **After a reload**, the panel is rebuilt from the chat history. Cards a Mod leaves out of that history don't come back.
+- **Public messages** from the Mods you list stay in chat.
+- **Asking Roll20 for help?** Switch the extension off first, so they see their own chat.
+
+## Tell Me How It Goes
+
+Please let me know what works and what doesn't through my [contact page](https://steveroberts.me/contact/). It helps to say which browser you use, which Mod's cards caused trouble, and whether you were the GM or a player.
+
+You can learn more about the extension and its Mod on the project page below:
+
+➡️ [**ModPanel Project Page**](https://midniteshadow.online/projects/roll20-mods/mod-panel/)
+
+Mod Panel for Roll20 is unofficial. It is not made, endorsed or supported by Roll20.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
