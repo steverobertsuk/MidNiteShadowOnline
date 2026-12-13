@@ -1,0 +1,54 @@
+---
+title: 'TaskAutomation v1.1.0'
+summary: "TaskAutomation v1.1.0 gets the house look shared by MidNiteShadow7's Mods: an optional ready message, the Mod icon on every chat card and buttons that line up, with fixes to imports, schedules and parameters."
+date: 2026-12-13T06:00:00Z
+category: 'TaskAutomation'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-taskautomation-cover.jpg'
+heroAlt: 'TaskAutomation mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+TaskAutomation v1.1.0 brings the look shared by MidNiteShadow7's Mods: the TaskAutomation icon on every chat card, colours that read the same in light and dark mode, and buttons that line up. A restart is quiet unless something needs your attention, or you turn on the new ready message. It also fixes several cases where a mistake ended in "Something went wrong" instead of saying what was wrong.
+
+## Change Log
+
+### Added
+
+- **Ready message**: a new setting, **Show the ready message at load** (`showReadyMessage`, off by default, also a checkbox on the Mod page), whispers the GM a card with Menu, Help, Settings and Hide at load buttons each time the API sandbox starts. The first-install card now has Menu, Templates, Help and Settings buttons. With the setting off, a restart is quiet unless something was recovered or missed, which is still reported.
+- The TaskAutomation icon in the header of every chat card. The handouts show it once, as their Journal icon.
+
+### Changed
+
+- Buttons line up: every button in a chat card or handout has the same width, and buttons in one group share one height, so a long label wraps inside its button instead of widening it. Lists keep their buttons in straight columns on the right, and the Dashboard's action buttons stack in one column. The list cards use **Show**, **Inspect** and **Remove** in place of the ⋯ and × symbols.
+- Chat cards and handouts use the dark-slate colours shared by MidNiteShadow7's Mods, keeping TaskAutomation's amber accent.
+
+### Fixed
+
+- The **Open Dashboard** links in the menu and `dashboard open` are now buttons, so they read well in Roll20's light and dark themes.
+- Names built into JavaScript, such as `constructor`, `toString` and `__proto__`, are treated like any other unknown name in every command, in imported tasks and in `config set language`. Tasks, steps and other things with an ID can no longer use them.
+- Importing a task whose `triggers` is not a list names the problem. It said "Something went wrong". A target's alternate `ids`, and `from` in a parallel step's merge rules, are checked too.
+- A draft holding a step with a wrong kind of `steps` or `branches` can still be shown and put right, and `definition trigger add` refuses anything that is not a JSON object.
+- `schedule add` refuses a `--bind` name the task does not have, as `instance start` does. A mistyped name made a schedule without those targets.
+- A number parameter left empty (`--param n=`) is refused. It was taken as 0.
+- The **Next** button of `instance list` keeps the `--status` and `--definition` filters, so the next page belongs to the same list. There is now a **Previous** button too.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/TaskAutomation-v1.1.0/TaskAutomation)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/TaskAutomation-v1.1.0/TaskAutomation_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/TaskAutomation-v1.1.0)
+
+Replace v1.0.0 rather than running both. TaskAutomation works in Jumpgate and Legacy games and needs no other Mods.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**TaskAutomation Project Page**](https://midniteshadow.online/projects/roll20-mods/taskautomation/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
