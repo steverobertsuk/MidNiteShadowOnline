@@ -1,0 +1,129 @@
+---
+title: 'ActionDeck'
+summary: 'A Stream Deck for your character sheet: a journal handout of one-press buttons for each character, built from the live sheet, with a chat wizard, counters, macros and token actions.'
+order: 23
+category: 'Dice and rolls'
+postCategory: 'actiondeck'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ActionDeck-v1.0.0/ActionDeck'
+  - label: 'Direct Download'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ActionDeck-v1.0.0/ActionDeck_v1.0.0.zip'
+lastUpdated: 2026-12-13
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Pathfinder Second Edition by Roll20 sheet'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ActionDeck-v1.0.0/ActionDeck'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ActionDeck-v1.0.0/ActionDeck/CHANGELOG.md'
+indexMedia: '../../assets/images/mods/mod-actiondeck-cover.jpg'
+indexMediaAlt: 'ActionDeck mod cover image'
+hero: '../../assets/images/mods/mod-actiondeck-hero.jpg'
+heroAlt: 'ActionDeck mod hero image'
+---
+
+## ActionDeck Overview
+
+A character sheet holds everything a character can do, but in the middle of a fight it means scrolling, finding the right tab and clicking the right roll.
+
+ActionDeck is a Stream Deck for your character sheet. Each character gets a journal handout, its **deck**, with a button for each thing the character can do. One press rolls and posts the card. A chat wizard adds and edits the buttons, and any button can be turned into a macro or token action.
+
+ActionDeck was built for Gauss's Pathfinder game. It is made for the Pathfinder Second Edition by Roll20 sheet, with an engine that knows no game system.
+
+---
+
+## Key Features
+
+### Quick to Set Up
+
+1. Select a character's token and type `!actiondeck`.
+2. Press **Create deck**. ActionDeck adds a button for every strike on the sheet, and a Hero Points counter.
+3. Press **Open deck**. Keep the handout open beside the map and press its buttons to roll.
+4. Press **Add a button** to add spells, alchemy items, actions, checks, counters and command buttons. **Add all** takes a whole section at once.
+
+**Edit** beside a button renames it, moves it, changes its section, chooses its ammunition, or switches it between an ActionDeck card and the sheet's own roll. A button removed by mistake comes back with **Undo remove**.
+
+### What a Button Can Be
+
+| Kind           | What it does                                                                                                                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From the sheet | A strike, spell, cantrip, focus spell, bomb, elixir, poison, action, lore skill or item. It posts a card built from the live sheet, or fires the sheet's own roll, with second attack, third attack, damage and critical damage. |
+| Check or save  | A skill, save, ability or Perception roll. Initiative is always the sheet's own roll, so it can add the token to the turn order.                                                                                                 |
+| Counter        | A number on the sheet with − and + buttons, such as Hero Points or arrows.                                                                                                                                                       |
+| Command        | Any chat text, macro or Mod command.                                                                                                                                                                                             |
+
+A button can use one piece of ammunition on every press, or count down its own item, as a bomb does.
+
+### Cards From the Live Sheet
+
+A card from ActionDeck is the card the sheet would post, with live numbers. Prompts in the sheet's rolls are asked when the button is pressed, and roll-template text typed into sheet fields is honoured or stripped, as the GM chooses. It works from a handout, a macro or a token action.
+
+### Targets
+
+An attack button can ask for a target. Pressing it asks you to click a token, and ActionDeck says how the roll went: critical miss, miss, hit or critical hit. The target's defence is never shown. The GM chooses who is told: the GM and the roller, everyone, or nobody.
+
+### Macros and Token Actions
+
+**Create an Action Deck Macro** at the foot of a deck turns any button into a macro for the macro bar or a token action. The macro runs the deck button, so it keeps working when the button is renamed or moved.
+
+### Copying and Shared Decks
+
+**Copy to...** copies a deck's buttons to another character, matching attacks, spells and items by name. One button's settings can be applied to its whole section. Shared decks of command buttons belong to no character: a GM deck of tools, or a party deck everyone can see.
+
+### Who Sees a Deck
+
+A deck is shared with the GM and the players who control the character, so a player with several minions or familiars sees only their own decks. Only the wizard changes a deck, and a player can only press buttons, change counters and make macros for characters they control. The GM can widen who sees and changes decks in the settings.
+
+### Packs for Any Sheet
+
+Everything specific to a character sheet lives in a **pack**. Pathfinder Second Edition by Roll20 (player characters and NPCs) and a generic pack are built in. A pack can be written to a handout as JSON, changed and loaded back, or written for another sheet.
+
+New rows on the sheet can be offered to the GM as buttons, added straight away, or ignored. Row recipes rewrite a sheet row so the sheet's own roll posts a changed card, and can be undone.
+
+### Row Templates
+
+A row template makes a new sheet row from a **master** row on a template character, with every field filled in. Build a strike, a bomb attack or a spell once, then make it on any character with one button. Placeholders ask for values and for a row to pair with, calculations work out numbers such as an attack total, and a changed master can be re-applied to every row made from it. The format is shared with the [RowForge](https://midniteshadow.online/projects/roll20-mods/rowforge/) Mod.
+
+### Available in 24 Languages
+
+Menus, cards and handouts are available in 24 languages, including the built-in packs' button, section and skill names. Choose one in the settings or by clicking a code in the Help handout's Languages table. Hebrew reads from right to left.
+
+### Welcome and Ready Cards
+
+On first install the GM gets a welcome card with **Menu**, **Create deck**, **Help** and **Settings** buttons. After that the sandbox starts quietly, unless **Show the ready message at load** is on.
+
+### Works With Other Mods
+
+- **ChatSetAttr**: changes it makes are picked up, so counters on a deck stay right.
+- **RowForge**: masters, their options and the rows made from them work in both.
+- Other Mods can call `ActionDeck.redraw(characterId)` and `ActionDeck.hasDeck(characterId)`.
+
+---
+
+## Compatibility
+
+ActionDeck works in Jumpgate games. It is built for the Pathfinder Second Edition by Roll20 sheet, and the generic pack gives counters and command buttons on any other sheet. Row templates need a sheet that keeps its rows as attributes, so they don't cover Beacon sheets such as D&D 2024. ActionDeck has no dependencies.
+
+---
+
+## Why Use It?
+
+Every attack, spell and resource is one press away, with live numbers from the sheet. Players spend their turn deciding what to do, not looking for the button to do it.
