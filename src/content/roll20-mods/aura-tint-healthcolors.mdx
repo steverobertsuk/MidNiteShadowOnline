@@ -7,15 +7,15 @@ postCategory: 'healthcolors'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v2.4.0'
+    version: 'v2.5.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.5.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.5.0/HealthColors'
+    version: 'v2.6.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.0/HealthColors'
   - label: 'Direct Download'
-    version: 'v2.5.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.5.0/HealthColors_v2.5.0.zip'
-lastUpdated: 2026-11-10
+    version: 'v2.6.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.0/HealthColors_v2.6.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,11 +33,11 @@ credits:
     url: 'https://app.roll20.net/users/262130/dxwarlock'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/HealthColors'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.0/HealthColors'
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/2/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/Roll20/roll20-api-scripts/blob/master/HealthColors/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/HealthColors-v2.6.0/HealthColors/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:HealthColors'
 links:
@@ -72,7 +72,7 @@ Originally created by DXWarlock and later updated by Surok, the project is now a
   title="Aura/Tint HealthColors v2.4.0 for Roll20: See Every Token's Health at a Glance (How-To)"
 />
 
-This twelve-minute video goes through every feature of Aura/Tint HealthColors v2.4.0: connecting the bars, auras and tints, when to show health, hurt and heal effects, death saves and every setting.
+This twelve-minute video goes through every feature of Aura/Tint HealthColors v2.4.0: connecting the bars, auras and tints, when to show health, hurt and heal effects, death saves and every setting. The languages and the new look from version 2.6.0 aren't in the video.
 
 ---
 
@@ -144,9 +144,15 @@ Separate settings are available for:
 
 ### GM Menu and Help Handout
 
-The `!aura` menu groups every setting into clear sections, with buttons to update the selected tokens, refresh every token or post a read-only copy of the settings to chat.
+The `!aura` menu groups every setting into clear sections, with buttons to update the selected tokens, refresh every token or post a read-only copy of the settings to chat. Its buttons line up, and the cards read the same in Roll20's light and dark themes. `!aura set <setting> <value>` changes any setting by its One-Click option name.
+
+A welcome card greets the GM on the first start. After that, turn on **Ready message at load** for a short card with **Menu**, **Help** and **Refresh All** buttons each time the sandbox starts.
 
 A GM-only **HealthColors — Help & Reference** handout in the Journal, shown with the HealthColors icon, lists every command, the aura shapes, colour palettes, character attributes, optional integrations, tips and the game's current settings. It is kept up to date automatically, and `!aura handout` rebuilds it on demand.
+
+### Available in 24 Languages
+
+The menu, every message and the Help handout are available in 24 languages, chosen with the **Language** row in the menu, `!aura set language <code>`, the One-Click **Language** option or the code buttons in the Help handout. Hebrew cards read from right to left.
 
 ### One-Click Install Options
 
