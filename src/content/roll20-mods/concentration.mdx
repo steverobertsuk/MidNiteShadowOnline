@@ -7,15 +7,15 @@ postCategory: 'concentration'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.0.0'
+    version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Concentration-v1.1.0/Concentration'
+    version: 'v1.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Concentration-v1.2.0/Concentration'
   - label: 'Direct Download'
-    version: 'v1.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/concentration-v1.1.0/Concentration_v1.1.0.zip'
-lastUpdated: 2026-11-21
+    version: 'v1.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Concentration-v1.2.0/Concentration_v1.2.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -39,7 +39,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/6/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Concentration-v1.1.0/Concentration/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Concentration-v1.2.0/Concentration/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Concentration'
 links:
@@ -59,7 +59,7 @@ Concentration is one of the easiest rules to forget in a busy fight. Someone tak
 
 Concentration keeps track for you. It puts a marker on the caster's token, rolls (or asks for) a Constitution save when that token takes damage, and tells the table when concentration starts, switches to a new spell, or ends.
 
-Concentration was created by **Robin Kuiper**. Version 1.0.0 added D&D 2024 sheet support, and version 1.1.0 brings it up to the standard of the other mods I maintain, with new chat cards, handouts and 24 languages. Version 1.0 settings, macros and commands keep working.
+Concentration was created by **Robin Kuiper**. Version 1.0.0 added D&D 2024 sheet support, and version 1.1.0 brings it up to the standard of the other mods I maintain, with new chat cards, handouts and 24 languages. Version 1.2.0 adds the house look shared by my Mods, with every translation reviewed. Version 1.0 settings, macros and commands keep working.
 
 ---
 
@@ -85,6 +85,8 @@ Select the caster's token and type the spell:
 ```
 
 The marker goes on and everyone is told. Type `!concentration` with nothing selected for the settings, where every setting is a button, or open the **Command Deck** handout for a button for every action.
+
+A first install whispers the GM a welcome card with **Menu**, **Status**, **Help** and **Command Deck** buttons. After that the sandbox starts quietly, unless **Show the ready message at load** is on.
 
 ### Says What Happened
 
@@ -120,13 +122,25 @@ Player characters and named NPCs with a linked hit point bar share concentration
 
 ### Available in 24 Languages
 
-Chat messages and handouts are available in 24 languages, chosen with the **Language** setting.
+Chat messages and handouts are available in 24 languages, chosen with the **Language** setting or by clicking a code in the Help handout's Languages table. Each language uses its own D&D terms, and Hebrew cards read from right to left.
 
 ### Works With Other Mods
 
 Other mods can send `!concentration` commands, and can read and change concentration through `globalThis.Concentration`: `isConcentrating`, `spellOf`, `start`, `end` and `list`.
 
 ---
+
+## What's New in Version 1.2.0
+
+Version 1.2.0 gives Concentration the house look shared by my Mods. Saves, markers and messages work as before.
+
+- **A welcome card** on first install, and an optional **ready message** at each start (**Show the ready message at load**, off by default, also a One-Click checkbox). Later starts no longer whisper a greeting.
+- **Language buttons**: the codes in the Help handout's Languages table switch the language.
+- **The Concentration icon** on every chat card, the dark-slate look with Concentration's amber accent, and cards that read the same in Roll20's light and dark modes.
+- **Buttons that line up**, the same height on each card, with long words kept whole.
+- **Every translation reviewed twice**, using each language's own D&D terms, and Hebrew cards that read from right to left.
+
+The full list is in the changelog.
 
 ## What's New in Version 1.1.0
 
