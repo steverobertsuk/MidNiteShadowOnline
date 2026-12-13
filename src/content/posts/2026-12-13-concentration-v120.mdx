@@ -1,0 +1,59 @@
+---
+title: 'Concentration v1.2.0'
+summary: 'Concentration v1.2.0 gets the house look shared by my Mods: a welcome card, an optional ready message, language buttons in the Help handout, the Concentration icon on every chat card and aligned buttons, with every translation reviewed and Hebrew cards that read from right to left.'
+date: 2026-12-13T06:00:00Z
+category: 'Concentration'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-concentration-cover.jpg'
+heroAlt: 'Concentration mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Concentration v1.2.0 gets the house look shared by my Mods: a welcome card on first install, an optional ready message, language buttons in the Help handout, the Concentration icon on every chat card, and buttons that line up. Every translation has been reviewed twice, so each language now uses its own D&D terms, and Hebrew cards read from right to left. Saves, markers and messages work as before.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** (off by default, also a One-Click checkbox): a short card at each sandbox start with **Menu**, **Help**, **Status** and **Hide at load** buttons.
+- A welcome card on first install, with **Menu**, **Status**, **Help** and **Command Deck** buttons and a note on how to turn on the ready card.
+- The language codes in the Help handout's Languages table are buttons that switch Concentration to that language.
+- The Concentration icon in the header of every chat card.
+
+### Changed
+
+- Chat cards and handouts use the dark-slate colours shared by my Mods, keeping Concentration's amber accent. Every message and handout sets its own background and text colour, so it reads the same in Roll20's light and dark modes.
+- Later sandbox starts no longer whisper a greeting, and upgrade notes at start-up are one-line messages. The welcome card replaces the settings menu that the first start used to show.
+- Every button lines up with its neighbours: settings, status and advantage rows end in one fixed-width column, other buttons sit in grids of equal columns, and every button on a card has the same height. Long values stay inside their button.
+- Handout headers show the plain title, and the icon stays as the handouts' journal avatar.
+
+### Fixed
+
+- Every translation was reviewed and rewritten, twice. The 1.1.0 translations had mistakes such as German "Gleichstrom" (direct current) for DC, "Constitution" as a country's constitution, and "save" as saving a file. Each language now uses its own D&D terms, one form of address throughout, and the exact button and setting names wherever the text mentions them.
+- Each language uses the same word for token, Command Deck, handout and GM as my other Mods, for example German "Token" instead of "Spielstein".
+- In Hebrew, whole chat cards, one-line messages, warnings and errors now read from right to left. Before, only the body of a card did. Commands and signed numbers such as +3 stay left to right.
+- A long word in a narrow button, such as German "Einstellungen", is drawn a little smaller so that it stays whole instead of breaking in the middle.
+- The Language setting refuses names built into JavaScript, such as `constructor`, as it does any other unknown language.
+- `!concentration end` with a name built into JavaScript, such as `constructor`, now says that the token is not concentrating. Before, it announced that "Object" had stopped.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.2.0; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/Concentration-v1.2.0/Concentration)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Concentration-v1.2.0/Concentration_v1.2.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/Concentration-v1.2.0)
+
+Concentration has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Concentration Project Page**](https://midniteshadow.online/projects/roll20-mods/concentration/)
+
+Thank you to Robin Kuiper for creating Concentration.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
