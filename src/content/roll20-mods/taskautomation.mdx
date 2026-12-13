@@ -6,13 +6,16 @@ category: 'Game automation'
 postCategory: 'taskautomation'
 status: 'Active'
 versions:
+  - label: 'One-Click'
+    version: 'v1.0.0'
+    url: ''
   - label: 'GitHub'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/TaskAutomation-v1.0.0/TaskAutomation'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/TaskAutomation-v1.1.0/TaskAutomation'
   - label: 'Direct Download'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/TaskAutomation-v1.0.0/TaskAutomation_v1.0.0.zip'
-lastUpdated: 2026-10-30
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/TaskAutomation-v1.1.0/TaskAutomation_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -28,16 +31,16 @@ credits:
     url: 'https://app.roll20.net/users/16506286/midniteshadow7'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/TaskAutomation-v1.0.0/TaskAutomation'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/TaskAutomation-v1.1.0/TaskAutomation'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.0.0/TaskAutomation/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.1.0/TaskAutomation/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:TaskAutomation'
 links:
   - label: 'Authoring Guide'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.0.0/TaskAutomation/docs/AUTHORING.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.1.0/TaskAutomation/docs/AUTHORING.md'
   - label: 'Worked Examples'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.0.0/TaskAutomation/docs/EXAMPLES.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/TaskAutomation-v1.1.0/TaskAutomation/docs/EXAMPLES.md'
 indexMedia: '../../assets/images/mods/mod-taskautomation-cover.jpg'
 indexMediaAlt: 'TaskAutomation mod cover image'
 hero: '../../assets/images/mods/mod-taskautomation-hero.jpg'
@@ -63,7 +66,7 @@ TaskAutomation is a new Mod by me, MidNiteShadow7. It works in Jumpgate and Lega
   title="TaskAutomation v1.0.0 for Roll20: Automate Your Game Without JavaScript (How-To)"
 />
 
-This five-minute video goes through every feature of TaskAutomation v1.0.0: what it does, the menu and Dashboard, the ready-made templates, writing your own task as JSON, dry runs, triggers and schedules, and Stop all.
+This five-minute video goes through every feature of TaskAutomation v1.0.0: what it does, the menu and Dashboard, the ready-made templates, writing your own task as JSON, dry runs, triggers and schedules, and Stop all. The ready message and the new look from version 1.1.0 aren't in the video.
 
 ---
 
@@ -152,12 +155,24 @@ Other Mods can start tasks, send signals and register their own actions, trigger
 
 ## Getting Started
 
-1. Install TaskAutomation and save. The **Dashboard** and **Help** handouts appear in the Journal.
+1. Install TaskAutomation and save. The **Dashboard** and **Help** handouts appear in the Journal, and the GM gets a welcome card with Menu, Templates, Help and Settings buttons.
 2. Type `!taskautomation` for the menu, or open the dashboard.
 3. Click **Templates** and add **Adventure montage**.
 4. Select a multi-sided token and click **Start**.
 
 Templates that start by themselves, such as the HP threshold and the session reminder, are added switched off. Enable them when you are ready.
+
+After the first install, a restart is quiet unless something was recovered or missed. Turn on **Show the ready message at load** (`showReadyMessage`, also a checkbox on the Mod page) for a short card at every start.
+
+---
+
+## What's New in Version 1.1.0
+
+- **Ready message**: an optional card at each start with Menu, Help, Settings and Hide at load buttons. It is off by default.
+- **The house look** shared by MidNiteShadow7's Mods: the TaskAutomation icon on every chat card, dark-slate colours with TaskAutomation's amber accent, and buttons that line up. List cards use **Show**, **Inspect** and **Remove** in place of the ⋯ and × symbols, and **Open Dashboard** is a button.
+- **Fixes**: names such as `constructor` are treated like any other unknown name, imported tasks with mistakes name the problem instead of "Something went wrong", `schedule add` refuses a `--bind` name the task does not have, an empty number parameter is refused, and `instance list` keeps its filters on the next page and has a **Previous** button.
+
+The full list is in the [release post](/posts/taskautomation-v110/) and the changelog.
 
 ---
 
