@@ -1,0 +1,59 @@
+---
+title: 'DeathTracker v1.1.0'
+summary: "DeathTracker v1.1.0 gets the look shared by MidNiteShadow7's Mods, with an optional ready message and language buttons in the Help handout, every translation checked by hand, Hebrew cards that read from right to left, and a stable command that lasts."
+date: 2026-12-13T06:00:00Z
+category: 'DeathTracker'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-deathtracker-cover.jpg'
+heroAlt: 'DeathTracker mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+DeathTracker v1.1.0 brings it in line with my other Mods. Cards and handouts share one look, the buttons line up, and a short ready message at load is there if you want it. Every translation has been checked by hand, Hebrew now reads from right to left in chat, and `!deathtracker stable` now keeps a PC stable.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** (`showReadyMessage`, off by default, also a One-Click option). When it is on, the GM gets a short card each time the sandbox starts, with **Menu**, **Help**, **Settings** and **Hide at load** buttons.
+- A welcome card on a new install, with **Menu**, **Check page**, **Help** and **Settings** buttons and a note on how to turn the ready message on. Games upgraded from 1.0 don't get it.
+- In the **DeathTracker - Help** handout, each language code in the Languages table is a button that switches DeathTracker to that language.
+- The DeathTracker icon in the header of every chat card.
+
+### Changed
+
+- Cards and handouts use the dark slate colours shared by my Mods, keeping DeathTracker's purple accent. Buttons sit in grids of equal width, in the Command Deck too. The settings card's buttons share one width and height and line up, and long values wrap inside the button instead of being cut short. The menu's Tools buttons are in two columns, so **Decide automatically** fits.
+- The Languages table starts with the code (with its flag), then the language and its native name.
+- On a new install, or an upgrade from 0.1, the start-up message is now the welcome card.
+- Every translation has been checked and corrected by hand. Each language uses its own D&D terms, such as token, handout and death saving throw, one word for each thing, and the exact button and setting names. Help handout paragraphs that read word for word from English have been rewritten. Restore and Reset no longer share a word in German, Czech and Hungarian.
+- The Command Deck handout's heading is translated. It was always in English.
+- Each language uses the same word for token, Command Deck, handout and GM as my other Mods.
+
+### Fixed
+
+- An unticked One-Click checkbox didn't turn its setting off.
+- `!deathtracker stable` didn't last for a PC who had already failed a death save: they were Dying again within seconds. Now only a save failed after becoming stable ends it. The PC also stays stable while death saves are turned off or HealthColors handles them.
+- `!deathtracker set language` with a language DeathTracker doesn't have switched the game to English. It is now refused, and the language stays as it was.
+- In Hebrew, chat cards, warnings and errors now read from right to left, as the handouts did. Sentences mixing Hebrew with numbers or English no longer come out in the wrong order. Commands stay left to right, and the Help handout's table headings line up with their columns.
+- A long word in a narrow button, such as German "Einstellungen", is drawn a little smaller so it stays whole instead of breaking in the middle.
+- The death save field lists on the settings card broke in the middle of a field name. They now wrap between fields.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/DeathTracker-v1.1.0/DeathTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/DeathTracker-v1.1.0/DeathTracker_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/DeathTracker-v1.1.0)
+
+Install it in place of v1.0.0 rather than running both. DeathTracker works in Jumpgate and Legacy games and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**DeathTracker Project Page**](https://midniteshadow.online/projects/roll20-mods/deathtracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
