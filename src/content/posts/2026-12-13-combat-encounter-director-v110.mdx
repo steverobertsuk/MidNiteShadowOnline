@@ -1,0 +1,64 @@
+---
+title: 'Combat Encounter Director v1.1.0'
+summary: 'Combat Encounter Director v1.1.0 gets the house look shared by my Mods: the Mod icon on its cards, a welcome card, an optional ready message, language buttons in the Command Deck and aligned buttons, with One-Click settings that no longer reset at each restart and corrected translations.'
+date: 2026-12-13T06:00:00Z
+category: 'Combat Encounter Director'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-combatencounterdirector-cover.jpg'
+heroAlt: 'Combat Encounter Director mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Combat Encounter Director v1.1.0 gets the house look shared by my Mods: the Mod icon on its cards, a welcome card, an optional ready message, and language buttons in the Command Deck. The sandbox no longer whispers a card at every start, settings changed in chat survive a restart, and every translation now uses each language's own D&D terms. Your macros, settings and saved encounters keep working.
+
+## Change Log
+
+### Added
+
+- **Welcome card**: on first install the GM is whispered one card with **Menu**, **Command Deck**, **Help** and **Settings** buttons.
+- **Show the ready message at load** (off by default): a short ready card at each sandbox start, with the same buttons and **Hide at load**. Set it with `!ced config ready-message on|off`, in the Config section of the Command Deck, or as a One-Click checkbox.
+- A Languages table in the Command Deck's Config section: click a code to switch to that language.
+
+### Changed
+
+- Chat cards and handouts use the dark-slate look shared by my Mods and keep CED's red accent. Every chat card shows the Combat Encounter Director icon, and the handouts show it as their Journal avatar.
+- Buttons in every chat card and in the Command Deck are the same size and line up in grids of equal columns. Long labels wrap inside the button rather than being cut short. Saved encounters list their **Load** and **Delete** buttons in fixed-width columns.
+- The sandbox no longer whispers every GM a Script Ready card and the quick menu at each start (see the ready message above).
+- The quick menu names the Command Deck handout by its real name, and the configuration hint lists the real setting names in every language.
+- The Status handout is named in the GM's language, such as **Combat Encounter Director - État** in French, and is renamed when the language changes. Existing games keep their handouts.
+- Translations use the same word for token, Command Deck, handout and GM as my other Mods. The Command Deck's handout keeps its English name in every language, so saved games still find it.
+- The `!director` warning now says plainly that another Mod uses `!director`, and asks you to change your macros to `!ced`.
+
+### Fixed
+
+- One-Click options were applied again at every sandbox start, so a bar, language or blood setting changed in chat went back at the next restart. An option is now applied only when it changes in One-Click.
+- Commands on the Help card set their own colour, so they read in Roll20's light and dark themes.
+- Words that mean something to JavaScript, such as `constructor`, are refused like any other wrong word. Before, `!ced scale` and `!ced reinforce` did nothing or gave an error, `!ced layer` tried to move the tokens, and `!ced config language` took them as languages.
+- Only `!ced` and `!director` as whole words are commands. Before, `!cedhide` hid the selected tokens, and another Mod's `!cedric` got an error card.
+- Hints in 23 languages told the GM to type translated commands that didn't work, such as `!ced encuentro salvar`. They now give the real ones.
+- Labels in 23 languages were translated out of context: AC was alternating current or air conditioning, HP horsepower, and Party a festival or a political party. They now use each language's own D&D terms.
+- Text that was still in English in every language is translated, including the party and boss preset names and the Help card's command list. Typed commands and preset words are unchanged.
+- The error cards for a wrong HP percentage, AC modifier or duplicate count gave the example twice. They now give the full command once.
+- Some paragraphs in German, Greek, Hungarian, Japanese and Turkish read like translated English, and are rewritten. The Russian Scaling tab no longer breaks its word in the middle.
+- The Status report shows the time zone UTC as "UTC", not "CUT".
+- Hebrew reads from right to left in every chat card, warning, error and handout, with commands, names and numbers such as `+2` kept left to right.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.4).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.1.0/CombatEncounterDirector)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.1.0/CombatEncounterDirector_v1.1.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/CombatEncounterDirector_v1.1.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Combat Encounter Director Project Page**](https://midniteshadow.online/projects/roll20-mods/combat-encounter-director/)
+
+Feedback and suggestions are always welcome. I hope Combat Encounter Director helps you spend less time on admin and more time on the story unfolding at your table.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
