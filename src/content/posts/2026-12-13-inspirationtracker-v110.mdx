@@ -1,0 +1,62 @@
+---
+title: 'InspirationTracker v1.1.0'
+summary: "InspirationTracker v1.1.0 gets the look shared by MidNiteShadow7's Mods: an optional ready message, language buttons in the Help handout and the Mod icon on every chat card. It also lets you name points pools in any script and fixes unticked One-Click checkboxes."
+date: 2026-12-13T06:00:00Z
+category: 'InspirationTracker'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-inspirationtracker-cover.jpg'
+heroAlt: 'InspirationTracker mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+InspirationTracker v1.1.0 brings it in line with my other Mods. It no longer whispers the GM a card at every start; turn on the new ready message if you want one. The Help handout has language buttons, every card shows the Mod's icon, and the buttons line up. Points pools can now be named in any script, and Hebrew reads from right to left.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load**, a new setting (off by default, also on the Mod's page in the API Scripts screen). It whispers the GM a short card with **Menu**, **Help**, **Settings** and **Hide at load** buttons each time the API sandbox starts.
+- A **welcome card** on first install, with **Menu**, **Party**, **Help** and **Settings** buttons, and what was kept from 0.1.x when upgrading from it.
+- **Language buttons** in the Help handout: each code in the Languages table switches InspirationTracker to that language, and the language in use is highlighted.
+- The InspirationTracker icon at the left of every chat card's header. Handouts already show it as their Journal icon.
+- In Hebrew, chat cards and handouts read from right to left.
+
+### Changed
+
+- Cards and handouts use the dark slate colours shared by my Mods, keeping InspirationTracker's gold accent and purple buttons.
+- Short confirmations, such as inspiration taken away, sheets synced or a spend with its **Undo** button, are one-line messages instead of whole cards.
+- The Mod no longer whispers the GM a card at every start. Turn on **Show the ready message at load** to keep one.
+- The settings card has a Start-up group for the new setting.
+- Buttons are the same size and line up. Every button in a row has the same height, setting and pool buttons form one fixed-width column at the right, and long values wrap inside the button rather than being cut short. Button grids have equal columns, the Command Deck's buttons sit in a grid of four, and the Help handout's language buttons share one width.
+- Every translation has been read through and corrected, with shorter labels for buttons that broke in the middle of a word.
+- Each language uses the same word for token, Command Deck, handout and GM as my other Mods, and the Command Deck's heading is translated. In Catalan a token is now a fitxa and a character sheet a full.
+- Announcement cards no longer show the inspiration picture from 0.1.x beside the text. The icon in the card's header takes its place.
+
+### Fixed
+
+- Unticking **Players see the party overview**, or any checkbox, on the Mod's page in the API Scripts screen now turns that setting off. Before, the setting stayed on.
+- When a character's sheet refuses a change, the choice to pass Heroic Inspiration on, and the GM's **Undo** button, can be used again. The failed try used them up.
+- In Hebrew, sentences mixing Hebrew with numbers or English came out in the wrong order. Values and buttons now sit on the left, opposite their labels, commands stay left to right, and the Help handout's table headings sit over their columns.
+- Long commands in the Help handout now wrap. They pushed their descriptions out of the dark box, where light mode showed them as pale text on white.
+- `!inspiration set language` no longer accepts words such as `constructor`, which aren't languages.
+- A points pool can now be named in Greek, Cyrillic, Hebrew, Japanese, Korean, Chinese or any other script. Only Latin letters and digits were allowed before. Existing pools keep their IDs.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/InspirationTracker-v1.1.0/InspirationTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/InspirationTracker-v1.1.0/InspirationTracker_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/InspirationTracker-v1.1.0)
+
+Install it in place of v1.0.0 or 0.1.4 rather than running both. InspirationTracker works in Jumpgate and Legacy games and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**InspirationTracker Project Page**](https://midniteshadow.online/projects/roll20-mods/inspirationtracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
