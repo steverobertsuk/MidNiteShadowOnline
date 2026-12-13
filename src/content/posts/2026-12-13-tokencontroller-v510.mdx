@@ -1,0 +1,59 @@
+---
+title: 'TokenController v5.1.0'
+summary: "TokenController v5.1.0 keeps room in single file for followers bigger than a square, gets the house look shared by MidNiteShadow7's Mods with an optional ready message, and corrects every translation, with Hebrew reading from right to left."
+date: 2026-12-13T06:00:00Z
+category: 'TokenController'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-tokencontroller-cover.jpg'
+heroAlt: 'TokenController mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+TokenController v5.1.0 fixes followers in single file that are bigger than a square: a column of wagons no longer drives into each other. It also brings the look shared by MidNiteShadow7's Mods, with an optional ready message and buttons that line up, and every translation has been corrected and rewritten. There are no breaking changes.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** setting (`showReadyMessage`, off by default, also a One-Click checkbox): when on, the GM gets a short ready card each time the API sandbox starts, with Menu, Help, Settings and Hide at load buttons. The first install gets a welcome card once, with Menu, Examples, Help and Settings buttons.
+- The Languages table of the **TokenController - Help** handout has a button for each language: click a code to switch TokenController to that language. The words you type stay in English in every language.
+
+### Changed
+
+- The ready message no longer appears at every sandbox start unless the new setting is on. Notices about an upgrade from version 4 or patrols that were dropped still appear.
+- Chat cards and handouts use the look shared by MidNiteShadow7's Mods: the TokenController icon in every card header, the same dark-slate colours with TokenController's own amber accent, and buttons of equal height. Each message reads the same in Roll20's light and dark modes.
+- Buttons line up and share one size in every chat card and in the Command Deck and Help handouts. In the settings and route cards, and the menu's route list, buttons form one straight column; long values wrap inside the button instead of widening it or being cut short.
+- Each language now uses one word for token, Command Deck, handout and GM, the same word as MidNiteShadow7's other Mods. The handouts keep their English names, so existing games find them as before.
+
+### Fixed
+
+- **Single file** left followers bigger than a square overlapping the token in front, so a column of 2 × 1 wagons drove into each other. Each follower now stays far enough back along the leader's path to clear the token in front: a wagon two squares long stays two squares behind another. One-square tokens still follow one step behind.
+- The Single file follow mode was translated as a computer file (for example "Fichier unique" or "Einzelne Datei") in most languages. It now uses each language's word for walking in a line, such as "File indienne" and "Gänsemarsch".
+- In Hebrew, chat cards, warnings and errors now read from right to left, as the handouts did. Commands, options and step codes stay left to right, as do the recording card's arrows.
+- Translated text told you to type words that did not work, such as German `!tokencontroller fügt` in place of `add`. Every language now gives the words TokenController reads, with their meaning in brackets.
+- Buttons that shared a label in some languages, such as Undo and Cancel, Record and Save, and Unlock and Open, now have their own.
+- The **Turn Tokens** setting's name and choices were mistranslated in many languages, and so were many other buttons, settings and headings, such as a Save button that said "rescue" and a Hex grid that said "curse" or "witch". Every short label has been read in context and corrected in all 23 translations.
+- The Help handout, command and setting descriptions, hints and messages have been rewritten to read naturally in all 23 translations.
+- Some text was still in English in every language: placeholders in the command list, the option or setting a warning names, and the names of the example routes. They are now translated; example routes already added keep their names.
+- Long labels broke in the middle of a word in narrow menu buttons, such as German "Einstellungen". Such a label is now drawn a little smaller, so the word stays whole.
+- `!tokencontroller set language` refuses names built into JavaScript, such as `constructor`. Route options and `#id`s refuse them too.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v5.1.0; until then One-Click offers v5.0.1).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/TokenController-v5.1.0/TokenController)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/TokenController-v5.1.0/TokenController_v5.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/TokenController-v5.1.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**TokenController Project Page**](https://midniteshadow.online/projects/roll20-mods/tokencontroller/)
+
+Thank you to Developesque for creating TokenController. If you find it useful, you can support their work on [Patreon](https://www.patreon.com/cw/Developesque).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
