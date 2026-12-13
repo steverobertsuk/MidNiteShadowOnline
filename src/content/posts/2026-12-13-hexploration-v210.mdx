@@ -1,0 +1,74 @@
+---
+title: 'Hexploration API v2.1.0'
+summary: "Hexploration v2.1.0 hides map pins and whole areas under the hexes, marks hidden places with GM reticles, lets a house, wagon or ship explore, and gets the look shared by MidNiteShadow7's Mods."
+date: 2026-12-13T06:00:00Z
+category: 'Hexploration'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-hexploration-cover.jpg'
+heroAlt: 'Hexploration mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Hexploration v2.1.0 gives the GM more to hide. Map pins can be hidden locations, a village or forest token can be hidden under every hex it covers, and hidden places can be marked with a reticle only the GM sees. A house, wagon or ship can explore in place of a character token. The Mod also gets the look shared by my other Mods, with every translation read through and a run of fixes for rescans and calibration.
+
+## Change Log
+
+### Added
+
+- **Map pins as hidden locations.** Mark Location takes map pins as well as tokens. While its hex is covered, a pin is visible to the GM only. When the hex is revealed the pin is shown again and its title is announced.
+- **Area locations.** A location token that covers several hexes, such as a village or a forest, is hidden under all of them. Revealing any one of them uncovers the whole area, with one announcement.
+- **Hidden places** (`!hexploration place <name>`, the **Hidden Place** button). This names the selected hexes and draws a red reticle over each on the GM layer. When a place is found it is announced, and its reticle turns grey and stays for the GM. An empty name removes the places, and Reset Page removes them too.
+- **Explorer tokens** (`!hexploration explorer`, `!hexploration explorer off`). A house, wagon, ship or party marker reveals hexes like a character token, whatever it represents and whoever controls it, from the token layer or the map layer.
+- The Status card counts area locations, hidden places, found places and explorers.
+- **Ready message.** The first start whispers the GM a welcome card with **Menu**, **Command Deck**, **Help** and **Settings** buttons. Later starts stay quiet unless the new **Show the ready message at load** setting (`showReadyMessage`, off by default, also a One-Click checkbox) is on. The ready card has **Menu**, **Help**, **Settings** and **Hide at load** buttons. Upgraded games get no welcome card, and upgrade and forgotten-hex notices are still always shown.
+- **Language buttons** in the Help handout: click a language's code in the Languages table to switch to it.
+
+```
+!hexploration place Ruined Tower
+!hexploration explorer
+!hexploration explorer off
+```
+
+### Changed
+
+- Chat cards and handouts use the look shared by my Mods: dark slate cards with Hexploration's gold accent, the Mod's icon in each card header, buttons in even columns, and a small one-line box for confirmations instead of a whole card.
+- Every button in a card or handout is the same size as its neighbours and lines up with them. Menus and the Command Deck use even columns with one button height, and each setting's value is a button of one fixed width in a single column. Long values wrap inside it.
+- The Languages table starts with the language code (with its flag), then the English and native names.
+- The translations in all 23 other languages have been read through and corrected: game terms, the word for a hex, the same name for each thing in buttons, settings and the Help handout, and Help paragraphs that read naturally. Token, Command Deck, handout and GM use the same word in each language as my other Mods.
+- A button label whose longest word won't fit, such as German "Einstellungen", is drawn a little smaller so the word stays whole.
+- The Help and Command Deck handouts are named in the GM's language, such as "Hexploration - Hilfe", and renamed when the language changes. The Command Deck's title is translated too.
+
+### Fixed
+
+- A hidden location token taken from the map layer goes back to the map layer when it is found or unmarked. It used to come back on the token layer.
+- The Reset Page confirmation and the Help handout no longer say that hidden locations always go back to the token layer.
+- Hexes are always filed under the right cell after the grid moves, so a token uncovers the hex it steps onto. If tokens uncover the hex next door on a page, click **Rescan** once.
+- Calibrate no longer gives every hex on the page a new row and column when the page's grid has been moved with Roll20's map alignment.
+- Undo Last Fill, area locations and found hidden places keep working after a rescan or calibration.
+- A Calibrate that fails no longer removes the calibration the page already had.
+- A Fill, Inverse Fill or Conceal that can't go ahead, because it would need too many hexes or its shapes cover none, no longer deletes the drawn shapes.
+- Deleting a hex by hand also brings its hidden location token or pin out of hiding and removes its hidden place's reticle. Locations you have already shown or moved, and anything another hex uses, are left alone.
+- In Hebrew, chat cards, warnings and errors read from right to left, with values and buttons on the left. Commands, colours and English names stay left to right, in chat and in the handouts.
+- Names built into JavaScript, such as `constructor`, are no longer accepted as languages, and `!hexploration set constructor x` says the setting is unknown.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.1.0; until then One-Click installs v2.0.3).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/Hexploration-v2.1.0/Hexploration)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Hexploration-v2.1.0/Hexploration_v2.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/Hexploration-v2.1.0)
+
+The [v2.0.3 How-To video](/posts/hexploration-v203-how-to-video/) still shows every other feature.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Hexploration Project Page**](https://midniteshadow.online/projects/roll20-mods/hexploration/)
+
+Thank you to Ada Lindberg for creating Hexploration. If you find it useful, take a look at Ada's map and token art packs on the [Roll20 Marketplace](https://marketplace.roll20.net/browse/publisher/165/ada-lindberg).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
