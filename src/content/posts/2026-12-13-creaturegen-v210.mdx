@@ -1,0 +1,62 @@
+---
+title: 'CreatureGen v2.1.0'
+summary: 'CreatureGen v2.1.0 lets tokens for the same creature share one journal, gives creatures with low-light vision twice the sight, and gets the house look shared by my Mods: an optional ready message, language buttons in the Help handout and the Mod icon on every chat card, with every translation corrected.'
+date: 2026-12-13T06:00:00Z
+category: 'CreatureGen'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-creaturegen-cover.jpg'
+heroAlt: 'CreatureGen mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+CreatureGen v2.1.0 stops a group of goblins filling the Journal: tokens for the same creature now share one journal, and each keeps its own hit points. Creatures with low-light vision see twice as far, as the Pathfinder rule says. CreatureGen also gets the house look shared by my Mods: a welcome card, an optional ready message, language buttons in the Help handout and the Mod icon on every chat card. Every translation has been corrected, using the official Pathfinder terms where a published translation exists.
+
+## Change Log
+
+### Added
+
+- **Same-name tokens** setting (`shareJournals`): `match` (the default) shares one journal between tokens with the same name and statblock, `name` keeps one journal per name (the first journal is kept), and `never` makes a journal for each token as 2.0.0 did.
+- `!creaturegen check` says whether an import would make a journal or link a token to one.
+- A welcome card on the first start, with buttons for the menu, importing, the Help handout and the settings.
+- **Show the ready message at load** (off by default, also a One-Click option): a short card with **Menu**, **Help**, **Settings** and **Hide at load** buttons each time the API sandbox starts.
+- A Languages section in the Help handout: click a language's code to switch to it.
+- The Mod's icon in the header of every chat card. Handouts show it as their journal icon.
+- Tokens for creatures with low-light vision get a Light Multiplier of 200%, so they see twice as far by any light. 2.0.0 read low-light vision but didn't use it.
+- The statblock card's CR, XP, BAB, CMB, CMD and Perception labels are translated.
+
+### Changed
+
+- Tokens for the same creature now share one journal instead of each getting its own. Each token keeps its own hit points.
+- Chat cards and handouts use the dark-slate colours shared by my Mods, keeping CreatureGen's purple accent and buttons. Every button now lines up with its neighbours, and long values wrap inside the button instead of widening it or being cut short.
+- The **Start-up message** setting (on by default) is replaced by **Show the ready message at load**, off by default.
+- Every translation was reread and corrected, using the official Pathfinder terms where a published translation exists, and the Help handout's paragraphs were rewritten to read naturally.
+- Each translation uses one word for token, Command Deck, handout and GM, the same word as my other Mods in that language.
+
+### Fixed
+
+- Importing a token that already had a journal made another journal and left the first without a token.
+- An unticked One-Click checkbox left its setting on.
+- `!creaturegen config language` with a language CreatureGen doesn't have switched the game to English. It is now refused, and the language stays as it was. The One-Click option does the same.
+- Names built into JavaScript, such as `constructor`, are refused as languages, creature actions, profiles and sheet template names. So is a template name too long to choose, which left a handout behind.
+- In Hebrew, chat cards, warnings and errors now read from right to left, as the handouts did. Commands, bonuses such as +3 and the creature's own English text stay left to right.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CreatureGen-v2.1.0/CreatureGen)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CreatureGen-v2.1.0/CreatureGen_v2.1.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/CreatureGen-v2.1.0)
+
+CreatureGen isn't in the Roll20 One-Click installer yet. Until it is, upload `CreatureGen.js` from the download to your game's Mod scripts. CreatureGen works in Jumpgate games, with any character sheet.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**CreatureGen Project Page**](https://midniteshadow.online/projects/roll20-mods/creaturegen/)
+
+Thank you to Ken L. for creating CreatureGen.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
