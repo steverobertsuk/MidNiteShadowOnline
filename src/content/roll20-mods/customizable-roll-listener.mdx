@@ -7,15 +7,15 @@ postCategory: 'customizable-roll-listener'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.1'
+    version: 'v2.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.1.0/Customizable-Roll-Listener'
+    version: 'v2.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.2.0/Customizable-Roll-Listener'
   - label: 'Direct Download'
-    version: 'v2.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.1.0/CRL_v2.1.0.zip'
-lastUpdated: 2026-11-01
+    version: 'v2.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.2.0/CRL_v2.2.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -41,7 +41,7 @@ featuredLinks:
   - label: 'GitHub'
     url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/Customizable-Roll-Listener'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CustomizableRollListener-v2.1.0/Customizable-Roll-Listener/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CustomizableRollListener-v2.2.0/Customizable-Roll-Listener/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Customizable_Roll_Listener'
 indexMedia: '../../assets/images/mods/mod-customizablerolllistener-cover.jpg'
@@ -77,7 +77,7 @@ This five-minute video goes through every feature of Customizable Roll Listener 
 
 ### Quick to Set Up
 
-Type `!crl` in chat, or open the **Command Deck** handout, and click **New Listener**. Each listener has a card with a button for every setting, so you never need to remember an option. The same listener can also be made in one line:
+Type `!crl` in chat, or open the **Command Deck** handout, and click **New Listener**. A first install whispers the GM a welcome card with **Menu**, **New Listener**, **Help** and **Settings** buttons. Each listener has a card with a button for every setting, so you never need to remember an option. The same listener can also be made in one line:
 
 ```
 !crl new Crit Sound --results crit --commands !roll20AM --audio,play|Crit
@@ -126,13 +126,25 @@ Each listener is an ability on the archived **Customizable Roll Listener** chara
 
 ### Available in 24 Languages
 
-Menus, messages and handouts are available in 24 languages, chosen with `!crl config language`. Commands and the values you type stay in English in every language.
+Menus, messages and handouts are available in 24 languages, chosen with `!crl config language` or by clicking a code in the Help handout's Languages table. Commands and the values you type stay in English in every language. In Hebrew, chat cards and handouts read from right to left.
 
 ### Works With Other Mods
 
 CRL can run commands for any other mod, such as Roll20 Audio Master, ScriptCards or TokenMod. Other mods can send `!crl` commands too, and the replies are whispered to the GM. Other mods can also use CRL's API: `CRL.analyse`, `CRL.matches` and `CRL.onMatch`.
 
 ---
+
+## What's New in Version 2.2.0
+
+Version 2.2.0 fixes two problems with listeners and gives CRL the house look shared by my Mods:
+
+- **Listeners upgraded from version 1 check API commands again.** Versions 2.0.0 to 2.1.0 converted them to skip API commands, so they stopped firing without a warning. `!crl allowapi`, or the **Fix All Listeners** button, fixes every such listener in one go.
+- **The D&D 5E (2014) sheet's hidden d20 no longer counts**: CRL checks only the d20 the sheet keeps, so a hidden second die can't set off a crit or fumble listener.
+- **A welcome card** on first install, and an optional **ready message** at each start (`!crl config showReadyMessage on`, off by default).
+- **Language buttons** in the Help handout, the Mod icon on every chat card, and **buttons that line up**.
+- **Every translation corrected by hand**, with official D&D 5e terms, and Hebrew chat cards that read from right to left.
+
+The full list is in the changelog.
 
 ## What's New in Version 2.1.0
 
@@ -169,7 +181,7 @@ The full list is in the changelog.
 
 CRL works in both Jumpgate and Legacy games, with any character sheet. It has been tested with the D&D 5e 2014 and D&D 2024 sheets.
 
-Beacon sheets such as D&D 2024 send their rolls as roll cards, which mods only see in the Mod Script Sandbox v1.5 (the current default). The D&D 5e 2014 sheet rolls advantage as two separate d20s, so CRL checks both.
+Beacon sheets such as D&D 2024 send their rolls as roll cards, which mods only see in the Mod Script Sandbox v1.5 (the current default). The D&D 5E by Roll20 (2014) sheet always rolls two d20s, so CRL checks the one the sheet keeps, and both when the sheet is set to always roll advantage.
 
 CRL has no dependencies.
 
