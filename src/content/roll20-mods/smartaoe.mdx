@@ -7,15 +7,15 @@ postCategory: 'smartaoe'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.0.0'
+    version: 'v1.0.3'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.3'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.0.3/SmartAoE'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.0/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.0.3'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.0.3/SmartAoE_v1.0.3.zip'
-lastUpdated: 2026-11-02
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.0/SmartAoE_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.0/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.0.3/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.0/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improves Jumpgate support, adds D&D 2024 sheet support and tidies up the code, with no breaking changes to existing macros.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages.
 
 ---
 
@@ -72,11 +72,22 @@ SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 
   title="SmartAoE v1.0.3 for Roll20: Areas of Effect, Saves and Damage on the Grid (How-To)"
 />
 
-This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example.
+This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 aren't in the video.
 
 ---
 
 ## Key Features
+
+### Spell Templates
+
+Ready-made shapes for about 60 common area spells and attacks from the 2014 and 2024 _Player's Handbooks_ and _Tasha's Cauldron of Everything_. A template gives the name, shape and size only: add the save, damage and markers your game needs as parameters after the name. Select the caster's token and run `!smartaoe spells` for a menu, or `!smartaoe spells macro` to make an **AoESpells** macro that opens it. The **Spell rules** setting picks which _Player's Handbook_ the templates follow.
+
+```
+!smartaoe spells
+!smartaoe spell fireball --dc|15 --saveFormula|5eDEX --damageFormula1|[[8d6]] --damageType1|fire
+```
+
+Areas that last, such as _Spirit Guardians_ or _Cloudkill_, keep their control token for Trigger-Target; the others are removed once triggered.
 
 ### Shapes at Any Angle
 
@@ -122,6 +133,15 @@ On first start, SmartAoE sets everything up for you:
 - Token actions for **CW**, **CCW**, **Trigger-ALL** and **Trigger-Target**.
 - An **AoEGenerator** GM macro that whispers a chat menu of those abilities.
 - A GM-only **SmartAoE — Help & Reference** handout in the Journal, covering every command, every parameter, example macros and tips. It reads well in both Roll20 light and dark mode, and `!smarthelp` rebuilds it on demand.
+- A welcome card the first time it starts. After that it says nothing at start-up unless **Show the ready message at load** is on.
+
+### Menu and Settings
+
+`!smartaoe menu` whispers the spell templates, the plain shapes menu, Help and Settings, and for the GM, buttons to make the AoESpells macro and to clear the AoE links. The settings card has **Language**, **Spell rules** and **Show the ready message at load**, also on the Mod's page in the API Scripts screen.
+
+### Available in 24 Languages
+
+Menus, messages, chat cards and the Help handout come in 24 languages. Click a language's code in the Help handout's Languages table to switch. Hebrew reads from right to left. Commands, `--parameters` and spell names stay in English.
 
 ### Extras
 
@@ -137,6 +157,15 @@ On first start, SmartAoE sets everything up for you:
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.1.0
+
+- **Spell templates** for about 60 common area spells and attacks, from a chat menu or an **AoESpells** macro.
+- **A menu, settings and 24 languages**, with an optional ready card at each start.
+- **The house look** shared by MidNiteShadow7's Mods: chat cards that read the same in light and dark mode, with buttons that line up.
+- **Fixes**: another AoE's control token is no longer a target, a selected drawing is no longer taken for the caster, an AoE that can't be made no longer spends a spell slot, and two AoEs cast at once can't both use a resource's last use.
+
+The full list is in the [release post](/posts/smartaoe-v110/) and the changelog.
 
 ## What's New in Version 1.0.3
 
