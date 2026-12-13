@@ -1,0 +1,54 @@
+---
+title: 'GMEyesOnly v1.1.0'
+summary: "GMEyesOnly v1.1.0 gets the look shared by MidNiteShadow7's Mods: an optional ready message, language buttons in the Help handout, the Mod icon on every chat card and buttons that line up, with every translation read through again and Hebrew cards that read from right to left."
+date: 2026-12-13T06:00:00Z
+category: 'GMEyesOnly'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-gmeyesonly-cover.jpg'
+heroAlt: 'GMEyesOnly mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+GMEyesOnly v1.1.0 brings it in line with my other Mods. There is an optional ready message at load, the Help handout has language buttons, every chat card shows the Mod's icon, and the buttons line up. Every language has been read through again, Hebrew now reads from right to left in chat, and game system names and Pathfinder 2e Lore skills are translated at last.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load**, a new setting (off by default, also on the Mod's page in the API Scripts screen). It whispers the GM a short card with **Menu**, **Help**, **Settings** and **Hide at load** buttons each time the API sandbox starts. The welcome card on a first install now has **Help** and **Settings** buttons too.
+- **Language buttons** in the Help handout: each code in the Languages table switches GMEyesOnly to that language, and the language in use is highlighted.
+- The GMEyesOnly icon at the left of every chat card's header. Handouts already show it as their Journal icon.
+
+### Changed
+
+- Every button in chat cards and handouts is the same size as its neighbours and lines up with them. Menus are grids of equal columns, the settings buttons form one fixed-width column, and long values wrap inside the button.
+- Every language has been read through again. Game terms follow each language's official D&D 5e and Pathfinder 2e books where they exist, each thing has one name throughout, the Help paragraphs read naturally, and no button label has a word long enough to break in the middle.
+- Each language uses one word for token, Command Deck, handout and GM, the same word as my other Mods (for example "SL" in German, "Panneau de commandes" in French and "fitxa" in Catalan, where the character sheet is now "full de personatge").
+
+### Fixed
+
+- Unticking a checkbox on the Mod's page in the API Scripts screen now turns that setting off.
+- In Hebrew, chat cards, one-line messages and errors now read from right to left. Values sit opposite their labels, handout headings start on the right, and commands, dice and signed numbers keep their order. Other languages are unchanged.
+- `!eyesonly set language` now refuses names built into JavaScript, such as `constructor`, as it does other unknown languages.
+- Game system names, such as "D&D 5e (2014 and 2024)", and Pathfinder 2e Lore skills, such as "Lore: Sailing", were shown in English in every language. They are now translated.
+- In languages with longer words, such as German and Russian, the last column of the Secret Rolls Log ran off the edge of the handout. All seven columns now fit.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/GMEyesOnly-v1.1.0/GMEyesOnly)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/GMEyesOnly-v1.1.0/GMEyesOnly_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/GMEyesOnly-v1.1.0)
+
+Install it in place of v1.0.0 rather than running both. GMEyesOnly has no dependencies, and needs Mod Script Sandbox 1.5 for D&D 2024 sheets.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**GMEyesOnly Project Page**](https://midniteshadow.online/projects/roll20-mods/gmeyesonly/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
