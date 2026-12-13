@@ -1,0 +1,121 @@
+---
+title: 'RowForge'
+summary: 'Build a row once, make it anywhere: master rows on a template character are copied to any character as new rows, with placeholders, calculations and re-apply.'
+order: 24
+category: 'Character sheets'
+postCategory: 'rowforge'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'GitHub'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/RowForge-v1.0.0/RowForge'
+  - label: 'Direct Download'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/RowForge-v1.0.0/RowForge_v1.0.0.zip'
+lastUpdated: 2026-12-13
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Pathfinder Second Edition by Roll20'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/RowForge-v1.0.0/RowForge'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/RowForge-v1.0.0/RowForge/CHANGELOG.md'
+links:
+  - label: 'Row template format'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/RowForge-v1.0.0/RowForge/TEMPLATE_FORMAT.md'
+indexMedia: '../../assets/images/mods/mod-rowforge-cover.jpg'
+indexMediaAlt: 'RowForge mod cover image'
+hero: '../../assets/images/mods/mod-rowforge-hero.jpg'
+heroAlt: 'RowForge mod hero image'
+---
+
+## RowForge Overview
+
+Some character sheets are driven by text typed into their fields: roll-template text, attribute references, inline rolls and chat buttons. Typing the same attack or action into every character by hand is slow, and setting those fields from a chat command doesn't work, because Roll20 expands or mangles the codes in chat before any Mod sees them.
+
+RowForge lets you build a row once and make it anywhere. You type a **master row** into any repeating section of a template character's sheet, exactly as you would on a normal sheet. One button then copies it to another character as a new row, and asks only for what differs. The text is read from the sheet and written to the sheet, never passing through chat, so every character arrives as typed and nothing needs escaping.
+
+RowForge is a new Mod by me, MidNiteShadow7. It was tested on the Pathfinder Second Edition by Roll20 sheet, but the engine knows no game system.
+
+---
+
+## Key Features
+
+### Masters on a Template Character
+
+Choose a character that exists only to hold masters, and add a row to it whose name starts with `Master`, such as `Master Melee`. Fill in every field the way new rows should start. Select the token of the character that needs the row, type `!rowforge` and press **Create** beside the master. Made one by mistake? Press **Undo: delete this row**.
+
+### Placeholders
+
+A placeholder typed into a master's field is swapped for the real thing when a row is made:
+
+| You type           | The new row gets                                                             |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `%%row%%`          | Its own row ID, where a row has to refer to itself.                          |
+| `%%name%%`         | Its own name.                                                                |
+| `%%character%%`    | The name of the character it is made on.                                     |
+| `%%ask:Label%%`    | What you type or choose when asked "Label". Asked once, however many use it. |
+| `%%pick:bombs%%`   | The ID of a row you choose by name from that character's `bombs` section.    |
+| `%%attr:level%%`   | What the character's `level` attribute holds when the row is made.           |
+| `%%calc:level+2%%` | The answer to a sum.                                                         |
+| `%%field:name%%`   | What another field of the new row will hold.                                 |
+
+A row ID does the same job as `$0`, `$1` and so on, and doesn't break when rows are moved or deleted. A master can also name new rows from a pattern, such as the name of the chosen row.
+
+### Calculations
+
+Some fields are numbers the sheet works out for each character, such as a total attack bonus. A master can work them out itself with `%%calc:…%%`, from the character's attributes and the row's own fields. The calculations are kept in the master's options, where the sheet can't overwrite them, so you can go on editing the master on the sheet as usual.
+
+```
+!rowforge master --master Actions mule|ranged-strikes|Master Bomb --calc weapon_strike|%%calc:weapon_ability+weapon_proficiency+weapon_item+weapon_temporary%%
+```
+
+### Change a Master Later
+
+Every row remembers its master and the answers it was given. Change the master, then **Preview re-apply** to see what would change, or **Re-apply to all** to push it to every row made from it. Nothing is asked again. Fields changed on a row since it was made are left alone and listed, unless you choose to overwrite them. Fields can also be marked as written once (never re-applied) or never copied, for the whole game or for one master.
+
+### Existing Rows
+
+- **`adopt`** turns a good existing row into a master, swapping references by position for placeholders.
+- **`attach`** links a row typed by hand to a master, so a re-apply can correct it.
+- **`forget`** unlinks a row from its master, and **`delete`** removes a row RowForge made. RowForge never deletes a row it didn't make.
+
+### Easy to Drive
+
+- A chat menu with a **Create** button per master for the selected token, a card per master with its options and rows, and a list of rows made with **Re-apply**, **Forget** and **Delete** buttons.
+- A **Help** handout with a worked example.
+- A settings card for the template character, the master name prefix, the fields that hold a row's name, and the fields never copied or written once.
+- A welcome card on first install, and an optional ready card at each start with **Show the ready message at load** (off by default, also a One-Click checkbox).
+- Chat cards in the house look shared by MidNiteShadow7's Mods, which read the same in Roll20's light and dark themes.
+
+### Works With Other Mods
+
+Only the GM can use RowForge, but other Mods can send its commands. The `RowForge` object offers `masters`, `requirements`, `create`, `reapply` and `rows`, and the row template format is written down for other Mods to follow.
+
+---
+
+## Compatibility
+
+RowForge was tested in Jumpgate on the Pathfinder Second Edition by Roll20 sheet, with Mod Script Sandbox 1.5. It works with any character sheet that keeps its rows as attributes. Sheets built for Roll20's newer Beacon system, such as the D&D 2024 sheet, don't keep their rows where a Mod can write them, so RowForge can't make rows on those.
+
+Menus and the Help handout are in English. RowForge has no dependencies.
+
+---
+
+## Why Use It?
+
+A character sheet full of hand-typed attacks and actions is easy to get wrong and slow to fix. With RowForge you get the row right once, on the template character, and every character gets a working copy with one click. When the master changes, so do all its rows.
