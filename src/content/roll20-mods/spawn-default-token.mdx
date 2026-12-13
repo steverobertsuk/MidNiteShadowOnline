@@ -1,0 +1,130 @@
+---
+title: 'Spawn Default Token'
+summary: "Spawn copies of a character's default token at selected tokens, targets or tokens named by another Mod: how many, how they are arranged, their size, light, bars and other token settings."
+order: 25
+category: 'Token control'
+postCategory: 'spawn-default-token'
+status: 'Active'
+versions:
+  - label: 'One-Click'
+    version: 'v0.27'
+    url: ''
+  - label: 'GitHub'
+    version: 'v0.28'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SpawnDefaultToken-v0.28/Spawn%20Default%20Token'
+  - label: 'Direct Download'
+    version: 'v0.28'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SpawnDefaultToken-v0.28/SpawnDefaultToken_v0.28.zip'
+lastUpdated: 2026-12-13
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Legacy'
+    url: ''
+  - label: 'Any game system'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'David M.'
+    url: 'https://app.roll20.net/users/3987469'
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SpawnDefaultToken-v0.28/Spawn%20Default%20Token'
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SpawnDefaultToken-v0.28/Spawn%20Default%20Token/CHANGELOG.md'
+links:
+  - label: 'Roll20 Forum Post'
+    url: 'https://app.roll20.net/forum/post/12863305/'
+  - label: 'Original Roll20 Forum Thread'
+    url: 'https://app.roll20.net/forum/post/9649899/script-spawn-default-token-thread-2/'
+indexMedia: '../../assets/images/mods/mod-spawndefaulttoken-cover.jpg'
+indexMediaAlt: 'Spawn Default Token mod cover image'
+hero: '../../assets/images/mods/mod-spawndefaulttoken-hero.jpg'
+heroAlt: 'Spawn Default Token mod hero image'
+---
+
+## Spawn Default Token Overview
+
+Summoned wolves, a room full of goblins, a Flaming Sphere next to the caster: each means dragging a character's token onto the map, setting its size and bars, and doing it again for the next one.
+
+**Spawn Default Token** does it in one command. It places one or more copies of a character's **default token** at the selected tokens, at target tokens, or at tokens named by another Mod. You choose how many, how they are arranged, their size, light, bars and other token settings. You can also play an effect, animate the new tokens, or run an ability afterwards.
+
+Spawn Default Token was created by **David M.**, who wrote versions 0.0 to 0.26. I, MidNiteShadow7, maintain it from version 0.27, which lets other Mods run Spawn and fixes the bugs reported on the forum since 0.26. Version 0.28 adds pages without a grid, Updated Dynamic Lighting and many placement fixes.
+
+---
+
+## Key Features
+
+### Quick to Use
+
+Give the character a default token, select one or more tokens on the map, and type:
+
+```
+!Spawn --name|Goblin
+```
+
+A Goblin token appears on each selected token. `--name` is the only option you need; names are matched ignoring case. Commands can be split over several lines with `{{` and `}}`.
+
+### How Many and Where
+
+- `--qty` spawns several tokens at each origin token, and takes inline rolls such as `[[1d6]]` or a rollable table.
+- `--placement` arranges them: `stack`, `row`, `column`, `surround`, `grid #`, `burst #`, `cross #` or `random #`.
+- `--offset` moves the spawn point up to 50 squares from the origin token, and `--layer` picks the layer.
+- `--targets` spawns at target tokens instead, with a **Select Targets** button.
+
+### The Spawned Tokens
+
+Without `--size`, tokens take the default token's own size. Set the size, the side of a rollable table token, rotation, light, a token name, a tooltip and the three bars. `--mook|true` unlinks the bars so each token keeps its own hit points, and `--tokenProps` sets almost any other token property. `--controlledby` sets who controls the character being spawned.
+
+### Effects and Animation
+
+Play an effect such as `nova-fire` at each origin point, grow the new tokens from nothing with `--expand`, shrink or delete the selected or target tokens, and run an ability afterwards, for example to roll a spell's damage.
+
+```
+!Spawn --name|Brown Bear --resizeSource|0,0,20,50 --expand|20,50
+```
+
+### Help and Settings
+
+`!Spawn --help` whispers a short card with the common options and links to the README and the forum thread. `!Spawn --settings` (GM only) shows Spawn's one setting, **Show the ready message at load**. The first start after installing or upgrading whispers the GM a welcome card; after that Spawn stays quiet at start-up unless the setting is on. Errors and warnings are whispered in red and amber boxes that read the same in Roll20's light and dark themes.
+
+### Works With Other Mods
+
+A message from another Mod has no selected tokens, so `--ids` names the tokens to spawn at. Only the GM and other Mods may use it. An **It's a Trap!** trap can release its guardians at whoever triggers it:
+
+```
+!Spawn --name|Goblin --ids|TARGET_ID --qty|2 --placement|row --offset|0,1
+```
+
+---
+
+## What's New in Version 0.28
+
+- **Pages without a grid** use 70-pixel squares, so tokens no longer spawn on top of each other and `--size` works.
+- **Updated Dynamic Lighting**: spawned tokens show their light and vision straight away.
+- **`!Spawn --help`**, **`!Spawn --settings`**, a welcome card and an optional ready card, with the Mod's icon on every card.
+- **Fixes** to the edge of the page on grids that aren't one unit, offsets from tokens that aren't square, origin tokens of different sizes, placement names in capitals, `--rotation|0`, `--resizeSource` and `--resizeTarget`, `--side`, characters with no default token, and options with no value.
+
+The full list is in the [release post](/posts/spawn-default-token-v028/) and the changelog.
+
+---
+
+## Compatibility
+
+Spawn works in Jumpgate and Legacy games, with any game system. The default token's image must be in a Roll20 library (yours or the Marketplace): Mods can't use images from other websites. Tokens that would be off the page are not spawned, and Spawn says how many were left out.
+
+**Upgrading from 0.26 or earlier:** tokens now spawn at the default token's size. Add `--size|1` to commands that relied on the old 1×1 size. Spawn has no dependencies.
+
+---
+
+## Why Use It?
+
+Summons, swarms and spell effects are some of the most fun moments at the table, and some of the fiddliest to set up on a virtual tabletop. Spawn Default Token puts the right tokens in the right places in one click, so the fight can carry on.
+
+Thank you to David M. for creating Spawn Default Token. If you find it useful, you can support his work on [Patreon](https://www.patreon.com/djmoorehead).
