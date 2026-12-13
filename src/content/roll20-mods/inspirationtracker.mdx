@@ -7,15 +7,15 @@ postCategory: 'inspirationtracker'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v0.1.4'
+    version: 'v1.0.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/InspirationTracker-v1.0.0/InspirationTracker'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/InspirationTracker-v1.1.0/InspirationTracker'
   - label: 'Direct Download'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/InspirationTracker-v1.0.0/InspirationTracker_v1.0.0.zip'
-lastUpdated: 2026-11-19
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/InspirationTracker-v1.1.0/InspirationTracker_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,9 +33,9 @@ credits:
     url: 'https://app.roll20.net/users/1226016/robin'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/InspirationTracker-v1.0.0/InspirationTracker'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/InspirationTracker-v1.1.0/InspirationTracker'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/InspirationTracker-v1.0.0/InspirationTracker/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/InspirationTracker-v1.1.0/InspirationTracker/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:InspirationTracker'
 links:
@@ -66,7 +66,7 @@ InspirationTracker was created by **Robin Kuiper**, whose last release, 0.1.4, c
   title="InspirationTracker v1.0.0 for Roll20: Heroic Inspiration on the Sheet, the Token and in Chat"
 />
 
-This seven-minute video starts with a quick look at what InspirationTracker does, then goes through every feature of version 1.0.0: the Command Deck and menu, the character sheet, players, passing it on, the party, token markers, wording, points pools and translations.
+This seven-minute video starts with a quick look at what InspirationTracker does, then goes through every feature of version 1.0.0: the Command Deck and menu, the character sheet, players, passing it on, the party, token markers, wording, points pools and translations. The ready message and the new look from version 1.1.0 aren't in the video.
 
 ---
 
@@ -74,7 +74,7 @@ This seven-minute video starts with a quick look at what InspirationTracker does
 
 ### Quick to Use
 
-Type `!inspiration` in chat for the menu, or open the **Command Deck** handout, which has a button for every action. Select a token and click **Give**: the character gains inspiration, every token for that character shows the marker, and the chat says so. With a token selected, `!inspiration` gives it or takes it away, just as version 0.1 did.
+Type `!inspiration` in chat for the menu, or open the **Command Deck** handout, which has a button for every action. Turn on **Show the ready message at load** for a short card with **Menu**, **Help** and **Settings** buttons each time the sandbox starts. Select a token and click **Give**: the character gains inspiration, every token for that character shows the marker, and the chat says so. With a token selected, `!inspiration` gives it or takes it away, just as version 0.1 did.
 
 ### The Character Sheet
 
@@ -106,17 +106,27 @@ Set **Tracking** to **Points pool**, and Give, Remove and Spend work on points t
 
 The points are kept in the sheet resource box that has the pool's name, such as a box named Inspiration on the 2014 sheet, or in a plain attribute, so pools work on any sheet. The Party card says where each character's points are kept.
 
-The GM can rename the pool and add more, each with its own name, cost, maximum and token marker: hero points, luck, or a Bardic Inspiration pool with a maximum of 1 to mark who holds a die. Extra pools work beside the sheet's inspiration box.
+The GM can rename the pool and add more, named in any script, each with its own name, cost, maximum and token marker: hero points, luck, or a Bardic Inspiration pool with a maximum of 1 to mark who holds a die. Extra pools work beside the sheet's inspiration box.
 
 ### Available in 24 Languages
 
-The menu, messages and handouts are available in 24 languages, chosen in the settings.
+The menu, messages and handouts are available in 24 languages, chosen in the settings or with the language buttons in the Help handout. Hebrew cards and handouts read from right to left.
 
 ### Works With Other Mods
 
 Other Mods, such as ScriptCards, can send any of the commands, and the API offers `InspirationTracker.give`, `spend`, `remove`, `isInspired`, `points`, `givePoints` and `spendPoints`.
 
 ---
+
+## What's New in Version 1.1.0
+
+- The look shared by MidNiteShadow7's Mods: dark slate cards with the InspirationTracker icon, one-line confirmations and buttons that line up.
+- No card at every start unless you turn on the new **ready message at load**, and a **welcome card** on first install.
+- **Language buttons** in the Help handout, every translation read through, and Hebrew cards that read from right to left.
+- Points pools can be named in any script.
+- Unticked One-Click checkboxes now turn their setting off.
+
+The full list is in the [release post](/posts/inspirationtracker-v110/) and the changelog.
 
 ## What's New in Version 1.0.0
 
