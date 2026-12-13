@@ -7,15 +7,15 @@ postCategory: 'combat-encounter-director'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.0.1'
+    version: 'v1.0.4'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.4'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.0.4/CombatEncounterDirector'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CombatEncounterDirector_v1.1.0/CombatEncounterDirector'
   - label: 'Direct Download'
-    version: 'v1.0.4'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.0.4/CombatEncounterDirector_v1.0.4.zip'
-lastUpdated: 2026-12-07
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CombatEncounterDirector_v1.1.0/CombatEncounterDirector_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,7 +33,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/6/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CombatEncounterDirector_v1.0.4/CombatEncounterDirector/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CombatEncounterDirector_v1.1.0/CombatEncounterDirector/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Combat_Encounter_Director'
 links:
@@ -159,9 +159,24 @@ Combat Encounter Director is available in 24 languages.
 
 Menus, journals, chat output, and interface elements can all be displayed in the preferred language of the Game Master, helping make the mod accessible to a wider international audience.
 
-Choose the language with the **Language** button in the Config section of the Command Deck, or type `!ced config language <code>`, such as `!ced config language fr`.
+Choose the language with the **Language** button in the Config section of the Command Deck, by clicking a code in its Languages table, or type `!ced config language <code>`, such as `!ced config language fr`. The Status handout is named in the chosen language, and Hebrew reads from right to left.
+
+### Welcome and Ready Cards
+
+On first install the GM gets one welcome card with **Menu**, **Command Deck**, **Help** and **Settings** buttons. After that the sandbox starts quietly, unless **Show the ready message at load** is on (`!ced config ready-message on`, the Config section of the Command Deck, or One-Click).
 
 ---
+
+## What's New in Version 1.1.0
+
+Version 1.1.0 gives Combat Encounter Director the house look shared by my Mods:
+
+- **A welcome card** on first install, and an optional **ready message** at each start, in place of the Script Ready card and quick menu every GM used to get.
+- **Language buttons** in the Command Deck's Config section, and a Status handout named in the GM's language.
+- **The Mod's icon** on every chat card, the dark-slate look with CED's red accent, and **buttons that line up** in every card and the Command Deck.
+- **One-Click options no longer reset** settings changed in chat at every restart.
+- **Translations corrected** in all 23 languages, with each language's own D&D terms, and Hebrew that reads from right to left everywhere.
+- **Commands are whole words**: `!cedhide` and another Mod's `!cedric` no longer run CED commands.
 
 ## What's New in Version 1.0.4
 
