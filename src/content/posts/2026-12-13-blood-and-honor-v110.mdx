@@ -1,0 +1,55 @@
+---
+title: 'Blood and Honor v1.1.0'
+summary: 'Blood and Honor v1.1.0 gets the house look shared by my Mods: a welcome card, an optional ready message, language buttons in the Help handout, the Mod icon on every chat card, aligned buttons and corrected translations.'
+date: 2026-12-13T06:00:00Z
+category: 'Blood and Honor'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-bloodandhonor-cover.jpg'
+heroAlt: 'Blood and Honor mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Blood and Honor v1.1.0 gets the house look shared by my Mods. A first install gets a welcome card, the ready message at start-up is now optional, the Help handout's language codes switch the language, and every chat card carries the Mod's icon. The buttons line up, every translation has been read again, and Hebrew cards read from right to left. The blood itself works as before.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** (off by default, also a One-Click option): a short card each time the Mod starts, with the version and **Menu**, **Help**, **Settings** and **Hide at load** buttons.
+- A first install gets a welcome card once: what the Mod does, **Menu**, **Status**, **Help** and **Settings** buttons, and how to turn the ready message on.
+- The codes in the Help handout's Languages table are buttons that switch the Mod to that language.
+- The Mod's icon before the title of every chat card.
+
+### Changed
+
+- Chat cards and handouts use the dark-slate look shared by my Mods, keeping Blood and Honor's purple accent and buttons.
+- Every button is the same size as its neighbours and lines up with them, in the menus, the settings, levels, amounts and images cards, the Command Deck and the language buttons. Long values wrap inside the button instead of widening it.
+- The Languages table reads Code (with flag), Language, Own name, as in every Mod.
+- **Message at start-up** is replaced by **Show the ready message at load**. A game upgraded from 1.0.0 keeps its choice and doesn't get the welcome card.
+- Every text in the 23 translations was read again and corrected: game terms as players use them, one word for each thing across chat, menus and the Help handout, and button labels without words long enough to break in the middle. The Command Deck's subtitle is translated too.
+
+### Fixed
+
+- An unticked One-Click checkbox left its setting on. It now turns the setting off.
+- `!blood config language` with a language Blood and Honor doesn't have switched the game to English. It is now refused, and the language stays as it was. The One-Click option works the same way.
+- Names built into JavaScript, such as `constructor`, were taken for languages and blood colours. They are now refused.
+- In Hebrew, chat cards, warnings and errors now read from right to left, as the handouts did. Commands shown in the text stay left to right.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/Blood-and-Honor_v1.1.0/Blood-and-Honor)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Blood-and-Honor_v1.1.0/BloodAndHonor_v1.1.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/Blood-and-Honor_v1.1.0)
+
+Blood and Honor isn't in the Roll20 One-Click installer yet. Until it is, upload `BloodAndHonor.js` from the download to your game's Mod scripts. Blood and Honor works in Jumpgate games and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Blood and Honor Project Page**](https://midniteshadow.online/projects/roll20-mods/blood-and-honor/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
