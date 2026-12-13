@@ -10,12 +10,12 @@ versions:
     version: 'Unavailable'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Blood-and-Honor_v1.0.0/Blood-and-Honor'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Blood-and-Honor_v1.1.0/Blood-and-Honor'
   - label: 'Direct Download'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Blood-and-Honor_v1.0.0/BloodAndHonor_v1.0.0.zip'
-lastUpdated: 2026-12-07
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Blood-and-Honor_v1.1.0/BloodAndHonor_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,9 +33,9 @@ credits:
     url: 'https://app.roll20.net/users/104025/the-aaron'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Blood-and-Honor_v1.0.0/Blood-and-Honor'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Blood-and-Honor_v1.1.0/Blood-and-Honor'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Blood-and-Honor_v1.0.0/Blood-and-Honor/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Blood-and-Honor_v1.1.0/Blood-and-Honor/CHANGELOG.md'
 links:
   - label: 'Original Blood and Honor by John C.'
     url: 'https://gist.github.com/SplenectomY/097dac3e427ec50f32c9'
@@ -76,6 +76,8 @@ This six-minute video goes through the main features of version 1.0.0: getting s
 
 Six spatter images and three pool images are included, so there's nothing to paste into the script. Keep hit points in a token bar with a maximum: on **Auto**, Blood and Honor uses the bar DeathTracker or HealthColors uses, or bar 1. Type `!blood` in chat for the menu. The **Command Deck** handout has a button for every command, and the **Help** handout explains everything.
 
+A first install whispers the GM a welcome card with **Menu**, **Status**, **Help** and **Settings** buttons. After that the Mod starts quietly, unless **Show the ready message at load** is on.
+
 ### Spatters, Trails and Pools
 
 - **Spatter:** a token inside a blood level is hit. A bigger hit makes a bigger spatter.
@@ -111,7 +113,7 @@ Each of the nine images can be replaced with your own, restored or switched off,
 
 ### Available in 24 Languages
 
-The menu, messages and handouts are available in 24 languages, chosen on the settings card.
+The menu, messages and handouts are available in 24 languages, chosen on the settings card or by clicking a code in the Help handout's Languages table. Hebrew cards and handouts read from right to left.
 
 ### Works With Other Mods
 
@@ -126,6 +128,19 @@ None of these is needed: each is used when it's found.
 The API offers `BloodAndHonor.spatter`, `pool`, `trail`, `check`, `clear`, `count` and `isEnabled` for other Mods.
 
 ---
+
+## What's New in Version 1.1.0
+
+Version 1.1.0 gives Blood and Honor the house look shared by my Mods. The blood works as before.
+
+- **A welcome card** on first install, and an optional **ready message** at each start (**Show the ready message at load**, off by default, also a One-Click option). It replaces **Message at start-up**, and a game upgraded from 1.0.0 keeps its choice.
+- **Language buttons**: the codes in the Help handout's Languages table switch the language.
+- **The Mod's icon** on every chat card, and the dark-slate look with Blood and Honor's purple accent.
+- **Buttons that line up**, the same size as their neighbours, with long values wrapping inside them.
+- **Translations corrected** in all 23 languages, and Hebrew chat cards that read from right to left.
+- **Fixes**: an unticked One-Click checkbox now turns its setting off, and an unknown language is refused instead of switching the game to English.
+
+The full list is in the changelog.
 
 ## What's New in Version 1.0.0
 
