@@ -1,0 +1,61 @@
+---
+title: 'Resizer v1.1.0'
+summary: "Resizer v1.1.0 gets the house look shared by MidNiteShadow7's Mods: an optional ready message, language buttons in the Help handout, the Resizer icon on every chat card and buttons that line up. Calibrate and Fit to page now work on turned maps."
+date: 2026-12-13T06:00:00Z
+category: 'Resizer'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-resizer-cover.jpg'
+heroAlt: 'Resizer mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Resizer v1.1.0 brings the look shared by MidNiteShadow7's Mods: the Resizer icon on every chat card, colours that read the same in light and dark mode, and buttons that line up. Resizer is quiet at start-up unless you turn on the new ready message, every translation has been read through and corrected, and Calibrate and Fit to page now work on maps turned on their side.
+
+## Change Log
+
+### Added
+
+- **Ready message**: a new setting, **Show the ready message at load** (off by default, also a checkbox on the Mod's page in the API Scripts screen), whispers the GM a short card with Menu, Help, Settings and Hide at load buttons each time the API sandbox starts.
+- **Language buttons** in the Help handout: click a code in the Languages table to switch Resizer to that language. The language in use is highlighted.
+- The Resizer icon at the left of every chat card's header.
+
+### Changed
+
+- Resizer says nothing at start-up after its first install unless the ready message is turned on. The first start (or the first after replacing 0.0.9) still whispers a welcome card, now with Menu, Command Deck, Help and Settings buttons. 1.0.0 whispered "Resizer is ready." at every start.
+- Chat cards and handouts use the dark-slate colours shared by MidNiteShadow7's Mods, keeping Resizer's teal accent. Short confirmations are a one-line box instead of a whole card.
+- Every button in the chat cards and the Command Deck lines up with its neighbours, and every button in a card or handout is the same height. Long labels wrap inside the button and are never cut short.
+- The Help and Command Deck handouts take their names in Resizer's language (German: **Resizer - Hilfe**). Changing the language renames them where they are in the Journal.
+- Every translation was read through and corrected: creature sizes use each language's official D&D 5e words where there are some, the Help handout reads naturally, and the same thing has the same name in chat, menus and handouts.
+
+### Fixed
+
+- **Calibrate** works on maps turned 90° or 270°, as the Help handout says. It refused them.
+- **Fit to page** works on graphics turned 90° or 270°. A turned map came out stretched, sticking out past two edges of the page and short of the other two.
+- In Hebrew, chat cards, one-line messages, warnings and errors read from right to left, as the handouts did. Commands and sizes stay left to right.
+- The **Centre** button's question offers "Across only". It read "Squares across the box", which is Calibrate's question.
+- A changed setting is named as the Settings card names it, in the GM's language: "Keep token size when zooming is now On." It showed the setting's code name and raw value.
+- A label whose longest word does not fit its button, such as German "Einstellungen", is drawn a little smaller so the word stays whole.
+- `!resizer set language` with a language Resizer does not have is refused. It switched to English.
+- `!resizer constructor`, and other words every JavaScript object knows, answer "Unknown command".
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/Resizer-v1.1.0/Resizer)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Resizer-v1.1.0/Resizer_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/Resizer-v1.1.0)
+
+Replace v1.0.0 or 0.0.9 rather than running both. Resizer works in Jumpgate and Legacy games, with any game system, and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Resizer Project Page**](https://midniteshadow.online/projects/roll20-mods/resizer/)
+
+Thank you to Robin Kuiper for creating Resizer.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
