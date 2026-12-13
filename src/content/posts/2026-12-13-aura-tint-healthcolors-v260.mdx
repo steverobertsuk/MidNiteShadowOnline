@@ -1,0 +1,71 @@
+---
+title: 'Aura/Tint HealthColors API v2.6.0'
+summary: "HealthColors v2.6.0 speaks 24 languages, gets the look shared by MidNiteShadow7's Mods with an optional ready message, and fixes fourteen bugs, among them the blue colour above maximum HP and One-Click checkboxes that could not be turned off."
+date: 2026-12-13T06:00:00Z
+category: 'HealthColors'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-healthcolors-cover.jpg'
+heroAlt: 'HealthColors mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+HealthColors v2.6.0 is now available in 24 languages. It gets the look shared by my other Mods, a welcome card and an optional ready message, and fixes fourteen bugs, most of them long-standing. Tokens above their maximum HP turn blue again, as the help has always said they should.
+
+## Change Log
+
+### Added
+
+- **24 languages.** The menu, every message and the Help handout can be shown in Afrikaans, Catalan, Chinese (Traditional), Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hungarian, Italian, Japanese, Korean, Polish, Portuguese (Portugal and Brazil), Russian, Spanish, Swedish, Turkish or Ukrainian. Choose one with the new **Language** row in the menu, `!aura set language <code>`, the One-Click **Language** option, or the code buttons in the Help handout's new **Languages** table.
+- **`!aura set <setting> <value>`** changes one setting by its One-Click option name, with the same checks as the One-Click dialog.
+- **A welcome card on first start**, with **Menu**, **Refresh All**, **Help** and **Update Selected** buttons. After that, a short **ready card** (Menu, Help, Refresh All and **Hide at load**) appears at each sandbox start only when the new **showReadyMessage** setting is on. It is off by default, and is also a menu row, **Ready message at load**, and a One-Click checkbox.
+- The Help handout has **Languages** and **Credits** sections, and shows the language and ready message settings under Current settings.
+
+```
+!aura set language fr
+!aura set showReadyMessage on
+```
+
+### Changed
+
+- **A new look.** Chat messages, the GM menu, the `!aura settings` snapshot and the Help handout use the dark slate style shared by my Mods, with the HealthColors icon on every card header and as the handout's Journal icon. They read the same in Roll20's light and dark themes. Short status messages are one-line boxes, and warnings and errors are amber and red boxes.
+- **Buttons line up.** In the menu every button has the same width and right edge, and a long value wraps inside its button instead of widening it or being cut short. Button grids have equal columns, and every button in a card is as tall as the one with the longest label. The Heal/Hurt buttons in `!aura listfx`, the Dying/Stable buttons in `!aura deathsaves markers` and the language buttons in the Help handout line up from row to row. The death save tools (Sync Selected, Markers) are a full-width pair under their label.
+- The old "Script Ready" whisper at every start is replaced by the welcome card and the optional ready card.
+- Existing Help handouts get the Journal icon at start-up.
+- A player who isn't a GM is told so in a red box whispered to them.
+
+### Fixed
+
+- **Above maximum HP the colour is blue again.** Since 2.0.0 temporary HP showed the healthy colour instead of blue.
+- **An unticked One-Click checkbox now turns its setting off.** Before, a checkbox could never be turned off from the One-Click dialog once it had been on.
+- **Only `!aura` itself is answered.** Commands that merely started with `!aura`, such as `!auras`, were taken as `!aura`.
+- **The "you must be a GM" reply reaches the player**, even when their name has spaces in it.
+- **A death sound list with spaces after the commas works.** `Thud, Bang` looked for a track called " Bang".
+- **`HealthColors.update(token)`** no longer fails for a token it hasn't seen change.
+- **Chat input echoed back to the GM is shown as typed**, so a value such as `@{selected|hp}` in `!aura bar` is shown instead of being run.
+- **Hebrew reads from right to left in chat.** Sentences mixing Hebrew with numbers or English no longer come out in the wrong order. Labels sit on the right with their buttons on the left, and commands stay left to right, in chat and in the Help handout.
+- **`!aura set` refuses a bad value.** It kept the old value but replied as if the new one had been set. It now says the value can't be used, lists the values there are and says what the setting still is. An unknown palette in `!aura palette` is refused the same way.
+- **Names built into JavaScript, such as `constructor`, are refused as palettes and death save fields.** They were accepted, and then stopped the script at the next HP change or death save check. One already saved no longer does any harm.
+- **A radius can be typed with a decimal comma.** `!aura size 0,35` set a radius of 0; it now means 0.35, as the Help handout writes it in many languages.
+- **Short commands refuse a bad value too.** `!aura size -3`, `!aura opacity 0`, `!aura a1shape triangle` and the like kept the setting without a word. They now say what was wrong, what can be used and what the setting still is.
+- **A language HealthColors doesn't have is refused.** `!aura set language klingon` replied as if it had been set. It now says the language is unknown and lists the codes to choose from.
+- **An unknown `!aura` option says so**, instead of announcing a token update, changing nothing and showing the menu.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.6.0; until then One-Click installs v2.5.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.0/HealthColors)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.0/HealthColors_v2.6.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/HealthColors-v2.6.0)
+
+The [v2.4.0 How-To video](/posts/aura-tint-healthcolors-v240-how-to-video/) still shows every other feature.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Aura/Tint HealthColors Project Page**](https://midniteshadow.online/projects/roll20-mods/aura-tint-healthcolors/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
