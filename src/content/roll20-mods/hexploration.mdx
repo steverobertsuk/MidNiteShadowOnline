@@ -7,15 +7,15 @@ postCategory: 'hexploration'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.3'
+    version: 'v2.0.3'
     url: ''
   - label: 'GitHub'
-    version: 'v2.0.3'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Hexploration-v2.0.3/Hexploration'
+    version: 'v2.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Hexploration-v2.1.0/Hexploration'
   - label: 'Direct Download'
-    version: 'v2.0.3'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Hexploration-v2.0.3/Hexploration_v2.0.3.zip'
-lastUpdated: 2026-11-01
+    version: 'v2.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Hexploration-v2.1.0/Hexploration_v2.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -35,9 +35,9 @@ credits:
     url: 'https://app.roll20.net/users/46544/ada-l'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/Hexploration'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Hexploration-v2.1.0/Hexploration'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Hexploration-v2.0.3/Hexploration/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Hexploration-v2.1.0/Hexploration/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Hexploration'
 links:
@@ -68,7 +68,7 @@ Hexploration was created by **Ada Lindberg**. Version 2 is a full rewrite by me,
   title="Hexploration v2.0.3 for Roll20: Hide Your Hex Map and Reveal It as the Party Explores (How-To)"
 />
 
-This nine-minute video goes through every feature of Hexploration v2.0.3: getting started, hidden locations, terrain that blocks sight, covering the map, exploring, hidden monsters, sight and Glimpse mode, the GM tools, per-page settings, rescanning and resetting a page, and translations.
+This nine-minute video goes through every feature of Hexploration v2.0.3: getting started, hidden locations, terrain that blocks sight, covering the map, exploring, hidden monsters, sight and Glimpse mode, the GM tools, per-page settings, rescanning and resetting a page, and translations. Map pins, area locations, hidden places, explorers and the new look from version 2.1.0 aren't in the video.
 
 ---
 
@@ -96,6 +96,13 @@ This nine-minute video goes through every feature of Hexploration v2.0.3: gettin
 
 Select a token for an important place and click **Mark Location** before filling. The token is hidden under the hexes and announced in chat, to everyone or to the GM only, when it is discovered, with an optional ping to show the players where. Hexes can also be given names that only the GM sees. In Jumpgate, the names show over covered hexes when Hex Layer is set to the token layer.
 
+### Pins, Areas, Hidden Places and Explorers
+
+- **Map pins** can be hidden locations too. While the hex is covered, the pin is visible to the GM only; when it is revealed the pin is shown again and its title is announced.
+- **Area locations**: a token that covers several hexes, such as a village or a forest, is hidden under all of them, and revealing any one uncovers the whole area with one announcement.
+- **Hidden places** (`!hexploration place <name>`, or the **Hidden Place** button) name the selected hexes and mark each with a red reticle on the GM layer. When a place is found it is announced, and its reticle turns grey and stays for the GM.
+- **Explorers** (`!hexploration explorer`): a house, wagon, ship or party marker reveals hexes like a character token, whoever controls it.
+
 ### Monsters Stay Hidden
 
 Roll20 draws token names, bars and auras above everything else on the map. With **Hide Covered Tokens** on, tokens under a covered hex have their player-visible name, bars and auras switched off until the hex is uncovered, so the creatures waiting in the dark don't give themselves away.
@@ -113,10 +120,12 @@ Roll20 draws token names, bars and auras above everything else on the map. With 
 
 - A GM-only **Hexploration - Command Deck** handout with a button for every action.
 - A GM-only **Hexploration - Help** handout with full instructions.
+- Both handouts are named in the GM's language.
+- An optional **ready message at load**, with Menu, Help and Settings buttons.
 
 ### Available in 24 Languages
 
-Messages, menus and handouts are available in 24 languages, chosen with `!hexploration set language` or the Language option on the Mod's One-Click settings page.
+Messages, menus and handouts are available in 24 languages, chosen with `!hexploration set language`, the Language option on the Mod's One-Click settings page or the language buttons in the Help handout. Hebrew cards read from right to left.
 
 ### Works With Other Mods
 
@@ -126,6 +135,16 @@ Messages, menus and handouts are available in 24 languages, chosen with `!hexplo
 - Other Mods can call `Hexploration.revealAround(token)`.
 
 ---
+
+## What's New in Version 2.1.0
+
+- **Map pins** and **area locations** can be hidden under the hexes.
+- **Hidden places** marked with a reticle only the GM sees, grey once found.
+- **Explorer tokens**: a house, wagon, ship or party marker can reveal hexes.
+- The look shared by MidNiteShadow7's Mods, an optional **ready message at load**, **language buttons** in the Help handout, and every translation read through.
+- Hexes stay filed under the right cell after the grid moves, Calibrate copes with Roll20's map alignment, and a hidden location taken from the map layer goes back there.
+
+The full list is in the [release post](/posts/hexploration-v210/) and the changelog.
 
 ## What's New in Version 2.0.3
 
