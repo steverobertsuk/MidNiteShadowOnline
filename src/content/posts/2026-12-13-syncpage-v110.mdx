@@ -1,0 +1,58 @@
+---
+title: 'SyncPage v1.1.0'
+summary: "SyncPage v1.1.0 gets the house look shared by MidNiteShadow7's Mods: an optional ready message, language buttons in the Help handout, the SyncPage icon on every chat card and buttons that line up. Names holding dice rolls now show as plain text."
+date: 2026-12-13T06:00:00Z
+category: 'SyncPage'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-syncpage-cover.jpg'
+heroAlt: 'SyncPage mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SyncPage v1.1.0 brings the look shared by MidNiteShadow7's Mods: the SyncPage icon on every chat card, colours that read the same in light and dark mode, and buttons that line up. SyncPage is quiet at start-up unless you turn on the new ready message. Every translation was reviewed, Hebrew cards read from right to left, and names holding dice rolls or other chat syntax show as plain text.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** setting, off by default (also a One-Click checkbox). When it is on, each sandbox start whispers the GM a ready card with **Menu**, **Help**, **Settings** and **Hide at load** buttons. A first install gets a welcome card once, with **Menu**, **Make a group from this page**, **Help** and **Settings**.
+- Click a code in the Languages table of the **SyncPage - Help** handout to switch to that language. The language in use is highlighted.
+- The SyncPage icon in the header of every chat card.
+
+### Changed
+
+- Chat cards and handouts use the dark-slate colours shared by MidNiteShadow7's Mods, so they read the same in Roll20's light and dark modes. SyncPage keeps its purple accent and buttons.
+- Short replies, such as confirmations and the page a player is on, are a one-line message instead of a whole card.
+- Buttons in chat cards and handouts are the same size and line up. Long labels such as page and group names wrap inside the button instead of being cut short with "…". Buttons beside a label (Restore in the recycle bin, Copy and Keep here for unmatched objects) sit in columns of fixed width. The Command Deck uses the same grid.
+- Every translation was read and corrected: game and Roll20 terms, one word for each thing, and Help handout paragraphs that read naturally. The Command Deck handout's heading is translated.
+
+### Fixed
+
+- Unticking **Mirror page settings** on the Mod's One-Click settings page did not turn it off.
+- In Hebrew, chat cards, one-line messages, warnings and errors now read from right to left, as the handouts did. Commands stay left to right.
+- Dice rolls, macros and other chat syntax in the names of objects, pages, groups and players show as plain text in SyncPage's cards and buttons. Before, a text reading `[[1d6]]` was rolled each time a card showed it.
+- The **Add this page to a group** button finds a group whose name has a comma, a quotation mark or a vertical bar in it.
+- A button label whose longest word did not fit its button, such as German "Einstellungen", is drawn a little smaller so the word stays whole.
+- `!syncpage set language` refuses names built into JavaScript, such as `constructor`.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SyncPage-v1.1.0/SyncPage)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SyncPage-v1.1.0/SyncPage_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SyncPage-v1.1.0)
+
+Replace v1.0.0 or 0.1.9 rather than running both. SyncPage works in Jumpgate and Legacy games and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SyncPage Project Page**](https://midniteshadow.online/projects/roll20-mods/syncpage/)
+
+Thank you to Robin Kuiper for creating SyncPage.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
