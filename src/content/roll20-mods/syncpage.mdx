@@ -7,15 +7,15 @@ postCategory: 'syncpage'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v0.1.9'
+    version: 'v1.0.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SyncPage-v1.0.0/SyncPage'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SyncPage-v1.1.0/SyncPage'
   - label: 'Direct Download'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SyncPage-v1.0.0/SyncPage_v1.0.0.zip'
-lastUpdated: 2026-11-18
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SyncPage-v1.1.0/SyncPage_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,9 +33,9 @@ credits:
     url: 'https://app.roll20.net/users/1226016/robin'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SyncPage-v1.0.0/SyncPage'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SyncPage-v1.1.0/SyncPage'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SyncPage-v1.0.0/SyncPage/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SyncPage-v1.1.0/SyncPage/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SyncPage'
 links:
@@ -68,7 +68,7 @@ SyncPage was created by **Robin Kuiper**, whose last release, 0.1.9, came out in
   title="SyncPage v1.0.0 for Roll20: Hide Tokens from Some Players, Not Others, with Synced Map Copies"
 />
 
-This seven-minute video starts with why you'd want SyncPage, with the GM's and a player's screens side by side, then goes through every feature of version 1.0.0: sync groups, mirroring, hiding per page, players, repair, undo, settings and translations.
+This seven-minute video starts with why you'd want SyncPage, with the GM's and a player's screens side by side, then goes through every feature of version 1.0.0: sync groups, mirroring, hiding per page, players, repair, undo, settings and translations. The ready message and the new look from version 1.1.0 aren't in the video.
 
 ---
 
@@ -106,15 +106,26 @@ The **Players** card shows who is on which copy, with a button per page to move 
 
 Every setting can be changed for all groups or for one: what a delete does (everywhere, source page only, unlink, or **Ask**), how copies are hidden, what happens to objects that match nothing, which token properties (such as vision) and page settings (such as darkness) each page keeps for itself, and which layers aren't synced.
 
+SyncPage whispers a welcome card on its first install. After that it says nothing at start-up unless **Show the ready message at load** is on.
+
 ### Available in 24 Languages
 
-The menu, messages and handouts are available in 24 languages, chosen on the settings card.
+The menu, messages and handouts are available in 24 languages, chosen on the settings card or by clicking a language's code in the Help handout. Hebrew reads from right to left.
 
 ### Works With Other Mods
 
 The API offers `SyncPage.getGroup`, `getLinked`, `notify`, `isHidden`, `onSync` and `repair`, so other Mods can work with linked copies.
 
 ---
+
+## What's New in Version 1.1.0
+
+- **Ready message**: an optional card at each start with Menu, Help, Settings and Hide at load buttons. It is off by default.
+- **The house look** shared by MidNiteShadow7's Mods: the SyncPage icon on every chat card, dark-slate colours with SyncPage's purple accent, and buttons that line up, with long page and group names wrapping instead of being cut short.
+- **Language buttons** in the Help handout, every translation reviewed, and Hebrew cards that read from right to left.
+- **Fixes**: dice rolls and other chat syntax in names show as plain text, unticking **Mirror page settings** on the One-Click page turns it off, and **Add this page to a group** finds groups with a comma, quotation mark or vertical bar in their name.
+
+The full list is in the [release post](/posts/syncpage-v110/) and the changelog.
 
 ## What's New in Version 1.0.0
 
