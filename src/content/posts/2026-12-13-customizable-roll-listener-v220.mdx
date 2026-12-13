@@ -1,0 +1,64 @@
+---
+title: 'Customizable Roll Listener v2.2.0'
+summary: 'Customizable Roll Listener v2.2.0 makes listeners upgraded from version 1 check API commands again, checks only the d20 a D&D 5E (2014) sheet keeps, and gets the house look shared by my Mods: an optional ready message, language buttons in the Help handout and the Mod icon on every chat card.'
+date: 2026-12-13T06:00:00Z
+category: 'Customizable Roll Listener'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-customizablerolllistener-cover.jpg'
+heroAlt: 'Customizable Roll Listener mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Customizable Roll Listener v2.2.0 fixes two problems with listeners. Listeners upgraded from version 1 had stopped reacting to API commands without a warning, and the D&D 5E (2014) sheet's hidden second d20 could set off a crit or fumble listener. Both are fixed. CRL also gets the house look shared by my Mods: a welcome card, an optional ready message, language buttons in the Help handout and the Mod icon on every chat card.
+
+## Change Log
+
+### Added
+
+- A welcome card on first install, with **Menu**, **New Listener**, **Help** and **Settings** buttons.
+- **Show the ready message at load** (`!crl config showReadyMessage on`, or the One-Click checkbox). When it is on, the GM gets a short ready card each time the API sandbox starts, with **Menu**, **Help**, **Settings** and **Hide at load** buttons. It is off by default. Start-up notices, such as listeners restored from the store character, still reach the GM.
+- In the Help handout's Languages table, each language code is a button that switches CRL to that language.
+- `!crl allowapi` lets every listener that skips API commands check them in one go, for games with many listeners upgraded by 2.0.0 to 2.1.0. It names the listeners first and asks before changing them. The API command hint offers it as a **Fix All Listeners** button when more than one listener skips API commands.
+
+```
+!crl allowapi
+```
+
+### Changed
+
+- Chat cards use the dark-slate colours shared by my Mods, with the Mod icon in the title bar, so they read the same in Roll20's light and dark modes. Short confirmations are one-line messages, and menus use button grids.
+- Every button lines up with its neighbours, in the menus, listener cards, settings, the Command Deck and the language buttons. Long labels wrap inside the button.
+- The Help and Command Deck handouts drop the dice emoji from their headers, and the Mod icon is their journal avatar.
+- Every translation was read and corrected by hand: official D&D 5e terms where the game has been translated, one word for each thing across chat, menus and handouts, and Help paragraphs that read naturally.
+- Every language uses the same word for token, Command Deck, handout and GM as my other Mods.
+
+### Fixed
+
+- **Listeners upgraded from version 1 check API commands again.** Version 1 checked every message, so a listener could react to a macro line such as `!splay fireballsound`. Versions 2.0.0 to 2.1.0 converted listeners to skip API commands, and those listeners stopped firing without a warning. Listeners converted now check every message type. For games already upgraded, the first time a listener would have matched an API command, CRL whispers the GM a button that lets it check API commands. Reported on the Roll20 forum.
+- **Rolls from the D&D 5E by Roll20 (2014) sheet check only the d20 the sheet keeps.** The sheet always rolls two, so a hidden second d20 on a normal roll, the lower die with advantage or the higher die with disadvantage could set off a crit or fumble listener. With the sheet's "always roll advantage" setting both still count, because the player chooses. The inspector marks the roll that was not kept.
+- `--results` with a name built into JavaScript, such as `constructor`, was accepted, and the new listener then fired on every message. It is now refused. A saved listener whose roll results are all unusable is switched off, so it can't fire on everything.
+- `!crl config language` and the One-Click option refuse those names too.
+- Listener names, options and settings typed in chat no longer match names built into JavaScript. Commands such as `!crl show constructor` are now refused as unknown. A listener that really has such a name works.
+- In Hebrew, chat cards, one-line messages, warnings and errors now read from right to left, as the handouts did. Commands and options stay left to right.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.2.0; until then One-Click installs v2.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.2.0/Customizable-Roll-Listener)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.2.0/CRL_v2.2.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/CustomizableRollListener-v2.2.0)
+
+Customizable Roll Listener has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Customizable Roll Listener Project Page**](https://midniteshadow.online/projects/roll20-mods/customizable-roll-listener/)
+
+Thank you to Scott C. for creating Customizable Roll Listener, and to The Aaron for keeping it going.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
