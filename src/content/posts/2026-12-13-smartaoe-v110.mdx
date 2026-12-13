@@ -1,0 +1,73 @@
+---
+title: 'SmartAoE v1.1.0'
+summary: 'SmartAoE v1.1.0 adds spell templates for about 60 common area spells, a menu, settings and 24 languages, with chat cards in the house look and a round of fixes to targeting, resources and cones.'
+date: 2026-12-13T06:00:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.1.0 adds **spell templates**: ready-made shapes for about 60 common area spells and attacks, so a Fireball or a Cone of Cold no longer needs its own macro. It also gets a menu, settings, 24 languages and the house look shared by MidNiteShadow7's Mods, and fixes a round of bugs. Existing macros work as before.
+
+## Change Log
+
+### Added
+
+- **Spell templates** for common area spells and attacks from the 2014 and 2024 _Player's Handbooks_ and _Tasha's Cauldron of Everything_. They give the name, shape and size only; you add the save, damage and markers. `!smartaoe spells` whispers a menu (`2014`, `2024`, `tce` or `all` for another list), `!smartaoe spell <name>` draws one for the selected token with your own parameters after it, and `!smartaoe spells macro` makes an **AoESpells** macro that opens the menu. Areas that last, such as _Spirit Guardians_ or _Cloudkill_, keep their control token for Trigger-Target; the others are removed once triggered.
+- **Settings** (`!smartaoe set`, or the Mod's page in the API Scripts screen): **Language**, **Spell rules** (which _Player's Handbook_ the templates follow: its list, the sizes that changed, such as _Sleep_, and the grid rule) and **Show the ready message at load**.
+- **`!smartaoe menu`**: spell templates, the plain shapes menu (`!smartaoe shapes`, the same shapes as the AoEGenerator macro), Help and Settings, and for the GM a button to make the AoESpells macro and one to clear the AoE links (it asks you to type YES).
+- **A welcome card** the first time SmartAoE starts, and an optional **ready card** at every start with Menu, Help, Settings and Hide at load buttons. It is off by default.
+- **24 languages** for menus, messages, chat cards and the Help handout. Click a language's code in the Help handout's Languages table to switch; the handout's name follows the language. Spell names, typed words and `--parameters` stay in English.
+
+```
+!smartaoe spells
+!smartaoe spell fireball --dc|15 --saveFormula|5eDEX --damageFormula1|[[8d6]] --damageType1|fire
+!smartaoe spells macro
+```
+
+### Changed
+
+- **Messages and chat cards use the house style**: dark slate with light text, so they read the same in Roll20's light and dark themes, with SmartAoE's orange accent and its icon in the card header. Problems show in a red box. The results card's `--titleCardBackground`, `--tableBGColor` and other style parameters still work.
+- **Buttons line up.** In every card and the Help handout, buttons in a grid or a column are the same size, whatever their label or language. The results card's Roll, P/F and Damage columns are a little wider, so their headings fit in every language.
+- **The Help handout** is rebuilt in the same style and in the chosen language, with the spell templates, settings and languages.
+- `--instant|false` now turns `--instant` off, so it can undo a template's `--instant|true`.
+- Two AoEs redrawn at the same time can no longer mix up each other's squares.
+
+### Fixed
+
+- **Another AoE's control token is no longer a target.** An AoE whose caster is its own control token (`--controlTokName|self`, such as Spirit Guardians) listed and damaged a nearby AoE's reticle as if it were a creature.
+- **A drawing in the selection**, such as an earlier AoE's template, is no longer taken for the caster. With no token selected, SmartAoE whispers to select the caster, instead of telling everyone in chat that it could not find one.
+- **A plain `--aoeType|cone`** no longer whispers "Unable to determine cone width" every time. A cone with no width is a 90° cone, as documented.
+- **`!smartpinggm` and `!smartpingall`** typed with a token selected ping that token instead of saying "TokenID undefined does not exist".
+- **`--offset` with a negative y value on a large token** no longer starts the AoE half a token too low.
+- **`--controlTokName|self` with a cone, line or wall** is refused with the "Config Error" message, as documented.
+- **Triggering a caster with two or more AoEs** counts each AoE's cover on its own, so a token only partly in each no longer passes `--minTokArea` for the second when it should not.
+- **Nothing is left behind** when Roll20 will not make the AoE drawing: no stray control token and no turn tracker entry.
+- **An AoE that cannot be made costs nothing.** The `--resource` (such as a spell slot) is not spent, the `--casterCondition` is not added and the `--spawnSound` does not play.
+- **Two AoEs cast at the same moment cannot both use a resource's last use.** The second is told there is not enough.
+- **`!smartaoe set language`** refuses built-in JavaScript names such as `constructor`.
+- **Hebrew reads from right to left** in every chat card, message and results card, as it already did in the Help handout.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.0; until then One-Click installs v1.0.3).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.0/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.0/SmartAoE_v1.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.1.0)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support his work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
