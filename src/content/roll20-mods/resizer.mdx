@@ -7,15 +7,15 @@ postCategory: 'resizer'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v0.0.9'
+    version: 'v1.0.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Resizer-v1.0.0/Resizer'
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Resizer-v1.1.0/Resizer'
   - label: 'Direct Download'
-    version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Resizer-v1.0.0/Resizer_v1.0.0.zip'
-lastUpdated: 2026-11-08
+    version: 'v1.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Resizer-v1.1.0/Resizer_v1.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -35,9 +35,9 @@ credits:
     url: 'https://app.roll20.net/users/1226016/robin'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Resizer-v1.0.0/Resizer'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Resizer-v1.1.0/Resizer'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Resizer-v1.0.0/Resizer/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Resizer-v1.1.0/Resizer/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Resizer'
 links:
@@ -68,7 +68,7 @@ Resizer was created by **Robin Kuiper**, whose last release, 0.0.9, came out in 
   title="Resizer v1.0.0 for Roll20: Resize Tokens, Fit Maps to the Grid and Zoom Whole Pages (How-To)"
 />
 
-This four-minute video goes through every feature of Resizer v1.0.0: resizing tokens, fitting a map to the grid, zooming a page, zooming several pages at once, history and undo, the settings, and translations.
+This four-minute video goes through every feature of Resizer v1.0.0: resizing tokens, fitting a map to the grid, zooming a page, zooming several pages at once, history and undo, the settings, and translations. The ready message and the new look from version 1.1.0 aren't in the video.
 
 ---
 
@@ -114,17 +114,28 @@ Every change can be undone with the menu's **Undo** button. The last 10 changes 
 
 ### Settings
 
-The settings card has a button for each setting: keep token size when zooming, scale drawing line widths, delete the calibration box, the language, and an extra name for the command. `!rsz` works as well as `!resizer`.
+The settings card has a button for each setting: keep token size when zooming, scale drawing line widths, delete the calibration box, the language, an extra name for the command, and **Show the ready message at load**. `!rsz` works as well as `!resizer`.
+
+Resizer whispers a welcome card the first time it starts. After that it says nothing at start-up unless the ready message is turned on.
 
 ### Available in 24 Languages
 
-The menu, messages and handouts are available in 24 languages, chosen in the settings or on the Mod's settings page.
+The menu, messages and handouts are available in 24 languages, chosen in the settings, on the Mod's settings page, or by clicking a language's code in the Help handout. The Help and Command Deck handouts take their names in the chosen language. Hebrew reads from right to left.
 
 ### Works With Other Mods
 
 Other mods can send `!resizer` commands, naming objects with `--ids`, and the replies are whispered to the GM. Mods that remember positions on a page can follow a zoom with the API: `Resizer.zoomPage`, `Resizer.undo`, `Resizer.history` and `Resizer.onZoom`.
 
 ---
+
+## What's New in Version 1.1.0
+
+- **Ready message**: an optional card at each start with Menu, Help, Settings and Hide at load buttons. Without it, Resizer says nothing at start-up after its first install.
+- **The house look** shared by MidNiteShadow7's Mods: the Resizer icon on every chat card, dark-slate colours with Resizer's teal accent, and buttons that line up.
+- **Language buttons** in the Help handout, translated handout names, and every translation read through and corrected.
+- **Calibrate** and **Fit to page** work on maps and graphics turned 90° or 270°.
+
+The full list is in the [release post](/posts/resizer-v110/) and the changelog.
 
 ## What's New in Version 1.0.0
 
