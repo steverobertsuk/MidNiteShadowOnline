@@ -1,0 +1,74 @@
+---
+title: 'Spawn Default Token v0.28'
+summary: 'Spawn Default Token v0.28 works on pages without a grid, makes spawned tokens show their light under Updated Dynamic Lighting, adds a help card and a settings card, and fixes many placement and option bugs.'
+date: 2026-12-13T06:00:00Z
+category: 'Spawn Default Token'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-spawndefaulttoken-cover.jpg'
+heroAlt: 'Spawn Default Token mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+**Spawn Default Token** places copies of a character's default token on the map: summoned wolves around the druid, a room full of goblins, a Flaming Sphere next to the caster. It was created by David M., and I, MidNiteShadow7, maintain it from version 0.27, which let other Mods run Spawn and fixed the bugs reported on the forum.
+
+Version 0.28 makes spawning work on pages without a grid, makes spawned tokens show their light under Updated Dynamic Lighting, and fixes many placement and option bugs. It also adds a help card and a settings card.
+
+## Change Log
+
+### Added
+
+- **`!Spawn --help`** whispers a short card with the common options and links to the README and the forum thread. It needs no selected token.
+- **`!Spawn --settings`** (GM only) shows and changes Spawn's one setting, **Show the ready message at load** (off by default). `--settings|showReadyMessage on` or `off` changes it directly.
+- **A welcome card** for the GM the first time the API sandbox starts after installing or upgrading, with Help and Settings buttons. With the setting on, a short ready card with Help, Settings and Hide at load buttons follows every start.
+- **The Mod's icon** at the left of every card's header.
+
+### Changed
+
+- Errors and warnings are whispered in coloured boxes, red for errors and amber for warnings, in the same style as MidNiteShadow7's other Mods. They read the same in Roll20's light and dark themes.
+- Text typed into a command, such as a character's name, is shown as written in Spawn's replies: HTML in it is no longer run.
+- Tokens that would be off the page are no longer skipped silently: you are told how many were not spawned.
+- `--placement` names may be written in any case (`Row`, `GRID 3`).
+- Error messages name the right option and list every option and placement.
+
+### Fixed
+
+- **Pages without a grid:** tokens spawned on top of each other, and `--size` made them 0 by 0. A page with its grid turned off now uses 70-pixel squares, one Roll20 unit.
+- **Updated Dynamic Lighting:** spawned tokens could stay dark until a light or vision setting was changed by hand. After each spawn, Spawn turns the token's light and vision switches off and on again so that Roll20 draws them.
+- On a page with a 2-unit grid, tokens could not spawn in its right or bottom half, and on a half-unit grid they could spawn off it.
+- An `--offset` from a token that isn't square (for example 1×3) moved the spawn point by the token's width instead of its height.
+- With two or more origin tokens of different sizes and no `--force`, the later tokens were placed using another token's size.
+- `--placement|Row` and other placement names in capitals were treated as `stack`.
+- `--placement|grid 0` stopped the Mod sandbox.
+- `--rotation|0` was rejected.
+- `--resizeSource` and `--resizeTarget` did nothing when only the width or only the height changed, stopped the sandbox when a size was not a number, and deleted the resized token when `--expand` was told to delete the spawned tokens.
+- `--side` with a side the token does not have gave an error. It now says how many sides the token has. Sides stored URL-encoded are read correctly.
+- A character with no default token gave "Unexpected end of JSON input" once for every token. Spawn now says the character has no default token.
+- An option with no value, such as `--name` on its own, gave an error.
+- An unknown option named like a built-in JavaScript property, such as `--constructor`, was not reported.
+- "Cannot re-use the api chat button" was whispered twice.
+- `{{` and `}}` were left in commands whose lines were separated by plain line breaks.
+- Other commands starting with `!Spawn`, such as `!SpawnSomething`, were treated as Spawn commands.
+- `--offset` accepted up to 3,500 squares, although its error message gives 50 as the most. A larger offset is now refused.
+- A command with the word `memento` in it, such as `!Spawn --name|memento`, gave an error when no token was selected. It now asks for a token.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v0.28; until then One-Click installs v0.27).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SpawnDefaultToken-v0.28/Spawn%20Default%20Token)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SpawnDefaultToken-v0.28/SpawnDefaultToken_v0.28.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SpawnDefaultToken-v0.28)
+
+**Upgrading from 0.26 or earlier:** since 0.27, tokens spawn at the default token's own size. Add `--size|1` to commands that relied on the old 1×1 size. Spawn works in Jumpgate and Legacy games, with any game system, and has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below, or ask questions in the [forum thread](https://app.roll20.net/forum/post/12863305/):
+
+➡️ [**Spawn Default Token Project Page**](https://midniteshadow.online/projects/roll20-mods/spawn-default-token/)
+
+Thank you to David M. for creating Spawn Default Token. If you find it useful, you can support his work on [Patreon](https://www.patreon.com/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
