@@ -1,0 +1,78 @@
+---
+title: "It's a Trap! v4.1.0"
+summary: "It's a Trap! v4.1.0 gets the look shared by MidNiteShadow7's Mods with an optional ready message, puts the trap themes into the game's language with every translation reviewed, reads Hebrew from right to left and fixes many bugs in the built-in themes."
+date: 2026-12-13T06:00:00Z
+category: "It's a Trap!"
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-itsatrap-cover.jpg'
+heroAlt: "It's a Trap! mod hero image"
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+It's a Trap! v4.1.0 brings it in line with my other Mods: an optional ready message, language buttons in the Help handout, the Mod's icon on every card and buttons that line up. The trap themes now speak the game's language, every translation has been reviewed, and Hebrew reads from right to left. It also fixes a long list of bugs in the built-in themes, most of them in Pathfinder, Burn Bryte and World of Darkness.
+
+## Change Log
+
+### Added
+
+- **Show the ready message at load** (`showReadyMessage`, off by default, also a One-Click checkbox). Each time the API sandbox starts, the GM gets a short card with **Menu**, **Help**, **Settings** and **Hide at load** buttons.
+- The welcome card on the first start, or after an upgrade from 3.x, has **Menu**, **TrapMaker**, **Help** and **Settings** buttons and says how to turn on the ready card.
+- In the Help handout's Languages table, each language code is a button that switches to that language.
+- The It's a Trap! icon in the header of every chat card, and as the Journal icon of the Help and Command Deck handouts.
+
+### Changed
+
+- Chat cards and handouts use the dark slate colours shared by my Mods, keeping It's a Trap!'s purple accent and buttons. Primary and secondary buttons are the same height.
+- Buttons are the same size and line up in every chat card and the Command Deck. Menus are grids of equal columns, and a single last button spans the row. TrapMaker and Settings have their buttons in one fixed-width column. Long labels wrap inside the button, and the buttons of a grid or column share one height.
+- The Languages table, in the Help handout and the README, lists Code (with its flag), Language and Native name, in that order.
+- Spawn Default Token 0.27 or later accepts commands from Mods, so a trap's API command can spawn creatures: `!Spawn --name|Goblin --ids|TARGET_ID`.
+- The trap themes speak the game's language. Their TrapMaker rows, choices, chat cards, whispers and errors come from the translations, and change as soon as the language does. Choices are still saved in English, so traps made before keep working.
+- Every translation has been read through and corrected, using each game's official terms where they exist.
+- Each language uses one word for token, Command Deck, handout and GM, the same in every one of my Mods. The Command Deck's heading is now in the game's language; the handout keeps its name.
+
+### Fixed
+
+- **Themes**
+  - D&D 5E: a damage type in a step can be written in any alphabet, such as `2d6 ácido` or `1d4 κρύο`. It had to be in plain Latin letters.
+  - Pathfinder: the custom sheet rows for CMD and Perception were labelled "Will" and "Spot".
+  - Pathfinder: when no character sheet could be found, moving near a trap with a spot DC whispered a "trap theme failed" error. Trap Spotter is now skipped, and passive Perception, when turned on, asks you to set the sheet.
+  - Pathfinder: when Trap Spotter couldn't read a character's Perception, the GM was told "charToken is not defined". The message now names the character.
+  - Pathfinder, Starfinder and D&D 3.5: a trap with no attack or saving throw showed "MISS!" against everyone it affected. So did Gamma World, and theme Mods built on the D&D 4E base theme, when a trap made no attack roll.
+  - Burn Bryte: deleting any token crashed the Mod sandbox.
+  - Burn Bryte: passive Perception never worked. It now reads the Perception die from the sheet, even for a character whose skills have never been edited.
+  - Burn Bryte: the "Oh Hit:" row of a trap's card now reads "On Hit:".
+  - World of Darkness (classic): "Attack Sucesses" now reads "Attack Successes".
+  - World of Darkness (classic): a roll that couldn't be worked out stopped with an error instead of saying so.
+  - World of Darkness (classic) and Burn Bryte: a token with no character moving near a trap whispered a "trap theme failed" error.
+  - Trap headings and save names in capitals follow the language: Turkish keeps the dot on İ, and Greek drops its accents.
+  - In Hebrew, the trap themes' cards run right to left too.
+- The Traps on this page, Trap check and Delayed traps cards showed the buttons in place of each trap's name. The name is back.
+- With the trap theme set to None, a theme button on an older TrapMaker card reported "modifyTrapProperty is not a function". It now leaves the trap unchanged and asks you to choose a theme in Settings.
+- TrapMaker showed an unset trap type as the English "trap". It now shows the word in the game's language.
+- At start-up the GM was told that Token Collisions and Path Math weren't installed when they were. TokenMod and ScriptCards were missed in the same way, so the menu left them out of Other Mods and TrapMaker could hide its TokenMod row.
+- A language It's a Trap! doesn't have, such as `!itsatrap lang klingon`, switched the game to English. It is now refused, and the language stays as it was. The same goes for the One-Click option.
+- Names built into JavaScript, such as `constructor`, were taken for languages and settings. They are now refused.
+- In Hebrew, chat cards, warnings and errors run from right to left, so sentences that mix Hebrew with numbers or English come out in the right order. Commands, names and distances keep their own order, the Help handout's table headings sit on the right, and flags no longer cover the language codes. Other languages are unchanged.
+- `ItsATrap.checkDice()`, used by other Mods, refused valid Roll20 dice with the `ro` (reroll once), `sa` (sort) and `!p` (penetrating) modifiers.
+
+## Where to install the mod from?
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/Its-A-Trap-v4.1.0/Its%20A%20Trap)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Its-A-Trap-v4.1.0/ItsATrap_v4.1.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/Its-A-Trap-v4.1.0)
+- Roll20 One-Click Installer (once Roll20 merges v4.1.0; until then One-Click installs v3.13.3).
+
+It's a Trap! works in Jumpgate games. One-Click also installs Token Collisions, Path Math, Vector Math, Matrix Math, HTML Builder and Character Sheet Utils, which it needs.
+
+The How-To video in the [v4.0.0 release post](/posts/its-a-trap-v400/) still shows every other feature.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**It's a Trap! Project Page**](https://midniteshadow.online/projects/roll20-mods/its-a-trap/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
