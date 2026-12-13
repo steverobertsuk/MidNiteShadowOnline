@@ -10,12 +10,12 @@ versions:
     version: 'v3.13.3'
     url: ''
   - label: 'GitHub'
-    version: 'v4.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Its-A-Trap-v4.0.0/Its%20A%20Trap'
+    version: 'v4.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Its-A-Trap-v4.1.0/Its%20A%20Trap'
   - label: 'Direct Download'
-    version: 'v4.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Its-A-Trap-v4.0.0/ItsATrap_v4.0.0.zip'
-lastUpdated: 2026-12-08
+    version: 'v4.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/Its-A-Trap-v4.1.0/ItsATrap_v4.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,11 +33,11 @@ credits:
     url: 'https://app.roll20.net/users/104025/the-aaron'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Its-A-Trap-v4.0.0/Its%20A%20Trap'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/Its-A-Trap-v4.1.0/Its%20A%20Trap'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Its-A-Trap-v4.0.0/Its%20A%20Trap/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Its-A-Trap-v4.1.0/Its%20A%20Trap/CHANGELOG.md'
   - label: 'Trap themes'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Its-A-Trap-v4.0.0/Its%20A%20Trap/THEMES.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/Its-A-Trap-v4.1.0/Its%20A%20Trap/THEMES.md'
 links:
   - label: 'Ada Lindberg on the Roll20 Marketplace'
     url: 'https://marketplace.roll20.net/browse/publisher/165/ada-lindberg'
@@ -66,7 +66,7 @@ It's a Trap! was created by **Ada Lindberg**, with Jumpgate support from **The A
   title="It's a Trap! v4.0.0 for Roll20: Hidden Traps That Spring, Roll and Re-arm Themselves"
 />
 
-This seven-minute video starts with a hidden pressure plate that fires darts at Kildrak, then goes through the main features of version 4.0.0: getting started, making a trap with TrapMaker, tripwires, a gas vent that poisons the party through Condition Tracker, spotting traps, the Mods It's a Trap! works with, and translations.
+This seven-minute video starts with a hidden pressure plate that fires darts at Kildrak, then goes through the main features of version 4.0.0: getting started, making a trap with TrapMaker, tripwires, a gas vent that poisons the party through Condition Tracker, spotting traps, the Mods It's a Trap! works with, and translations. The ready message and the new look from version 4.1.0 aren't in the video.
 
 ---
 
@@ -92,7 +92,7 @@ The **activation area** is the trap token, a burst of any radius, or shapes you'
 
 ### Trap Themes for Your Game System
 
-Eight themes are built in: **D&D 5E**, **Pathfinder**, **Starfinder**, **D&D 3.5**, **Gamma World 7E**, **Roleplaying is Magic 4E**, **Burn Bryte** and **World of Darkness (classic)**. Choose yours with the **Trap theme** setting. The theme rolls the trap's attack against each victim's armour class, or makes them roll a saving throw, and rolls the damage.
+Eight themes are built in: **D&D 5E**, **Pathfinder**, **Starfinder**, **D&D 3.5**, **Gamma World 7E**, **Roleplaying is Magic 4E**, **Burn Bryte** and **World of Darkness (classic)**. Choose yours with the **Trap theme** setting. The themes speak the game's language. The theme rolls the trap's attack against each victim's armour class, or makes them roll a saving throw, and rolls the damage.
 
 The **D&D 5E** theme reads the 2014 and 2024 sheets, the Community and Shaped sheets or your own attribute names. Damage can have types (`2d6 acid + 1d6 necrotic`), and a trap can have **steps**: an attack, then a saving throw that only happens on a hit, and so on.
 
@@ -121,15 +121,26 @@ None of these is needed: each is used when it's found.
 - **Locksmith 1.0.2**: links a trap to a locked door or window, so a pick that fails by at least the margin sets it off.
 - **Combat Encounter Director 1.0.4**: reveals, hides or reinforces tokens when the trap goes off, so an ambush can spring with the trap.
 - **ScriptCards**: runs a script from an API command, with the trap's IDs passed in.
+- **Spawn Default Token 0.27** or later: a trap's API command can spawn creatures, such as `!Spawn --name|Goblin --ids|TARGET_ID`.
 - **Areas of Effect** and **KABOOM**: their options appear in TrapMaker when they're installed.
 
 Other Mods can set traps off, re-arm them and hear every result through the API.
 
 ### Available in 24 Languages
 
-TrapMaker, the menus, the settings card and both handouts are available in 24 languages, chosen on the settings card.
+TrapMaker, the trap themes, the menus, the settings card and both handouts are available in 24 languages, chosen on the settings card or with the language buttons in the Help handout. Hebrew cards read from right to left. Turn on **Show the ready message at load** for a short card with **Menu**, **Help** and **Settings** buttons each time the sandbox starts.
 
 ---
+
+## What's New in Version 4.1.0
+
+- The look shared by MidNiteShadow7's Mods: dark slate cards with the It's a Trap! icon, and buttons that line up.
+- An optional **ready message at load**, and **language buttons** in the Help handout.
+- The **trap themes** speak the game's language, and every translation has been reviewed. Hebrew reads from right to left.
+- A trap's API command can spawn creatures with **Spawn Default Token** 0.27 or later.
+- Many fixes in the built-in themes, among them Burn Bryte's passive Perception and a crash when deleting a token, Pathfinder's CMD and Perception rows, and "MISS!" shown for traps with no attack.
+
+The full list is in the [release post](/posts/its-a-trap-v410/) and the changelog.
 
 ## What's New in Version 4.0.0
 
