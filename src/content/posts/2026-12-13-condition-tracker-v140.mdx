@@ -1,0 +1,65 @@
+---
+title: 'Condition Tracker v1.4.0'
+summary: 'Condition Tracker v1.4.0 can move defeated NPCs to the map layer by itself, gets the house look shared by my Mods with an optional ready message and language buttons, keeps settings changed in chat after a restart, and corrects the translations in all 23 languages.'
+date: 2026-12-13T06:00:00Z
+category: 'Condition Tracker'
+tags: ['Roll20 API Mod', 'Feature Release']
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Condition Tracker v1.4.0 can move defeated NPCs to the map layer by itself, without asking the GM each time. It also gets the house look shared by my Mods: a welcome message, an optional ready message, language buttons in the Help handout and buttons that line up. Settings changed in chat now survive a restart, and the translations have been corrected in all 23 languages, starting with the condition names.
+
+## Change Log
+
+### Added
+
+- **Move defeated NPCs to the map layer by themselves.** With the new `moveDefeatedNpcsToMap` setting on (`!condition-tracker --config moveDefeatedNpcsToMap true`), an NPC that drops to 0 HP has its conditions ended, leaves the Turn Tracker and moves to the map layer without the GM being asked. The GM gets a whisper saying so, with a **Turn This Off** button. PCs are never moved. The setting is off by default, so the GM is still asked first.
+- A welcome message once after installing, with **Menu**, **Open Wizard**, **Help** and **Settings** buttons. A game upgraded from an older version doesn't get it.
+- A ready message at each start, with **Menu**, **Help** and **Settings** buttons, behind the new `showReadyMessage` setting (off by default).
+- Both new settings are One-Click options too.
+- Each code in the Help handout's Available Translations table is a button that switches the Mod to that language.
+
+### Changed
+
+- Chat cards and the Help handout use the house look shared by my Mods, with the Mod's icon in each card's header. Every card sets its own background and text colour, so it reads the same in Roll20's light and dark themes.
+- Every button in a chat card is the same size as its neighbours and lines up with them. Long labels wrap inside the button.
+- The Help handout uses the Mod's icon as its journal picture, and the Available Translations table has Code, Language and Native name columns.
+- Each language uses one word for token, handout and GM, the same as in my other Mods (for example jeton, document and MJ in French).
+- GM whispers are no longer kept in the chat archive.
+- The sandbox no longer whispers a ready card and the main menu to every GM at each start.
+
+### Fixed
+
+- Settings and markers changed in chat no longer go back to the One-Click settings each time the sandbox restarts. Before, every restart put back every One-Click value, and a game system set there also reset every custom marker.
+- The Quick Start and For Mod Authors tables in the Help handout now show their column headings.
+- The Help handout's tables in the other 23 languages were out of step with English: settings sat beside the wrong descriptions, some commands were repeated or missing, and some command words were translated into ones the Mod doesn't accept. Each row now matches its English row.
+- `--config marker-clear` now clears a condition's marker, and it stays cleared.
+- Deleting a condition's Turn Tracker row straight after applying it now ends the condition at once and removes its marker.
+- `--config language` refuses JavaScript's built-in names, such as `constructor`. Before, it switched the game to English.
+- In a language other than English, a condition is announced once, in the game's language. Before, it was announced again in English. `--lang` still adds a second announcement.
+- Text with an apostrophe, such as `Bane's Hex`, can be typed in the wizard. Before, the mark was lost along with what came after it, so the effect had no duration and never ended.
+- A token with no name is announced by its character's name when all players can see or control that character.
+- `--saved add` refuses a condition that doesn't exist.
+- The translations have been corrected throughout, in all 23 languages. Many condition names had been translated out of context: Stable was a horse's stable in French, and Dying was "dyeing" in Greek. Conditions now use the game's published names where we know of one, and the same name in the buttons, chat and the Help handout. Long button labels no longer break in the middle of a word.
+- Text that was always in English is now translated, including warnings, classification details, condition names in the saved effects wizard and reports, the Duration label and the Remove button.
+- In Hebrew, commands in the menus and the Help handout now read left to right.
+- Giving Help again refreshes the Help a condition already has, instead of adding a second one.
+- Long setting names and values wrap inside the settings table, and chat tables no longer run past the edge of the card.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.4.0; until then One-Click installs v1.3.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.4.0/ConditionTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.4.0/ConditionTracker_v1.4.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/ConditionTracker-v1.4.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Condition Tracker Project Page**](https://midniteshadow.online/projects/roll20-mods/condition-tracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
