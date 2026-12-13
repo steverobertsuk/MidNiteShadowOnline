@@ -7,15 +7,15 @@ postCategory: 'pagefx'
 status: 'Active'
 versions:
   - label: 'One-Click'
-    version: 'v1.3'
+    version: 'v2.0.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/PageFX-v2.0.0/PageFX'
+    version: 'v2.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/PageFX-v2.1.0/PageFX'
   - label: 'Direct Download'
-    version: 'v2.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/PageFX-v2.0.0/PageFX_v2.0.0.zip'
-lastUpdated: 2026-11-08
+    version: 'v2.1.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/PageFX-v2.1.0/PageFX_v2.1.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -35,9 +35,9 @@ credits:
     url: 'https://app.roll20.net/users/46544/ada-l'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/PageFX'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/PageFX-v2.1.0/PageFX'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/PageFX-v2.0.0/PageFX/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/PageFX-v2.1.0/PageFX/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:PageFX'
 links: []
@@ -66,7 +66,7 @@ PageFX was created by **Ada Lindberg** in 2016. Version 2.0.0 is a full rewrite 
   title="PageFX v2.0.0 for Roll20: Rain, Fog, Embers and Traps That Fire on Your Map (How-To)"
 />
 
-This seven-and-a-half-minute video goes through every feature of PageFX v2.0.0: the Command Deck, presets, your own effects, controlling them, a split party, no-effect areas, triggers, upgrading from version 1 and translations.
+This seven-and-a-half-minute video goes through every feature of PageFX v2.0.0: the Command Deck, presets, your own effects, controlling them, a split party, no-effect areas, triggers, upgrading from version 1 and translations. Aiming, reticle anchors and the new look from version 2.1.0 aren't in the video.
 
 ---
 
@@ -75,6 +75,8 @@ This seven-and-a-half-minute video goes through every feature of PageFX v2.0.0: 
 ### Quick to Set Up
 
 Put a token where the effect should be (the GM layer keeps it hidden from players), select it, and click a preset in the **Command Deck** handout or the `!pagefx` menu. Resize the token's Aura 1 to set the area. The effect starts as soon as players are on the page, and stops when they leave.
+
+With nothing selected, **New effect** puts a **reticle** token on the GM layer in the middle of your page, ready to move where the effect should be. **Reticle image** gives effect tokens you already have the same look.
 
 ### 23 Presets
 
@@ -95,7 +97,15 @@ Each effect has one or more **layers**, and each layer spawns one thing with its
 - A **custom FX** saved in the game, by name
 - A **custom FX definition** pasted as JSON. Missing values are filled in, so a short definition still draws
 
-Jumpgate draws custom FX definitions in white unless they are saved, so PageFX saves its own as custom FX and they draw in colour. Beam-like effects can fire in a random direction or a fixed one.
+Jumpgate draws custom FX definitions in white unless they are saved, so PageFX saves its own as custom FX and they draw in colour. Beam-like effects can fire in a random direction or a fixed one, or be aimed.
+
+### Aiming
+
+A beam-like layer can end at a chosen token, anywhere in a token's Aura 1, at the nearest player token, or at the token that set off one of the effect's triggers, so a dart trap fires at whoever stepped on it. Use **Aim at a token** and **Aim** on the effect's card, or `!pagefx target`. When the target isn't on the page, the layer uses its direction.
+
+### Recipes
+
+The [recipes folder](https://github.com/steverobertsuk/roll20-api-scripts/tree/PageFX-v2.1.0/PageFX/recipes) has ready-made effects to copy, grouped by setting: fantasy, science fiction, horror and modern. It also explains how to make effects that cross the map.
 
 ### Effects on Every Page With Players
 
@@ -124,13 +134,23 @@ Make a token a **no-effect area** and nothing spawns inside it, so the rain stay
 
 ### Available in 24 Languages
 
-Menus, messages and the Help and Command Deck handouts are available in 24 languages, chosen from the settings card or the Mod's settings page. Commands and preset IDs stay in English.
+Menus, messages and the Help and Command Deck handouts are available in 24 languages, chosen from the settings card, the Mod's settings page or the language buttons in the Help handout. Commands and preset IDs stay in English. Hebrew cards read from right to left. Turn on **Show the ready message at load** for a short card with **Menu**, **Help** and **Settings** buttons each time the sandbox starts.
 
 ### Works With Other Mods
 
-Other Mods can send `!pagefx` commands, and use PageFX's API: `PageFX.start`, `stop`, `pause`, `resume`, `fire`, `create`, `remove`, `registerPreset`, `checkToken` and more.
+Other Mods can send `!pagefx` commands, and use PageFX's API: `PageFX.start`, `stop`, `pause`, `resume`, `fire`, `create`, `remove`, `setTarget`, `registerPreset`, `checkToken` and more.
 
 ---
+
+## What's New in Version 2.1.0
+
+- **Aiming**: beam-like layers can end at a token, an area, the nearest player token or the token that set off a trigger.
+- **Reticle anchors**: new effects start on a reticle token in the middle of your page.
+- The Help handout links the **recipes folder** of ready-made effects.
+- The look shared by MidNiteShadow7's Mods, an optional **ready message at load**, and **language buttons** in the Help handout.
+- Every translation read through, Hebrew cards that read from right to left, and the Mod called PageFX everywhere.
+
+The full list is in the [release post](/posts/pagefx-v210/) and the changelog.
 
 ## What's New in Version 2.0.0
 
