@@ -1,0 +1,90 @@
+---
+title: 'Condition Tracker v1.5.0'
+summary: 'Condition Tracker v1.5.0 keeps curses, diseases and Exhaustion between sessions on the character or one token, runs commands from other Mods when a condition starts, changes or ends, and comes with a new ten-minute how-to video.'
+date: 2026-12-17T13:00:00Z
+category: 'Condition Tracker'
+tags: ['Roll20 API Mod', 'Feature Release', 'How-To Video']
+hero: '../../assets/images/mods/mod-conditiontracker-cover.jpg'
+heroAlt: 'Condition Tracker mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+import YouTube from '../../components/YouTube.astro';
+
+Condition Tracker v1.5.0 remembers the effects that outlast a fight. A curse picked up in a dungeon is kept on the character, so it follows the hero to every map and every new token: drag the character onto the next map and the marker is already there, and the effect gets its Turn Tracker row as soon as the fight starts. Exhaustion arrives for D&D 5e, with its level on the marker and its rules on the card. And with **triggers**, Condition Tracker can run your other Mods' commands when a condition starts, changes or ends: tint a prone token with TokenMod, or tick Bless on the sheet with ChatSetAttr.
+
+## How-To Video
+
+<YouTube
+  id="JRvWvPPLa7o"
+  title="Condition Tracker v1.5.0 for Roll20: Conditions, Curses, Exhaustion and Triggers (D&D 5e How-To)"
+/>
+
+A ten-minute video goes through every feature of version 1.5.0: the wizard, several targets, presets, reports, dropping to zero, saved effects, Exhaustion, triggers, the API for other Mods, the settings and the 24 languages.
+
+- [0:00](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=0s) Intro
+- [0:22](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=22s) Condition Tracker
+- [0:29](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=29s) What Does It Do?
+- [1:09](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=69s) Getting Started
+- [2:08](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=128s) The Wizard
+- [2:45](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=165s) Several Targets
+- [3:20](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=200s) Presets
+- [3:48](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=228s) Reports and Removal
+- [4:18](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=258s) Dropping to Zero
+- [5:05](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=305s) Saved Effects
+- [6:04](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=364s) Exhaustion
+- [6:45](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=405s) Triggers
+- [8:17](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=497s) For Mod Authors
+- [8:32](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=512s) Settings
+- [9:50](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=590s) Translations
+- [10:14](https://www.youtube.com/watch?v=JRvWvPPLa7o&t=614s) More
+
+## Change Log
+
+### Added
+
+- **Triggers.** Chat commands for other Mods, sent when a condition or saved effect starts, changes or ends: tick Bless on a character sheet with ChatSetAttr, tint a token with TokenMod, or play a sound. They're kept in the GM-only **Condition Tracker: Triggers** handout, one `[Condition]` block each, and filled in with placeholders such as `{target.char}` and `{reason}`. `{gm}` is the GM's player id, for TokenMod, which ignores `--ids` in another Mod's command unless it has `--api-as {gm}`. `--triggers` opens a wizard to add, test and delete them. End lines wait for the last of the same condition on a creature (`triggersLastOut`), reapplying a condition sends nothing, and a chain of triggers stops after 3 steps. The handout isn't read while players can see or edit it. New settings `triggers` and `triggersLastOut`, both on by default and One-Click options too.
+- **Saved effects that last.** A saved effect is kept on the character, so it follows the hero to every map and token, or on one token. New effects go on the character when a player controls it, otherwise on the token.
+- Saved effects show in combat: each one set to do so gets a row under each of its tokens while they're in the Turn Tracker. The rows leave when combat ends and come back with the next one, and survive rerolls, reopening the Turn Tracker and sandbox restarts. A row deleted by hand hides that effect for the rest of the combat. `--saved sync` brings everything up to date and shows what changed, and `--saved party-combat on|off` shows every player character's effects at once.
+- A saved effect can keep its marker on its tokens outside combat (`--outside on`). A character's effect marks a new token of that character as soon as it's dragged onto a map or linked to the character.
+- A rules summary, a recovery note and GM notes on each saved effect, shown on its card. `--saved announce` tells the players about a public or masked one.
+- **Exhaustion** in D&D 5e: one levelled saved effect per creature, from 1 to 6. Adding it again raises the level; `--saved level` raises, lowers or sets it, and level 0 ends it as recovered. Its card shows the 2024, 2014 or homebrew rules for its level (new settings `exhaustionRules`, a One-Click option, and `exhaustionHomebrew`), and its marker (`snail` by default) shows the level as a number. It's public unless another visibility is given.
+- `--saved recover` ends a saved effect as recovered, so triggers can tell a cure from a removal.
+- For Mod authors: `observe(handler)` for start, change and end events of conditions and saved effects, and `applySaved`, `updateSaved`, `getSaved`, `removeSaved` and `refreshSavedEffects`. `apiVersion` is now 2. Records carry the character ids of their source, subject and target.
+- The Help handout has new Saved Effects and Triggers sections, and the settings card shows the triggers.
+- Everything new in 1.5.0 is translated into all 23 languages.
+
+### Changed
+
+- Every way a condition starts or ends now goes through one place, so triggers and observers see each of them: applied, expired, removed, used, replaced, 0 HP, its row deleted, its token deleted and cleanup.
+- Deleting a token ends the saved effects kept on it. Saved effects kept on its character stay.
+- Promoting a saved effect reuses its row in the Turn Tracker when it already has one.
+- Clearing conditions at 0 HP leaves saved effects' rows alone.
+
+### Fixed
+
+- A defeated NPC moved to the map layer, by **Move to Map Layer** or `moveDefeatedNpcsToMap`, now comes to the front of that layer. Before, it could land behind the page's map image and seem to vanish, as if it had gone to the GM layer.
+- A saved effect's `--marker` given when adding it is now kept.
+
+## Works with Other Mods
+
+- **TokenMod** and **ChatSetAttr** for triggers. TokenMod lines need `--api-as {gm}`.
+- **HealthColors 2.6.1** or later in aura mode leaves the tint alone, so tint triggers work beside it. In tint mode, use Aura 2 for triggers instead.
+- **It's a Trap! 4.0.0** and later can leave everyone who failed a save with a condition.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.5.0; until then One-Click installs v1.3.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.5.0/ConditionTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.5.0/ConditionTracker_v1.5.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/ConditionTracker-v1.5.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Condition Tracker Project Page**](https://midniteshadow.online/projects/roll20-mods/condition-tracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
