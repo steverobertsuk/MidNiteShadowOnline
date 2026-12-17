@@ -1,6 +1,6 @@
 ---
 title: 'Condition Tracker'
-summary: 'Advanced condition, effect, and status tracking for campaigns with Turn Tracker integration, custom effects and saved conditions.'
+summary: 'Advanced condition, effect, and status tracking for campaigns with Turn Tracker integration, custom effects, saved effects that last between sessions, Exhaustion and triggers for other Mods.'
 order: 3
 category: 'Combat automation'
 postCategory: 'condition-tracker'
@@ -10,12 +10,12 @@ versions:
     version: 'v1.3.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.4.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.4.0/ConditionTracker'
+    version: 'v1.5.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.5.0/ConditionTracker'
   - label: 'Direct Download'
-    version: 'v1.4.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.4.0/ConditionTracker_v1.4.0.zip'
-lastUpdated: 2026-12-13
+    version: 'v1.5.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.5.0/ConditionTracker_v1.5.0.zip'
+lastUpdated: 2026-12-17
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,7 +33,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/3/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ConditionTracker-v1.4.0/ConditionTracker/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ConditionTracker-v1.5.0/ConditionTracker/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:ConditionTracker'
 links:
@@ -62,11 +62,11 @@ Whether you are running Dungeons & Dragons, Pathfinder, Starfinder, or one of ma
 ## How-To
 
 <YouTube
-  id="qb7XzYJUtNc"
-  title="Condition Tracker v1.2.0 for Roll20: Track Every Condition in the Turn Order (How-To)"
+  id="JRvWvPPLa7o"
+  title="Condition Tracker v1.5.0 for Roll20: Conditions, Curses, Exhaustion and Triggers (D&D 5e How-To)"
 />
 
-This seven-minute video goes through every feature of Condition Tracker v1.2.0: the wizard, several targets, presets, reports and removal, dropping to zero, and the settings.
+This ten-minute video goes through every feature of Condition Tracker v1.5.0: the wizard, several targets, presets, reports and removal, dropping to zero, saved effects, Exhaustion, triggers, the API for other Mods, the settings and the 24 languages.
 
 ---
 
@@ -127,13 +127,27 @@ Saved Effects allow Game Masters to record persistent conditions such as:
 - Hidden debuffs
 - Story-driven status effects
 
-Effects can be stored indefinitely and later promoted into active combat tracking when required.
+A saved effect is kept on the character, so it follows the hero to every map and every new token, or on one token. Drag the character onto the next map and its marker is already there. In combat each effect gets a row under its tokens in the Turn Tracker, which leaves when the fight ends and comes back with the next one, and its marker can stay on outside combat too.
+
+Each effect can carry a rules summary, a recovery note and GM notes, and `--saved recover` ends it as cured.
 
 Visibility settings allow effects to be:
 
 - Fully visible to players.
 - Partially hidden from players.
 - Completely GM-only.
+
+### Exhaustion
+
+In D&D 5e, Exhaustion is a saved effect with a level from 1 to 6. Adding it again raises the level, and the **Level +1** and **Level -1** buttons move it up and down; level 0 ends it as recovered. Its card shows the 2024, 2014 or your homebrew rules for its level, and its marker shows the level as a number.
+
+### Triggers
+
+Triggers run other Mods' commands when a condition or saved effect starts, changes or ends: tint a prone token brown with TokenMod, tick Bless on the character sheet with ChatSetAttr, or play a sound.
+
+They're kept in a GM-only **Condition Tracker: Triggers** handout that you can edit by hand, and the Triggers card can add, test and delete them with buttons. Placeholders such as `{target.name}`, `{level}` and `{reason}` fill in the details, so a trigger can tell a cure from a removal.
+
+HealthColors 2.6.1 or later in aura mode leaves the tint alone, so tint triggers work beside it.
 
 ### Multi-Target Support
 
@@ -180,7 +194,7 @@ This helps keep menus clean and reduces accidental application of conditions to 
 
 Other Mods can add and remove conditions too. A trap from It's a Trap!, a TaskAutomation task or a ScriptCards card can leave a creature Poisoned or Restrained, and the condition is announced in chat and gets its Turn Tracker row and marker, just as if the GM had applied it.
 
-Each Mod tags its conditions with its own reference, so it can remove them again later. The **For Mod Authors** section of the Help handout explains how.
+Each Mod tags its conditions with its own reference, so it can remove them again later. Mods can also apply and update saved effects, and `observe()` tells them whenever a condition or saved effect starts, changes or ends. The **For Mod Authors** section of the Help handout explains how.
 
 ### Available in 24 Languages
 
@@ -193,6 +207,19 @@ Click a code in the Help handout's Available Translations table to switch to tha
 Right-to-left language support is also included for Hebrew.
 
 ---
+
+## What's New in Version 1.5.0
+
+Version 1.5.0 keeps the effects that outlast a fight, and lets your other Mods react to conditions:
+
+- **Saved effects that last**: kept on the character, so they follow the hero to every map and every new token, or on one token. They get a Turn Tracker row in every fight and leave when it ends, and can keep their marker outside combat.
+- **Exhaustion** for D&D 5e: levels 1 to 6, with the 2024, 2014 or homebrew rules on its card and the level on its marker.
+- **Triggers**: run TokenMod, ChatSetAttr or any Mod's command when a condition starts, changes or ends.
+- **For Mod authors**: `observe()` and functions to apply, update, read and remove saved effects.
+- **Fixes**: a defeated NPC moved to the map layer now lands in front of the map image, instead of seeming to vanish.
+- Everything new is translated into all 23 languages.
+
+The full list is in the changelog.
 
 ## What's New in Version 1.4.0
 
