@@ -1,13 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { defaultOutputDir } from './output-dir.mjs';
 
-const rootArg = process.argv[2];
-if (!rootArg) {
-  console.error('Usage: node scripts/check-accessible-names.mjs <html-output-dir>');
-  process.exit(2);
-}
-
-const outputRoot = resolve(process.cwd(), rootArg);
+const outputRoot = resolve(process.cwd(), process.argv[2] ?? defaultOutputDir);
 
 function stripTags(input) {
   return input

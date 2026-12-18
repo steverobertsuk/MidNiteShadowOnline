@@ -13,7 +13,7 @@ const spawnOptions = {
 };
 const ogScript = resolve(scriptDir, 'generate-og-images.mjs');
 const accessibleNameCheckScript = resolve(scriptDir, 'check-accessible-names.mjs');
-const ignoredSegments = new Set(['.astro', 'dist', 'node_modules', '.git']);
+const ignoredSegments = new Set(['.astro', '.cloudflare', 'dist', 'node_modules', '.git']);
 const enableBackgroundBuild = process.env.ASTRO_BACKGROUND_BUILD === '1';
 
 let buildProcess = null;
@@ -80,11 +80,11 @@ function runScript(scriptPath, args = []) {
 }
 
 function runOgImages() {
-  return runScript(ogScript, ['dist']);
+  return runScript(ogScript);
 }
 
 function runAccessibleNameAudit() {
-  return runScript(accessibleNameCheckScript, ['dist']);
+  return runScript(accessibleNameCheckScript);
 }
 
 function startBuild() {

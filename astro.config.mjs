@@ -42,7 +42,6 @@ export default defineConfig({
   site: resolveSiteUrl(env.SITE),
   adapter: cloudflare({
     imageService: 'passthrough',
-    configPath: 'wrangler.dev.toml',
   }),
   image: {
     service: passthroughImageService(),

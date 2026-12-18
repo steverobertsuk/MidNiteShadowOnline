@@ -2,9 +2,9 @@
 /**
  * Build-time OG image generator.
  *
- * Scans every HTML file under dist/client/, extracts og:title + og:description,
+ * Scans every HTML file in the build output, extracts og:title + og:description,
  * generates a 1200×630 PNG using satori + @resvg/resvg-wasm (Node.js — no
- * WASM restrictions), and writes it to dist/client/og/<slug>.png.
+ * WASM restrictions), and writes it to <output dir>/assets/og/<slug>.png.
  *
  * Slug derivation mirrors BaseLayout.astro:
  *   /           → default
@@ -22,6 +22,7 @@ import sharp from 'sharp';
 import satori from 'satori';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 import tls from 'node:tls';
+import { defaultOutputDir } from './output-dir.mjs';
 
 // ---------------------------------------------------------------------------
 // Certificates — trust the operating system's store as well as Node's bundled
@@ -42,8 +43,8 @@ if (typeof tls.setDefaultCACertificates === 'function') {
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
-const distArg = args.find((a) => !a.startsWith('--')) ?? 'dist';
-const clientDir = join(process.cwd(), distArg, 'client');
+const outputArg = args.find((a) => !a.startsWith('--')) ?? defaultOutputDir;
+const clientDir = join(process.cwd(), outputArg);
 const publicOgDir = join(process.cwd(), 'public', 'assets', 'og');
 const distOgDir = join(clientDir, 'assets', 'og');
 

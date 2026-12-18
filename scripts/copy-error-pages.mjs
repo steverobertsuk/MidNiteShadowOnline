@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copies the built error pages into dist/client/_errors/<code>.html.
+ * Copies the built error pages into <output dir>/_errors/<code>.html.
  *
  * The Cloudflare zone serves custom error pages from /_errors/*.html (same
  * convention as the shadowcomputers site). Astro can't output
@@ -17,9 +17,9 @@
 
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { defaultOutputDir } from './output-dir.mjs';
 
-const distArg = process.argv[2] ?? 'dist';
-const clientDir = join(process.cwd(), distArg, 'client');
+const clientDir = join(process.cwd(), process.argv[2] ?? defaultOutputDir);
 const errorsDir = join(clientDir, '_errors');
 
 const sources = {
