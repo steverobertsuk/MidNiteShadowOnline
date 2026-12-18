@@ -17,7 +17,7 @@ npm run build
 
 ## Accessibility check
 
-`npm run build` now includes an automated audit for heading and anchor accessible names in generated HTML (`dist`).
+`npm run build` now includes an automated audit for heading and anchor accessible names in generated HTML (`.cloudflare/output/v1/workers/default/assets`).
 
 The audit fails the build if any `<h1>`-`<h6>` or `<a>` element has no accessible name.
 
@@ -32,7 +32,7 @@ Accepted name sources:
 To run only the audit after a build:
 
 ```bash
-node ./scripts/check-accessible-names.mjs dist
+node ./scripts/check-accessible-names.mjs
 ```
 
 Watch mode also runs the same audit after each rebuild:
@@ -44,7 +44,7 @@ npm run watch
 ## Cloudflare Pages
 
 - Build command: `npm run build`
-- Output directory: `dist`
+- Output directory: `.cloudflare/output/v1/workers/default/assets` (set in `wrangler.toml`)
 - Node version: current LTS or newer
 
 ## Notes
