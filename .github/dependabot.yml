@@ -17,9 +17,6 @@ updates:
       # @astrojs/check only accepts TypeScript 5 or 6 as a peer dependency
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
-      # v15 drops wrangler.toml support and needs a cloudflare.config.ts migration
-      - dependency-name: '@astrojs/cloudflare'
-        update-types: ['version-update:semver-major']
     groups:
       minor-and-patch:
         applies-to: version-updates
