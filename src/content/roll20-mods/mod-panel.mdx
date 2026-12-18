@@ -18,10 +18,10 @@ versions:
   - label: 'Chrome Web Store'
     version: 'v1.0.2'
     url: 'https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi'
-  - label: 'Firefox extension (beta)'
-    version: 'v1.0.0.beta.1'
-    url: 'https://www.dropbox.com/scl/fi/aj578lh6k06g7vrr5c426/mod-panel-for-roll20-firefox-1.0.0.beta.1.zip?rlkey=w5qql6itayhmbnhz87bo2m4x0&dl=0'
-lastUpdated: 2026-12-17
+  - label: 'Firefox Add-ons'
+    version: 'v1.0.2'
+    url: 'https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/'
+lastUpdated: 2026-12-18
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -74,7 +74,7 @@ Roll20 Mods talk through chat. Menus, prompts and status cards soon push what yo
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi), for Chrome and Microsoft Edge, and it's coming soon to the Edge and Firefox add-on stores. The Firefox version and the ModPanel Mod are still in beta: until they reach the Firefox store and Roll20's One-Click library, you can [download and install them](#downloads) yourself.
+The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi), for Chrome and Microsoft Edge, and in [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/). It's coming soon to the Edge add-on store. The ModPanel Mod is still in beta: until it reaches Roll20's One-Click library, you can [download and install it](#downloads) yourself.
 
 ---
 
@@ -107,13 +107,13 @@ Each person who wants the panel installs the extension in their own browser. The
 
 ## Downloads
 
-| Download                                | Version                                                                                                                                                  |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Extension for Chrome and Microsoft Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi)                                       |
-| Extension for Firefox                   | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/aj578lh6k06g7vrr5c426/mod-panel-for-roll20-firefox-1.0.0.beta.1.zip?rlkey=w5qql6itayhmbnhz87bo2m4x0&dl=0) |
-| ModPanel Mod for Roll20                 | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0)                    |
+| Download                                | Version                                                                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension for Chrome and Microsoft Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi)                    |
+| Extension for Firefox                   | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/)                                                     |
+| ModPanel Mod for Roll20                 | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0) |
 
-The beta files are on Dropbox. You don't need an account: close the sign-up message if one appears, then choose **Download**.
+The Mod's beta file is on Dropbox. You don't need an account: close the sign-up message if one appears, then choose **Download**.
 
 ---
 
@@ -126,13 +126,14 @@ The beta files are on Dropbox. You don't need an account: close the sign-up mess
 
 The store keeps the extension up to date.
 
-### Firefox (Beta)
+### Firefox
 
-Firefox only keeps an extension from outside its store until you close the browser, so repeat these steps each time. You need Firefox 140 or later.
+You need Firefox 140 or later.
 
-1. Download the Firefox ZIP file. There's no need to extract it.
-2. Type `about:debugging#/runtime/this-firefox` in the address bar and press Enter.
-3. Click **Load Temporary Add-on…** and choose the ZIP file.
+1. Open [Mod Panel for Roll20 in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/).
+2. Click **Add to Firefox**, then **Add**.
+
+Firefox keeps the extension up to date.
 
 ### Open Your Game
 
@@ -153,7 +154,7 @@ The Mod is optional: see [Which Parts Do I Need?](#which-parts-do-i-need) Adding
 ### Updating, or Moving to the Store Version
 
 - **Moving from the Chrome or Edge beta:** remove the beta extension from `chrome://extensions` or `edge://extensions` before adding the store version, so you don't have two copies running. You can then delete the beta's folder.
-- **Firefox beta updates:** load the new ZIP file in place of the old one.
+- **Moving from the Firefox beta:** the beta was only loaded until Firefox closed, so just add the store version. If the beta is still loaded, remove it from `about:debugging#/runtime/this-firefox` first.
 - **Mod beta updates:** paste the new `ModPanel.js` over the old one and save.
 
 ---
