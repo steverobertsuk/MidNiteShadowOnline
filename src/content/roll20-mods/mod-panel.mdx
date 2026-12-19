@@ -4,24 +4,21 @@ summary: 'The companion Mod to the Mod Panel for Roll20 browser extension, which
 order: 22
 category: 'Chat tools'
 postCategory: 'modpanel'
-status: 'In Development'
+status: 'Active'
 versions:
   - label: 'One-Click'
     version: 'Unavailable'
     url: ''
   - label: 'GitHub'
-    version: 'Unavailable'
-    url: ''
-  - label: 'Mod download'
-    version: 'v1.0.0.beta.1'
-    url: 'https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0'
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel'
   - label: 'Chrome Web Store'
-    version: 'v1.0.2'
+    version: 'v1.0.3'
     url: 'https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi'
   - label: 'Firefox Add-ons'
-    version: 'v1.0.2'
+    version: 'v1.0.3'
     url: 'https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/'
-lastUpdated: 2026-12-18
+lastUpdated: 2026-12-19
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -74,7 +71,7 @@ Roll20 Mods talk through chat. Menus, prompts and status cards soon push what yo
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi), for Chrome and Microsoft Edge, and in [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/). It's coming soon to the Edge add-on store. The ModPanel Mod is still in beta: until it reaches Roll20's One-Click library, you can [download and install it](#downloads) yourself.
+The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi), for Chrome and Microsoft Edge, and in [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/). It's coming soon to the Edge add-on store. The ModPanel Mod isn't in Roll20's One-Click library yet, but you can [add it to your game](#the-modpanel-mod) yourself.
 
 ---
 
@@ -107,13 +104,11 @@ Each person who wants the panel installs the extension in their own browser. The
 
 ## Downloads
 
-| Download                                | Version                                                                                                                               |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Extension for Chrome and Microsoft Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi)                    |
-| Extension for Firefox                   | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/)                                                     |
-| ModPanel Mod for Roll20                 | [v1.0.0.beta.1](https://www.dropbox.com/scl/fi/skai3okmjvasns80onp7b/ModPanel_v1.0.0.beta.1.zip?rlkey=u38hhj5bf9uie8lgnr48q6hmf&dl=0) |
-
-The Mod's beta file is on Dropbox. You don't need an account: close the sign-up message if one appears, then choose **Download**.
+| Download                                | Version                                                                                                                                           |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Extension for Chrome and Microsoft Edge | [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi)                                |
+| Extension for Firefox                   | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/)                                                                 |
+| ModPanel Mod for Roll20                 | [v1.0.0 on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel/1.0.0/ModPanel.js) |
 
 ---
 
@@ -145,17 +140,17 @@ Firefox keeps the extension up to date.
 
 The Mod is optional: see [Which Parts Do I Need?](#which-parts-do-i-need) Adding it needs a Pro or Elite game, and only the GM does it.
 
-1. Download the Mod's ZIP file and extract it.
+1. Open [`ModPanel.js` on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel/1.0.0/ModPanel.js) and click **Copy raw file**, above the code.
 2. On your game's details page in Roll20, choose **Settings**, then **Mod (API) Scripts**.
 3. Click **New Mod Script** and name it `ModPanel.js`.
-4. Open `ModPanel.js` from the extracted files in a text editor. Copy everything into the script box on Roll20, then click **Save Mod Script**.
+4. Paste the code into the script box, then click **Save Mod Script**.
 5. Open the game. ModPanel whispers the GM a welcome card, with a button to try the test cards.
 
-### Updating, or Moving to the Store Version
+### Replacing an Earlier Test Version
 
-- **Moving from the Chrome or Edge beta:** remove the beta extension from `chrome://extensions` or `edge://extensions` before adding the store version, so you don't have two copies running. You can then delete the beta's folder.
-- **Moving from the Firefox beta:** the beta was only loaded until Firefox closed, so just add the store version. If the beta is still loaded, remove it from `about:debugging#/runtime/this-firefox` first.
-- **Mod beta updates:** paste the new `ModPanel.js` over the old one and save.
+- **Chrome or Edge:** if you loaded the extension from a folder, remove it from `chrome://extensions` or `edge://extensions` before adding the store version, so you don't have two copies running. You can then delete the folder.
+- **Firefox:** the test version was only loaded until Firefox closed, so just add the store version. If it's still loaded, remove it from `about:debugging#/runtime/this-firefox` first.
+- **The Mod:** paste the new `ModPanel.js` over the old one and save.
 
 ---
 
@@ -163,7 +158,7 @@ The Mod is optional: see [Which Parts Do I Need?](#which-parts-do-i-need) Adding
 
 ### The Panel
 
-The extension shows Mod cards in a floating window, in a panel docked on the left, or in a separate window for a second screen. Cards are grouped by Mod, with a filter to show only the ones you want, and light and dark themes that match Roll20.
+The extension shows Mod cards in a floating window, in a panel docked on the left, or in a separate window for a second screen. Cards are grouped by Mod, with an alphabetical filter to show only the ones you want, and light and dark themes that match Roll20.
 
 It changes only what you see. Everyone else's chat, and the chat archive, stay as they are. Untick one setting and every card goes back to chat.
 
