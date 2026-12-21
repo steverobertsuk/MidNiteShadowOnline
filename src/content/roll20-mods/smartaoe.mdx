@@ -10,11 +10,11 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.1.1'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.1/SmartAoE'
+    version: 'v1.1.2'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.2/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.1.1'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.1/SmartAoE_v1.1.1.zip'
+    version: 'v1.1.2'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.2/SmartAoE_v1.1.2.zip'
 lastUpdated: 2026-12-21
 compatibility:
   - label: 'Jumpgate'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.1/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.2/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.1/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.2/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, and version 1.1.1 fixes errors that could stop the API sandbox.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, and versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox.
 
 ---
 
@@ -150,7 +150,7 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 - Jukebox sounds when an AoE is spawned, moved, triggered or deleted
 - Turn Tracker entries, optionally linked to the control token
 - Resource costs, such as spell slots on either sheet, that block the AoE if the caster can't pay
-- Whisper options and a fully styleable results card
+- Whisper options and a fully styleable results card, with every chat message in the same card style
 - `!smartquery` to trigger only the AoEs covering a token, for start-of-turn and end-of-turn effects
 
 ### Works With Other Mods
@@ -158,6 +158,18 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.1.2
+
+There is nothing to change in your macros or settings:
+
+- **An AoE that reaches far off a small page**, such as a 60 ft cone on a 10 x 10 page, no longer stops the sandbox. It is drawn, and the squares covered on the page are the same as before.
+- **Squares line up with the grid** on pages whose size is not a whole number of squares, such as 18.5 squares wide.
+- **The control token stays on top.** It is brought back above the AoE's squares each time they are drawn.
+- **Every chat message is the same card**, with errors in light red text under a red line. Results whispered to the GM now have the AoE's title and column headings.
+- **`--chatAvatarsEnabled`** is no longer needed, because cards line up whether chat avatars are on or off. Macros that send it still work.
+
+The full list is in the [release post](/posts/smartaoe-v112/) and the changelog.
 
 ## What's New in Version 1.1.1
 
@@ -229,7 +241,7 @@ The full list is in the changelog.
 
 ## Compatibility
 
-SmartAoE's saves, damage and markers work in Jumpgate campaigns. Jumpgate has a known layering problem, which Roll20 needs to fix, where the AoE squares can sit on top of the control token and the tokens inside the area. Two workarounds help:
+SmartAoE's saves, damage and markers work in Jumpgate campaigns. Roll20 puts every new drawing on top, so the AoE squares can cover the tokens inside the area and make them hard to select. From version 1.1.2, the control token is brought back to the top each time the AoE is drawn, so you can always pick it up. Two workarounds help with the other tokens:
 
 - Add `--aoeLayer|map` to your `!smartaoe` macros so the squares are drawn below all tokens.
 - Select one of the AoE's squares and trigger it: from version 1.0.0, a selected square triggers its own AoE.
