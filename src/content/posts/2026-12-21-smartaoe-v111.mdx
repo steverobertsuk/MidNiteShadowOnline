@@ -1,0 +1,49 @@
+---
+title: 'SmartAoE v1.1.1'
+summary: 'SmartAoE v1.1.1 fixes two faults that could stop the API sandbox while a token was being moved, an error from control tokens dropped off the page, and one from control characters with no default token.'
+date: 2026-12-21T07:00:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Bug Fix Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.1.1 is a bug-fix release. It fixes two faults that could stop the API sandbox while a token was being moved, and two errors reported on the Roll20 forum. If you already use v1.1.0, there is nothing to change in your macros or settings.
+
+## Change Log
+
+### Fixed
+
+- **"Cannot read properties of undefined (reading 'get')" when a token is moved.** If an AoE's control token (or caster) was deleted while the API sandbox was stopped, SmartAoE kept the AoE, and the next move of the other token stopped the sandbox. Such an AoE is now removed, with its drawing, its turn and any control token left over, the next time it is moved, triggered, queried or rotated.
+- **"Possible infinite loop detected" on a page with no grid.** On a page whose grid size is 0, moving a control token never finished and Roll20 shut the sandbox down. Such a page is now treated as having 70 pixel squares, and the control token is made at its normal size instead of 0 pixels wide.
+- **Snapping a control token to a grid intersection** works out the nearest one directly instead of listing every intersection on the page, which could take very long on a large page with a small grid. A control token dropped well off the page snaps to the page's edge instead of causing an error.
+- **"Cannot set properties of null (setting 'pageid')" when making an AoE.** This happened when the control token's character had no default token, for example an `AoEControlToken` made by hand. SmartAoE now whispers the GM what is wrong and how to fix it, in all 24 languages, and tells a player that the GM knows.
+
+## If Your Control Token Has No Default Token
+
+The quickest fix is to delete or rename the `AoEControlToken` character, then restart the API sandbox. SmartAoE makes a new one with its token and abilities.
+
+To keep a character you made yourself, put its token on the map and select it, then edit the character and set the selected token as its default token.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.1; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.1/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.1/SmartAoE_v1.1.1.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.1.1)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to spolebitski for the forum report, and to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
