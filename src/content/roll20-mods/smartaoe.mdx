@@ -10,12 +10,12 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.0/SmartAoE'
+    version: 'v1.1.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.1/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.1.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.0/SmartAoE_v1.1.0.zip'
-lastUpdated: 2026-12-13
+    version: 'v1.1.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.1/SmartAoE_v1.1.1.zip'
+lastUpdated: 2026-12-21
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.0/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.1/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.0/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.1/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, and version 1.1.1 fixes errors that could stop the API sandbox.
 
 ---
 
@@ -133,6 +133,7 @@ On first start, SmartAoE sets everything up for you:
 - Token actions for **CW**, **CCW**, **Trigger-ALL** and **Trigger-Target**.
 - An **AoEGenerator** GM macro that whispers a chat menu of those abilities.
 - A GM-only **SmartAoE — Help & Reference** handout in the Journal, covering every command, every parameter, example macros and tips. It reads well in both Roll20 light and dark mode, and `!smarthelp` rebuilds it on demand.
+- Clear instructions for the GM if the control token's character has no default token, for example because you made `AoEControlToken` by hand.
 - A welcome card the first time it starts. After that it says nothing at start-up unless **Show the ready message at load** is on.
 
 ### Menu and Settings
@@ -157,6 +158,17 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.1.1
+
+Version 1.1.1 is a bug-fix release, with nothing to change in your macros or settings:
+
+- **Moving a token** no longer stops the sandbox when its AoE's control token or caster was deleted while the sandbox was stopped. The leftover AoE is cleaned up instead.
+- **Pages with no grid** no longer cause a "Possible infinite loop detected" shutdown. They are treated as having 70 pixel squares.
+- **A control token dropped well off the page** snaps to the page's edge instead of causing an error.
+- **A control token character with no default token** no longer causes an error. The GM is whispered what is wrong and how to fix it.
+
+The full list is in the [release post](/posts/smartaoe-v111/) and the changelog.
 
 ## What's New in Version 1.1.0
 
