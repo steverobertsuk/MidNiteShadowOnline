@@ -1,0 +1,48 @@
+---
+title: 'SmartAoE v1.1.2'
+summary: 'SmartAoE v1.1.2 fixes a sandbox crash when an area reaches far off a small page, lines the squares up on more pages, keeps the control token on top, and gives every chat message the same card.'
+date: 2026-12-21T17:45:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Bug Fix Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.1.2 fixes another fault that could stop the API sandbox, lines the squares up on more pages, keeps the control token on top of the squares, and gives every chat message the same look. It includes everything in [v1.1.1](/posts/smartaoe-v111/) and replaces it. If you already use v1.1.0 or v1.1.1, there is nothing to change in your macros or settings.
+
+## Change Log
+
+### Fixed
+
+- **"Cannot read properties of undefined (reading 'x')" when an AoE reaches far off a small page.** An AoE that reached more than about one page width or height past the page's edge, such as a 60 ft cone on a 10 x 10 page, stopped the sandbox and every Mod in the game. All cones, circles, squares and walls were affected. Such an AoE is now drawn, with any squares beyond that distance left out; the squares covered on the page are the same as before.
+- **Squares off the grid on a page whose size is not a whole number of squares.** On a page 18.5 squares wide, for example, the covered squares were drawn half a square to the side of the map's grid, and creatures were checked against those. They now line up with the grid on every page.
+- **The control token no longer gets stuck under the squares.** Roll20 puts new drawings on top, so each time an AoE was drawn again its squares covered the control token (the reticle), which could make it hard to pick up. The control tokens of all AoEs on the page, both ends of a wall included, are now brought back to the top after every draw, and a new one starts on top instead of at the back.
+
+### Changed
+
+- **Every chat message is the same card.** Notices, errors, damage lines and results now share the menu's card: the same width, position, text and header with the SmartAoE icon. Errors have a red line under the header and light red text instead of a pink box. The style parameters of the results card (`--titleCardBackground` and so on) still work, and a plain colour now works as `--titleCardBackground`.
+- **Results whispered to the GM** (hidden targets, `--whisperResults`) have the AoE's title and column headings, instead of rows with no heading.
+- `--chatAvatarsEnabled` is no longer needed, because the results card lines up whether chat avatars are on or off. Macros that send it still work.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.1.2; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.2/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.2/SmartAoE_v1.1.2.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.1.2)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
