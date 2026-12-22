@@ -1,6 +1,6 @@
 ---
 title: 'Condition Tracker'
-summary: 'Advanced condition, effect, and status tracking for campaigns with Turn Tracker integration, custom effects, saved effects that last between sessions, Exhaustion and triggers for other Mods.'
+summary: 'Advanced condition, effect, and status tracking for campaigns with Turn Tracker integration, your own custom conditions, custom effects, saved effects that last between sessions, Exhaustion and triggers for other Mods.'
 order: 3
 category: 'Combat automation'
 postCategory: 'condition-tracker'
@@ -10,12 +10,12 @@ versions:
     version: 'v1.5.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.5.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.5.0/ConditionTracker'
+    version: 'v1.6.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.6.0/ConditionTracker'
   - label: 'Direct Download'
-    version: 'v1.5.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.5.0/ConditionTracker_v1.5.0.zip'
-lastUpdated: 2026-12-17
+    version: 'v1.6.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.6.0/ConditionTracker_v1.6.0.zip'
+lastUpdated: 2026-12-22
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,7 +33,7 @@ featuredLinks:
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/3/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ConditionTracker-v1.5.0/ConditionTracker/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ConditionTracker-v1.6.0/ConditionTracker/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:ConditionTracker'
 links:
@@ -74,9 +74,15 @@ This ten-minute video goes through every feature of Condition Tracker v1.5.0: th
 
 ### Condition Tracking
 
-Apply standard conditions such as Grappled, Restrained, Prone, Poisoned, Stunned, Charmed, Frightened, Paralysed, Petrified, Unconscious, and many others.
+Apply standard conditions such as Grappled, Restrained, Prone, Poisoned, Stunned, Charmed, Deafened, Frightened, Paralysed, Petrified, Unconscious, and many others.
 
 Each condition creates its own dedicated Turn Tracker entry, making it easy to see exactly which effects are currently active and who applied them.
+
+### Custom Conditions
+
+Add the conditions your table uses often beside the built-in ones. Click **Custom Conditions** in the menu or the wizard, or run `!condition-tracker --custom`, and give each one a name and, if you like, an emoji, a status marker and a default duration. With a default duration, the wizard doesn't ask for one.
+
+They work everywhere the built-in ones do: in the wizards, as saved effects, in triggers and in commands. They're kept when you change game system or reset the settings.
 
 ### Custom Effects
 
@@ -139,7 +145,7 @@ Visibility settings allow effects to be:
 
 ### Exhaustion
 
-In D&D 5e, Exhaustion is a saved effect with a level from 1 to 6. Adding it again raises the level, and the **Level +1** and **Level -1** buttons move it up and down; level 0 ends it as recovered. Its card shows the 2024, 2014 or your homebrew rules for its level, and its marker shows the level as a number.
+In D&D 5e, Exhaustion is a saved effect with a level from 1 to 6. Add it from the wizard, which asks only who gains it. Adding it again raises the level, and the **Level +1** and **Level -1** buttons move it up and down; level 0 ends it as recovered. Its card shows the 2024, 2014 or your homebrew rules for its level, and its marker shows the level as a number.
 
 ### Triggers
 
@@ -207,6 +213,17 @@ Click a code in the Help handout's Available Translations table to switch to tha
 Right-to-left language support is also included for Hebrew.
 
 ---
+
+## What's New in Version 1.6.0
+
+Version 1.6.0 lets you add your own conditions, and fills two gaps in the D&D 5e wizard:
+
+- **Custom conditions**: add, change and delete your own with buttons, each with an emoji, a marker and a default duration.
+- **Deafened** joins the D&D 5e conditions, and **Exhaustion** can be added straight from the wizard.
+- **Fixes**: New Trigger works for conditions of more than one word, such as Mortally Wounded in Cyberpunk Red.
+- Everything new is translated into all 23 languages.
+
+The full list is in the changelog.
 
 ## What's New in Version 1.5.0
 
