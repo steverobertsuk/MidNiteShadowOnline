@@ -1,0 +1,58 @@
+---
+title: 'Condition Tracker v1.6.0'
+summary: 'Condition Tracker v1.6.0 lets you add your own conditions, each with an emoji, a marker and a default duration, and puts Deafened and Exhaustion in the D&D 5e wizard.'
+date: 2026-12-22T14:00:00Z
+category: 'Condition Tracker'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-conditiontracker-cover.jpg'
+heroAlt: 'Condition Tracker mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Condition Tracker v1.6.0 lets you add your own conditions beside the built-in ones. It started with ez2rpg, who asked on the Roll20 forums how to add Deafened and Exhaustion as presets. Both are now in the D&D 5e wizard, and anything else your table uses often, such as Bless, Hunter's Mark or a homebrew condition, is a few clicks away.
+
+## Adding Your Own Conditions
+
+Click **Custom Conditions** in the menu or at the end of the wizard, or run `!condition-tracker --custom`, then click **Add Condition** and give it a name. Everything else is optional:
+
+- **An emoji**, shown in its Turn Tracker rows.
+- **A status marker**, picked from the markers in your game.
+- **A default duration**, so the wizard doesn't ask for one.
+
+You can also do it in one command:
+
+```text
+!condition-tracker --custom add Hunter's Mark --emoji 🏹 --marker archery-target --duration 10 rounds
+```
+
+## Change Log
+
+### Added
+
+- **Custom conditions.** `--custom`, or the **Custom Conditions** button in the menu and the wizard, lists your own conditions, with buttons to add, change and delete them. Each has a name, and can have an emoji, a status marker and a default duration; with a default duration the wizard doesn't ask for one. They work like the built-in ones: in every wizard, as saved effects, in triggers and in commands. They're kept when the game system changes or the settings are reset, and deleting one leaves the creatures that have it alone.
+- **Deafened** in D&D 5e, with the `edge-crack` marker and a `markerDeafened` One-Click option.
+- **Exhaustion** in the D&D 5e wizard. It asks only who gains it, then adds a level as a saved effect. Before, it could be added only from the Saved Effects menu.
+- The Help handout has a Custom Conditions section, and everything new is translated into all 23 languages.
+
+### Fixed
+
+- **New Trigger** works for conditions of more than one word, such as Mortally Wounded in Cyberpunk Red. Before, it wrote a header that Condition Tracker could not read.
+- In English, a condition the current game system doesn't have, such as one applied before the system was changed, is announced by its name rather than as "affects".
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.6.0; until then One-Click installs v1.5.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ConditionTracker-v1.6.0/ConditionTracker)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ConditionTracker-v1.6.0/ConditionTracker_v1.6.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/ConditionTracker-v1.6.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Condition Tracker Project Page**](https://midniteshadow.online/projects/roll20-mods/condition-tracker/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
