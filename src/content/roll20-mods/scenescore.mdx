@@ -1,0 +1,206 @@
+---
+title: 'SceneScore'
+summary: 'Plays music and sounds from what happens in your Roll20 game, using Syrinscape, YouTube and the Jukebox, with a browser extension so that everyone hears them inside Roll20.'
+order: 26
+category: 'Music and sound'
+postCategory: 'scenescore'
+status: 'In Development'
+versions:
+  - label: 'One-Click'
+    version: 'Unavailable'
+    url: ''
+  - label: 'Mod'
+    version: 'v1.0.0 (not released yet)'
+    url: ''
+  - label: 'Browser extension'
+    version: 'v1.0.0 (not released yet)'
+    url: ''
+lastUpdated: 2026-12-23
+compatibility:
+  - label: 'Jumpgate'
+    url: 'https://pages.roll20.net/redesign'
+  - label: 'Legacy'
+    url: ''
+requirements:
+  - label: 'Roll20 Pro'
+    url: ''
+  - label: 'Roll20 Elite'
+    url: ''
+credits:
+  - name: 'MidNiteShadow7'
+    url: 'https://app.roll20.net/users/16506286/midniteshadow7'
+featuredLinks:
+  - label: 'Extension privacy statement'
+    url: '/privacy/scenescore/'
+links:
+  - label: 'SceneScore for Roll20 privacy statement'
+    url: '/privacy/scenescore/'
+  - label: 'Syrinscape'
+    url: 'https://syrinscape.com/'
+indexMedia: '../../assets/images/mods/mod-scenescore-cover.jpg'
+indexMediaAlt: 'SceneScore mod cover image'
+hero: '../../assets/images/mods/mod-scenescore-hero.jpg'
+heroAlt: 'SceneScore mod hero image'
+---
+
+import docked from '../../assets/images/mods/scenescore-docked.webp';
+import playlists from '../../assets/images/mods/scenescore-playlists.webp';
+import triggers from '../../assets/images/mods/scenescore-triggers.webp';
+
+## SceneScore Overview
+
+Running the music is one more job for a GM who already has plenty. SceneScore does it for you, from what happens in the game. Move the players to the market and its music starts. Open the turn tracker and the battle begins. Close it and the market comes back.
+
+There are two parts:
+
+- **SceneScore** is the Mod. The GM adds it to the game. It holds your playlists and decides what should play.
+- **SceneScore for Roll20** is the browser extension. It plays Syrinscape and YouTube inside Roll20, and gives the GM a panel for everything.
+
+<img
+  src={playlists.src}
+  width={playlists.width}
+  height={playlists.height}
+  alt="The SceneScore panel in a Roll20 game, with a playlist open to show the volume, delay and loop of each sound"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+**SceneScore is still in development.** The Mod and the extension aren't available to download yet. Links will be added here when they are.
+
+---
+
+## Which Parts Do I Need?
+
+| To play                     | The Mod | The extension | A Syrinscape account |
+| --------------------------- | ------- | ------------- | -------------------- |
+| Roll20 Jukebox tracks       | Yes     | No            | No                   |
+| YouTube videos              | Yes     | Yes           | No                   |
+| Syrinscape moods and sounds | Yes     | Yes           | The GM only          |
+
+Players who don't install the extension still hear Jukebox tracks as usual. For Syrinscape, they can click a link in chat that opens its player in another tab. YouTube videos appear as a link in chat.
+
+---
+
+## Key Features
+
+### Playlists
+
+A playlist is a small set of sounds. It can mix Syrinscape moods and elements, Jukebox tracks and YouTube.
+
+- **Background music** plays one playlist at a time. **Effects** play over the top.
+- Each sound has its own volume, and can loop or play once.
+- A delay starts a sound some seconds after the rest, such as thunder after lightning.
+- A playlist can play all its sounds, or one at random.
+
+### Triggers
+
+A trigger plays a playlist when something happens in the game. There are 14 kinds:
+
+- **For as long as it lasts:** the players are on a page, a split party is on a page, the turn tracker is open, it's a creature's turn, or a token is in an area.
+- **In the moment:** a new round, a drop to 0 HP, healing from 0 HP, damage, a natural 20, a natural 1, words in chat, a token leaving an area, or a door opening or closing.
+
+When a trigger ends, the music goes back to what the game calls for now. Each trigger can also have a chance of playing, and a wait before it can play again.
+
+<img
+  src={triggers.src}
+  width={triggers.width}
+  height={triggers.height}
+  alt="The Triggers tab of the SceneScore panel, listing triggers for the turn tracker, chat text, a page, 0 HP and a natural 20"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+### The Panel
+
+The extension's panel shows what is playing, with a **Stop** for each sound. It holds your playlists and triggers, and searches the Syrinscape library so that you can add sounds without leaving the game. It floats over the map or docks beside the sidebar.
+
+<img
+  src={docked.src}
+  width={docked.width}
+  height={docked.height}
+  alt="The SceneScore panel docked beside Roll20's sidebar, with the Mod's own menu in chat"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
+### One Click for Players
+
+Players with the extension click **Join audio** once and hear everything inside Roll20. They need no token and no settings, and each person can set their own volume.
+
+### Soundboard
+
+The **SceneScore - Soundboard** handout has a button for each playlist, or your own groups of buttons for playlists and single sounds.
+
+### Use It in Another Game
+
+Export your playlists, triggers and soundboard from one game and import them into another. Importing only adds: it changes and deletes nothing.
+
+### For Mod Authors
+
+Other Mods can play your playlists by name:
+
+```js
+if (globalThis.SceneScore) SceneScore.play('Battle');
+```
+
+### Available in 24 Languages
+
+The Mod's cards and handouts are available in 24 languages, chosen in its settings. The extension's panel is in English.
+
+---
+
+## Getting Started
+
+This is how it will work once both parts are released.
+
+1. The GM adds the SceneScore Mod to the game.
+2. Everyone who wants to hear Syrinscape or YouTube inside Roll20 installs the extension, then reloads the game.
+3. Click the headphones at the top of Roll20's sidebar and agree to the notice.
+4. Click **Join audio**.
+5. GMs with Syrinscape: open the extension's options and save your Syrinscape token there. Never put the token in Roll20. Then click **Send the link to players** on the Audio tab, once for each game.
+6. GMs: make a playlist, add sounds to it, then add a trigger that plays it.
+
+---
+
+## Commands
+
+You can do everything from the panel, or from the menus in chat. Only the GM can use the commands.
+
+| Command                           | What it does                                     |
+| --------------------------------- | ------------------------------------------------ |
+| `!scenescore`                     | Open the menu                                    |
+| `!scenescore play <playlist>`     | Play a playlist                                  |
+| `!scenescore stopall`             | Stop everything                                  |
+| `!scenescore auto`                | Give the music back to the triggers              |
+| `!scenescore pause`               | Pause the triggers (`resume` starts them again)  |
+| `!scenescore board`               | Choose the soundboard's buttons                  |
+| `!scenescore export` and `import` | Move your playlists and triggers to another game |
+| `!scenescore status`              | Show whether the extension is connected          |
+| `!scenescore help`                | Show the full list of commands                   |
+
+---
+
+## Good to Know
+
+- Syrinscape's moods, music and SFX repeat until they are stopped.
+- Only one Syrinscape mood and one YouTube video can play at a time.
+- Some Syrinscape moods are much quieter than others, so set the volumes before the game.
+- YouTube's rules say its videos must stay in view, so a video has a small box of its own. Some videos can't be played on other sites, and some show adverts first.
+
+---
+
+## Your Privacy
+
+The extension asks before it reads anything. It has no tracking and no advertising. The GM's Syrinscape token stays in the extension and is sent only to Syrinscape, never to Roll20.
+
+When a sound plays, Syrinscape or YouTube can see the listener's internet address, as on their own sites. The [SceneScore for Roll20 privacy statement](/privacy/scenescore/) has the details.
+
+---
+
+## Compatibility
+
+The extension is made for Chrome, Microsoft Edge and Firefox on a computer, and works in both Jumpgate and Legacy games. Firefox can't choose a separate output device for the sound.
+
+As with any Mod, adding SceneScore to a game needs the game's owner to have a Roll20 Pro or Elite subscription. Players don't need one.
+
+SceneScore is unofficial. It is not made, endorsed or supported by Roll20, Syrinscape or YouTube.
