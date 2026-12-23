@@ -1,0 +1,59 @@
+---
+title: 'LazyExperience v1.3.0'
+summary: 'LazyExperience v1.3.0 can start a new campaign at session 1 in the same game, keeping the old Session Log, and no longer resets your settings after a mistyped reset command.'
+date: 2026-12-23T12:00:00Z
+category: 'LazyExperience'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-lazyexperience-cover.jpg'
+heroAlt: 'LazyExperience mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+LazyExperience v1.3.0 lets you start a new campaign at session 1 without making a new game. FFR asked for it on the Roll20 forums. It's also handy if you've been trying the Mod out and want a clean start for the real thing.
+
+## Starting a New Campaign
+
+Click **New Campaign** on the Command Deck, or type:
+
+```text
+!lazyxp reset campaign
+```
+
+A card explains what will change, and nothing happens until you click its **New Campaign** button. Then:
+
+- The session number goes back to 1. Unpaid XP, bonuses, carried-over XP and absences are cleared.
+- The old Session Log is kept as a handout with the date in its name. A new one is made when the first session ends.
+- Level-up notices start again, so characters who go back to level 1 are announced at each level.
+- The settings, the party, shares and **No XP** marks stay as they are.
+
+The XP already on the character sheets isn't changed, so set it by hand if it should start again.
+
+## Change Log
+
+### Added
+
+- **New campaign**: `!lazyxp reset campaign`, or **New Campaign** on the Command Deck.
+
+### Changed
+
+- `!lazyxp reset` followed by a word it doesn't know is now refused. It used to reset the settings, so a mistyped `reset session` lost them. `!lazyxp reset` on its own still resets the settings.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.3.0; until then One-Click installs v1.2.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/LazyExperience-v1.3.0/LazyExperience)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/LazyExperience-v1.3.0/LazyExperience_v1.3.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/LazyExperience-v1.3.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**LazyExperience Project Page**](https://midniteshadow.online/projects/roll20-mods/lazyexperience/)
+
+Thank you to FFR for suggesting it.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
