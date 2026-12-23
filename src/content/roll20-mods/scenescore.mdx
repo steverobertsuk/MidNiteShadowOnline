@@ -10,11 +10,11 @@ versions:
     version: 'Unavailable'
     url: ''
   - label: 'Mod'
-    version: 'v1.0.0 (not released yet)'
-    url: ''
+    version: 'v1.0.0 (early download)'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
   - label: 'Browser extension'
-    version: 'v1.0.0 (not released yet)'
-    url: ''
+    version: 'v1.0.0 (early download)'
+    url: 'https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0'
 lastUpdated: 2026-12-23
 compatibility:
   - label: 'Jumpgate'
@@ -30,6 +30,10 @@ credits:
   - name: 'MidNiteShadow7'
     url: 'https://app.roll20.net/users/16506286/midniteshadow7'
 featuredLinks:
+  - label: 'Download the extension'
+    url: 'https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0'
+  - label: 'Get the Mod'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
   - label: 'Extension privacy statement'
     url: '/privacy/scenescore/'
 links:
@@ -44,6 +48,8 @@ heroAlt: 'SceneScore mod hero image'
 ---
 
 import docked from '../../assets/images/mods/scenescore-docked.webp';
+import join from '../../assets/images/mods/scenescore-join.webp';
+import player from '../../assets/images/mods/scenescore-player.webp';
 import playlists from '../../assets/images/mods/scenescore-playlists.webp';
 import triggers from '../../assets/images/mods/scenescore-triggers.webp';
 
@@ -65,7 +71,7 @@ There are two parts:
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-**SceneScore is still in development.** The Mod and the extension aren't available to download yet. Links will be added here when they are.
+**You can try SceneScore early.** It isn't in Roll20's One-Click library or the browser stores yet, so both parts are [installed by hand](#install-it-early) for now. Links will be added here when that changes.
 
 ---
 
@@ -127,6 +133,17 @@ The extension's panel shows what is playing, with a **Stop** for each sound. It 
 
 Players with the extension click **Join audio** once and hear everything inside Roll20. They need no token and no settings, and each person can set their own volume.
 
+This is the whole panel for a player. There are no playlists or triggers to give away what is coming.
+
+<img
+  src={player.src}
+  width={player.width}
+  height={player.height}
+  alt="A player's view of a Roll20 game after joining, with the SceneScore panel showing only their own volume, a Leave audio button and where the panel sits"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
+
 ### Soundboard
 
 The **SceneScore - Soundboard** handout has a button for each playlist, or your own groups of buttons for playlists and single sounds.
@@ -149,16 +166,53 @@ The Mod's cards and handouts are available in 24 languages, chosen in its settin
 
 ---
 
+## Install It Early
+
+### The Mod (GM only)
+
+The game's owner needs a Roll20 Pro or Elite subscription.
+
+1. Open [SceneScore.js on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js) and click **Copy raw file**.
+2. On the game's page on Roll20, choose **Settings**, then **Mod (API) Scripts**.
+3. Click **New Script** and name it `SceneScore.js`.
+4. Paste the code in and click **Save Script**.
+
+### The Extension (Chrome and Edge)
+
+The GM needs this for Syrinscape and YouTube, and so does every player who wants to hear them inside Roll20.
+
+1. [Download the extension from Dropbox](https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0). You don't need a Dropbox account.
+2. Extract the ZIP file, and put the **SceneScore extension** folder somewhere you'll keep it. The browser runs it from there.
+3. Go to `chrome://extensions` in Chrome, or `edge://extensions` in Edge.
+4. Turn on **Developer mode**.
+5. Click **Load unpacked** and choose the **SceneScore extension** folder.
+6. If Roll20 is already open, refresh the page.
+
+This copy doesn't update itself. When SceneScore is in your browser's store, remove this copy before you install that one.
+
+**Firefox** only keeps extensions that Mozilla has signed, so there's no early download for it. Until it's in Firefox Add-ons, use Chrome or Edge, or the player link in chat.
+
+---
+
 ## Getting Started
 
-This is how it will work once both parts are released.
+Once both parts are installed:
 
-1. The GM adds the SceneScore Mod to the game.
-2. Everyone who wants to hear Syrinscape or YouTube inside Roll20 installs the extension, then reloads the game.
-3. Click the headphones at the top of Roll20's sidebar and agree to the notice.
-4. Click **Join audio**.
-5. GMs with Syrinscape: open the extension's options and save your Syrinscape token there. Never put the token in Roll20. Then click **Send the link to players** on the Audio tab, once for each game.
-6. GMs: make a playlist, add sounds to it, then add a trigger that plays it.
+1. Open the game, click the headphones at the top of Roll20's sidebar and agree to the notice.
+2. Click **Join audio**. For players, that is the last step.
+3. GMs with Syrinscape: open the extension's options and save your Syrinscape token there. Never put the token in Roll20. Then click **Send the link to players** on the Audio tab, once for each game.
+4. GMs: make a playlist, add sounds to it, then add a trigger that plays it.
+
+The panel looks like this for a player who hasn't joined yet:
+
+<img
+  src={join.src}
+  width={join.width}
+  height={join.height}
+  alt="The SceneScore panel for a player, saying that the GM has sound for this game, with a Join audio button"
+  loading="lazy"
+  style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
+/>
 
 ---
 
