@@ -10,12 +10,12 @@ versions:
     version: 'v2.6.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.6.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.0/HealthColors'
+    version: 'v2.6.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.1/HealthColors'
   - label: 'Direct Download'
-    version: 'v2.6.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.0/HealthColors_v2.6.0.zip'
-lastUpdated: 2026-12-13
+    version: 'v2.6.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.1/HealthColors_v2.6.1.zip'
+lastUpdated: 2026-12-23
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -33,11 +33,11 @@ credits:
     url: 'https://app.roll20.net/users/262130/dxwarlock'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.0/HealthColors'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.1/HealthColors'
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/2/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/HealthColors-v2.6.0/HealthColors/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/HealthColors-v2.6.1/HealthColors/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:HealthColors'
 links:
@@ -96,6 +96,10 @@ Choose how health information is displayed:
 - Aura Mode uses Roll20's Aura 1 ring.
 - Tint Mode applies colour directly to the token artwork.
 - Aura 2 remains available for spell effects, light sources, range indicators, or other game mechanics.
+
+From v2.6.1, Aura Mode leaves the token tint alone, so a tint set by you or another mod stays.
+
+`!aura off` takes HealthColors' aura or tint off every token, and `!aura on` puts the health colours back straight away.
 
 ### Aura Shapes and Appearance
 
@@ -219,4 +223,5 @@ Aura/Tint HealthColor is designed for Roll20 API games and is compatible with Ju
 The script also works alongside many other popular Roll20 API scripts and includes special handling for health changes made by external automation tools, helping ensure token visuals remain synchronised regardless of how health values are updated.
 
 - **TokenMod** and **SmartAoE**: health changes made by these mods are picked up straight away. When SmartAoE marks a token with its own 0 HP marker, HealthColors leaves that marker in place and adds no dead marker of its own.
+- **Mods that tint tokens**, such as TokenMod commands and [Condition Tracker](/projects/roll20-mods/condition-tracker/) triggers: in Aura Mode their tints stay beside the health ring (v2.6.1 or later). In Tint Mode HealthColors controls the tint, so use Aura 2 for them instead.
 - **Attribute scripts** such as AlterBars and ChatSetAttr: changes to linked health attributes are picked up through the attribute link.
