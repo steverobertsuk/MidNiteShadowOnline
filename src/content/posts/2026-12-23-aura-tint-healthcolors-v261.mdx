@@ -1,0 +1,49 @@
+---
+title: 'Aura/Tint HealthColors API v2.6.1'
+summary: 'HealthColors v2.6.1 takes its colours off every token when you turn it off, and no longer clears token tints in aura mode, so tints from you or another Mod stay.'
+date: 2026-12-23T18:00:00Z
+category: 'HealthColors'
+tags: ['Roll20 API Mod', 'Bug Fix Release']
+hero: '../../assets/images/mods/mod-healthcolors-cover.jpg'
+heroAlt: 'HealthColors mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+HealthColors v2.6.1 takes its colours off your tokens when you turn it off, and works better beside other Mods that tint tokens. If you already use v2.6.0, there is nothing to change in your macros or settings.
+
+## Change Log
+
+### Changed
+
+- `!aura off` takes HealthColors' aura or tint off every token, and `!aura on` puts the health colours back straight away. Before, turning it off left the last colours on every token.
+- **Refresh All** (`!aura forceall`) while HealthColors is off takes its colours off every token. Before, it did nothing.
+
+### Fixed
+
+- In aura mode, HealthColors no longer clears the token tint. Before, it set the tint to transparent each time it drew Aura 1 and whenever the tint changed, so a tint from the GM, TokenMod or a Condition Tracker trigger vanished at once. Switching from tint mode to aura mode still clears the tint HealthColors had set.
+
+## Using Tints from Other Mods
+
+In aura mode, the tint is yours. [Condition Tracker](/projects/roll20-mods/condition-tracker/) triggers and TokenMod commands that tint a token work beside the health ring.
+
+In tint mode, HealthColors controls the tint and puts the health colour back whenever the token changes. Use Aura 2 for other Mods there, because HealthColors never touches it.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.6.1; until then One-Click installs v2.6.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.1/HealthColors)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.1/HealthColors_v2.6.1.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/HealthColors-v2.6.1)
+
+The [v2.4.0 How-To video](/posts/aura-tint-healthcolors-v240-how-to-video/) shows how to set the Mod up.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Aura/Tint HealthColors Project Page**](https://midniteshadow.online/projects/roll20-mods/aura-tint-healthcolors/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
