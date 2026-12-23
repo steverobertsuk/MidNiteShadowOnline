@@ -31,6 +31,10 @@
 html {
   scroll-behaviour: smooth;
 }
+/* Keep anchor targets clear of the sticky header. */
+main [id] {
+  scroll-margin-top: 92px;
+}
 body {
   margin: 0;
   font-family:
@@ -737,6 +741,11 @@ h3 {
   font-size: 0.8rem;
   color: var(--muted);
 }
+@media (max-width: 640px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .social-links {
   display: flex;
   justify-content: center;
@@ -763,6 +772,7 @@ h3 {
 }
 .prose {
   max-width: 860px;
+  overflow-wrap: break-word;
 }
 .post-layout {
   display: grid;
@@ -1033,6 +1043,15 @@ h6 a:hover {
 }
 .prose tbody tr:hover {
   background: rgba(179, 136, 255, 0.06);
+}
+/* Let a table that is too wide for the screen scroll by itself. */
+@media (max-width: 768px) {
+  .prose table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
 .video-embed {
   position: relative;
@@ -1443,7 +1462,7 @@ h6 a:hover {
     display: block;
   }
   .post-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .post-details-box {
     position: static;
@@ -1542,6 +1561,21 @@ h6 a:hover {
 
 .post-nav-link:hover .post-nav-title {
   color: var(--arcane-silver);
+}
+
+@media (max-width: 640px) {
+  .post-nav-inner {
+    flex-wrap: wrap;
+  }
+  .post-nav-slot {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .post-nav-home {
+    order: -1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
 }
 
 /* Category filter dropdown */
@@ -1679,6 +1713,8 @@ button.filter-dropdown-item.active {
 
 .pagination-pages {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 6px;
 }
