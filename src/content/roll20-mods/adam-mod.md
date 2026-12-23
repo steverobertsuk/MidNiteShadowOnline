@@ -10,12 +10,12 @@ versions:
     version: 'Unavailable'
     url: ''
   - label: 'GitHub'
-    version: 'Unavailable'
-    # url: "https://github.com/#"
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ADAM-v1.0.0/ADAM'
   - label: 'Development Download'
-    version: 'v1.0.0.alpha.1'
-    url: 'https://www.dropbox.com/scl/fi/rbaq9a4lyg2e1te7kayr2/ADAM_v1.0.0.alpha.1.zip?rlkey=o0gwj91m98zgzkher2xd01zyi&dl=0'
-lastUpdated: 2026-06-07
+    version: 'v1.0.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ADAM-v1.0.0/ADAM_v1.0.0.zip'
+lastUpdated: 2026-12-13
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -28,24 +28,24 @@ credits:
   - name: 'MidNiteShadow7'
     url: 'https://app.roll20.net/users/16506286/midniteshadow7'
 featuredLinks:
-  # - label: "GitHub"
-  #   url: "#"
+  - label: 'GitHub'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/ADAM-v1.0.0/ADAM'
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/7'
-  # - label: "Changelog"
-  #   url: "#"
+  - label: 'Changelog'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/ADAM-v1.0.0/ADAM/CHANGELOG.md'
 # links:
 #   - label: "Roll20 Forum Post"
 #     url: "#"
 indexMedia: '../../assets/images/mods/mod-adam-cover.jpg'
-indexMediaAlt: 'Automated Direction and Animation Manager mod cover image'
+indexMediaAlt: 'Animated Direction And Movement mod cover image'
 hero: '../../assets/images/mods/mod-adam-cover.jpg'
-heroAlt: 'Automated Direction and Animation Manager mod hero image'
+heroAlt: 'Animated Direction And Movement mod hero image'
 ---
 
-## Automated Direction & Animation Manager Overview
+## Animated Direction And Movement Overview
 
-A.D.A.M. (Automated Direction and Animation Manager) is a Roll20 Mod designed to bring greater movement awareness and character expression to the virtual tabletop.
+A.D.A.M. (Animated Direction And Movement) is a Roll20 Mod designed to bring greater movement awareness and character expression to the virtual tabletop.
 
 Rather than simply dragging tokens across the map, A.D.A.M. allows Game Masters and players to control how creatures move, which direction they face, and what visual state they present to the rest of the table.
 
