@@ -10,12 +10,12 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.1.2'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.2/SmartAoE'
+    version: 'v1.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.0/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.1.2'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.1.2/SmartAoE_v1.1.2.zip'
-lastUpdated: 2026-12-21
+    version: 'v1.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.2.0/SmartAoE_v1.2.0.zip'
+lastUpdated: 2026-12-23
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.1.2/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.0/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.1.2/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.2.0/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, and versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, and version 1.2.0 adds Apply all, Undo, Evasion and your own images.
 
 ---
 
@@ -72,7 +72,7 @@ SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 
   title="SmartAoE v1.0.3 for Roll20: Areas of Effect, Saves and Damage on the Grid (How-To)"
 />
 
-This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 aren't in the video.
+This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 and the new features in version 1.2.0 aren't in the video.
 
 ---
 
@@ -100,6 +100,10 @@ SmartAoE supports every common area of effect:
 
 Move the control token to aim the area. Cones can also rotate their origin around the caster's corners and faces with the **CW** and **CCW** token actions, which is ideal for large creatures.
 
+### Your Own Image
+
+Show a picture, such as a fireball, in place of the coloured squares of a circle or square with `--aoeImage`. It is sized to the area and sits below the creatures. The image has to be in your Roll20 library.
+
 ### Stops at Walls
 
 With `--blockedBy|walls`, an AoE stops at dynamic lighting walls and closed doors and windows, so a fireball no longer reaches the next room. A square counts when a straight line from the point of origin reaches it, so a square seen through an open doorway is still hit. `--blockedBy|walls, spread` lets the AoE flow round corners instead, as the 2014 _Fireball_ does.
@@ -117,13 +121,20 @@ A grid square counts as inside the area when at least a set fraction of it is co
 - 5e Magic Resistance is detected automatically on both the 2014 and 2024 sheets, and the save is rolled with advantage.
 - Negative damage heals, filling each bar to its maximum before moving on to the next.
 
+### Evasion
+
+`!smartaoe evasion` sets who has Evasion or Improved Evasion: a character, single tokens, or any token with a marker you choose. It counts for D&D 5e Dexterity saves and Pathfinder 1e Reflex saves that halve the damage. With [Condition Tracker](/projects/roll20-mods/condition-tracker/) 1.3.0 or later, conditions that stop Evasion are taken into account.
+
 ### Condition Markers
 
-Add status markers to targets that pass or fail their save, to tokens that drop to 0 HP, or to the caster. Tokens at 0 HP can also be removed from the map automatically.
+Add status markers to targets that pass or fail their save, to tokens that drop to 0 HP, or to the caster. Tokens at 0 HP can also be taken off the board: they move to the back of the map layer, and the GM chooses whether to delete them or bring them back.
 
-### Apply Now or Later
+### Apply, Change and Undo
 
-Apply damage and markers automatically as soon as the AoE is triggered, or review the results first and apply them per target from the buttons on the chat card.
+Apply damage and markers automatically as soon as the AoE is triggered, or review the results first and apply them from the chat card, with **Apply all** or target by target.
+
+- Click a target's damage to type another amount, or `x` to leave the target out.
+- Every damage message has an **Undo** button for each target. It puts back the hit points and markers, and keeps any damage or healing that came later.
 
 ### Ready to Use Straight Away
 
@@ -138,7 +149,7 @@ On first start, SmartAoE sets everything up for you:
 
 ### Menu and Settings
 
-`!smartaoe menu` whispers the spell templates, the plain shapes menu, Help and Settings, and for the GM, buttons to make the AoESpells macro and to clear the AoE links. The settings card has **Language**, **Spell rules** and **Show the ready message at load**, also on the Mod's page in the API Scripts screen.
+`!smartaoe menu` whispers the spell templates, the plain shapes menu, Help and Settings, and for the GM, buttons to make the AoESpells macro and to clear the AoE links. The settings card has **Language**, **Spell rules**, **Show the ready message at load** and **Default parameters**, also on the Mod's page in the API Scripts screen. Default parameters, such as `--aoeLayer|map`, are added to every spell template and menu shape.
 
 ### Available in 24 Languages
 
@@ -155,9 +166,26 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 
 ### Works With Other Mods
 
+**Customizable Roll Listener** can pass a damage roll made on the character sheet to SmartAoE. It answers the roll with a chat button that already holds the total: select your token, click it, and the area is placed. The README and Help handout have examples for the 2014 and 2024 sheets.
+
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.2.0
+
+Your macros keep working, but `--removeAtZero` now asks before it deletes a token:
+
+- **Apply all** applies every result on the card with one button.
+- **Change the damage** of a target before you apply it, or leave the target out.
+- **Undo** puts back hit points, markers and tokens removed at 0 HP.
+- **Evasion and Improved Evasion** for D&D 5e and Pathfinder 1e.
+- **Your own image** in place of the squares of a circle or square, with `--aoeImage`.
+- **Default parameters** for every spell template and menu shape.
+- **`--removeAtZero`** moves the token to the back of the map layer, and nothing is deleted until the GM says so. `!smartaoe removed` lists the tokens still waiting.
+- **Fixes**: areas with `--outlineOnly|true` can be triggered, and `--radius|variable` works when it is written out.
+
+The full list is in the [release post](/posts/smartaoe-v120/) and the changelog.
 
 ## What's New in Version 1.1.2
 
