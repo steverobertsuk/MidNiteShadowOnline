@@ -1,0 +1,88 @@
+---
+title: 'SmartAoE v1.2.0'
+summary: 'SmartAoE v1.2.0 adds Apply all and Undo buttons, damage you can change before applying it, Evasion, your own image for an area, and default parameters for every spell template.'
+date: 2026-12-23T23:45:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.2.0 makes it quicker to apply an area's results and easier to put a mistake right. You can apply everything with one button, change or leave out a target first, and undo it afterwards. It also adds Evasion, your own image in place of the squares, and default parameters. Most of it comes from players' requests: thank you to keithcurtis, Erik M. and spolebitski.
+
+It includes everything in [v1.1.2](/posts/smartaoe-v112/) and replaces it. Your existing macros keep working, with one change to know about: `--removeAtZero` now asks the GM before it deletes a token.
+
+## Change Log
+
+### Added
+
+- **Apply all.** One button on the results card applies every result that has not been applied yet. The GM's card for hidden targets has its own.
+- **Change the damage before you apply it.** Click a target's damage on the card to type another amount, or `x` to leave the target out of Apply all.
+- **Undo.** Every damage message has an Undo button for each target, and Undo all, with `--autoApply` too. It puts back the hit points in each bar, the markers and a token removed at 0 HP, and keeps any damage or healing that came later.
+- **Evasion and Improved Evasion.** `!smartaoe evasion` sets who has it: a character, single tokens, or any token with a marker you choose. It counts for D&D 5e Dexterity saves and Pathfinder 1e Reflex saves that halve the damage. `--saveType` tells SmartAoE what a save formula of your own rolls, and `--evasion|true` or `false` decides it for one AoE. With Condition Tracker 1.3.0+, conditions that stop Evasion are taken into account.
+- **`--aoeImage`** shows one image from your Roll20 library in place of the squares of a circle or square.
+- **Default parameters** (`!smartaoe set defaultParameters`, or the Mod's page): parameters added to every spell template and every button of the shapes menu, such as `--aoeLayer|map`.
+- An example of extra damage from several features in one roll, in the README and the Help handout.
+- How to use a damage roll made on the character sheet, with the Customizable Roll Listener Mod, in the README and the Help handout.
+
+### Changed
+
+- **`--removeAtZero` no longer deletes the token at once.** It moves the token to the back of the map layer and asks the GM to delete it or bring it back. `!smartaoe removed` lists the tokens still waiting.
+- Hits and effects are worked out from the AoE's calculated area instead of the squares drawn on the map, so deleting a square by hand no longer changes who is hit.
+- Only the GM and the player who cast the AoE can use Apply all, Undo and change the damage. A single visible target's button still works for everyone.
+
+### Fixed
+
+- **`--outlineOnly|true` AoEs can be triggered.** They used to hit nobody, because no squares were drawn.
+- **`--radius|variable` works when it is written out.** It used to be read as "not a number"; only leaving `--radius` out worked.
+- A second `--radius` or `--wallWidth` with no unit no longer keeps the unit of the first one.
+- `!smartquery` (Trigger-Target) finds AoEs on pages whose grid squares are two units or larger.
+
+## Try the New Features
+
+Show your own image in place of the squares of a circle or square. It has to be in your Roll20 library, because Roll20 doesn't let Mods use images from other sites:
+
+```
+!smartaoe {{
+  --aoeType|circle, float
+  --radius|20ft
+  --aoeImage|https://files.d20.io/images/…/thumb.png?…
+}}
+```
+
+Draw every spell template and menu shape below the tokens, without typing it each time:
+
+```
+!smartaoe set defaultParameters --aoeLayer|map
+```
+
+If areas are slow to move on your computer, `--outlineOnly|true` and `--aoeImage` both give Roll20 less to draw. Either can go in the default parameters.
+
+Choose who has Evasion:
+
+```
+!smartaoe evasion
+```
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.2.0; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.0/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.2.0/SmartAoE_v1.2.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.2.0)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
