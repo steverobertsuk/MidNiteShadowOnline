@@ -12,10 +12,13 @@ versions:
   - label: 'Mod'
     version: 'v1.0.0 (early download)'
     url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
-  - label: 'Browser extension'
+  - label: 'Edge Add-ons'
+    version: 'v1.0.0'
+    url: 'https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb'
+  - label: 'Extension for Chrome'
     version: 'v1.0.0 (early download)'
     url: 'https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0'
-lastUpdated: 2026-12-23
+lastUpdated: 2026-12-24
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -30,7 +33,9 @@ credits:
   - name: 'MidNiteShadow7'
     url: 'https://app.roll20.net/users/16506286/midniteshadow7'
 featuredLinks:
-  - label: 'Download the extension'
+  - label: 'Get it for Microsoft Edge'
+    url: 'https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb'
+  - label: 'Download it for Chrome'
     url: 'https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0'
   - label: 'Get the Mod'
     url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
@@ -71,7 +76,7 @@ There are two parts:
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-**You can try SceneScore early.** It isn't in Roll20's One-Click library or the browser stores yet, so both parts are [installed by hand](#install-it-early) for now. Links will be added here when that changes.
+**You can try SceneScore early.** The extension is now in [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb). The Mod isn't in Roll20's One-Click library yet, and the extension isn't in the Chrome or Firefox stores yet, so those are [installed by hand](#install-it-early) for now. Links will be added here when that changes.
 
 ---
 
@@ -177,20 +182,32 @@ The game's owner needs a Roll20 Pro or Elite subscription.
 3. Click **New Script** and name it `SceneScore.js`.
 4. Paste the code in and click **Save Script**.
 
-### The Extension (Chrome and Edge)
+### The Extension
 
 The GM needs this for Syrinscape and YouTube, and so does every player who wants to hear them inside Roll20.
 
+#### Microsoft Edge
+
+1. Open [SceneScore for Roll20 in Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb).
+2. Click **Get**, then **Add extension**.
+3. If Roll20 is already open, refresh the page.
+
+Edge keeps the extension up to date. If you installed the early download in Edge, remove that copy first. GMs then need to save their Syrinscape token again in the new copy's options.
+
+#### Chrome
+
 1. [Download the extension from Dropbox](https://www.dropbox.com/scl/fi/4eniz6z9toi5tk31afovf/scenescore-for-roll20-players-1.0.0.zip?rlkey=3gfvnkjj3y4pknf6242kek8v5&dl=0). You don't need a Dropbox account.
 2. Extract the ZIP file, and put the **SceneScore extension** folder somewhere you'll keep it. The browser runs it from there.
-3. Go to `chrome://extensions` in Chrome, or `edge://extensions` in Edge.
+3. Go to `chrome://extensions`.
 4. Turn on **Developer mode**.
 5. Click **Load unpacked** and choose the **SceneScore extension** folder.
 6. If Roll20 is already open, refresh the page.
 
-This copy doesn't update itself. When SceneScore is in your browser's store, remove this copy before you install that one.
+This copy doesn't update itself. When SceneScore is in the Chrome Web Store, remove this copy before you install that one.
 
-**Firefox** only keeps extensions that Mozilla has signed, so there's no early download for it. Until it's in Firefox Add-ons, use Chrome or Edge, or the player link in chat.
+#### Firefox
+
+Firefox only keeps extensions that Mozilla has signed, so there's no early download for it. Until it's in Firefox Add-ons, use Chrome or Edge, or the player link in chat.
 
 ---
 
