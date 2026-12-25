@@ -10,12 +10,12 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.2.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.0/SmartAoE'
+    version: 'v1.2.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.1/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.2.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.2.0/SmartAoE_v1.2.0.zip'
-lastUpdated: 2026-12-23
+    version: 'v1.2.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.2.1/SmartAoE_v1.2.1.zip'
+lastUpdated: 2026-12-25
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.0/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.2.1/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.2.0/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.2.1/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, and version 1.2.0 adds Apply all, Undo, Evasion and your own images.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, version 1.2.0 adds Apply all, Undo, Evasion and your own images, and version 1.2.1 corrects how cones are drawn on Jumpgate.
 
 ---
 
@@ -171,6 +171,15 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.2.1
+
+Version 1.2.1 is a small fix for Jumpgate games, with nothing to change in your macros or settings:
+
+- **Cone outlines line up with their squares.** The outline of a 5e cone was drawn up and to the left, by about one and a half squares for a 60 ft cone.
+- **No stray box or diagonal line** round any kind of cone.
+
+The covered squares, the creatures hit and the damage were always right. The full list is in the [release post](/posts/smartaoe-v121/) and the changelog.
 
 ## What's New in Version 1.2.0
 
