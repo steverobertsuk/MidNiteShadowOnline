@@ -13,12 +13,12 @@ versions:
     version: 'v1.0.0 (early download)'
     url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
   - label: 'Chrome Web Store'
-    version: 'v1.0.0'
+    version: 'v1.1.0'
     url: 'https://chromewebstore.google.com/detail/scenescore-for-roll20/kihnjinnkhgljigjddahknmcifnhneam'
   - label: 'Edge Add-ons'
     version: 'v1.0.0'
     url: 'https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb'
-lastUpdated: 2026-12-24
+lastUpdated: 2026-12-26
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -100,6 +100,7 @@ A playlist is a small set of sounds. It can mix Syrinscape moods and elements, J
 
 - **Background music** plays one playlist at a time. **Effects** play over the top.
 - Each sound has its own volume, and can loop or play once.
+- The Jukebox, YouTube and Syrinscape each have an overall volume for everyone too, so you can turn down one without touching the others.
 - A delay starts a sound some seconds after the rest, such as thunder after lightning.
 - A playlist can play all its sounds, or one at random.
 
@@ -123,7 +124,7 @@ When a trigger ends, the music goes back to what the game calls for now. Each tr
 
 ### The Panel
 
-The extension's panel shows what is playing, with a **Stop** for each sound. It holds your playlists and triggers, and searches the Syrinscape library so that you can add sounds without leaving the game. It floats over the map or docks beside the sidebar.
+The extension's panel shows what is playing, with a **Stop** for each sound. It holds your playlists and triggers, and searches the Syrinscape library so that you can add sounds without leaving the game. From version 1.1.0, the **Playing** tab has a volume slider for each of Syrinscape, the Jukebox and YouTube, for everyone. The panel floats over the map or docks beside the sidebar.
 
 <img
   src={docked.src}
@@ -234,17 +235,18 @@ The panel looks like this for a player who hasn't joined yet:
 
 You can do everything from the panel, or from the menus in chat. Only the GM can use the commands.
 
-| Command                           | What it does                                     |
-| --------------------------------- | ------------------------------------------------ |
-| `!scenescore`                     | Open the menu                                    |
-| `!scenescore play <playlist>`     | Play a playlist                                  |
-| `!scenescore stopall`             | Stop everything                                  |
-| `!scenescore auto`                | Give the music back to the triggers              |
-| `!scenescore pause`               | Pause the triggers (`resume` starts them again)  |
-| `!scenescore board`               | Choose the soundboard's buttons                  |
-| `!scenescore export` and `import` | Move your playlists and triggers to another game |
-| `!scenescore status`              | Show whether the extension is connected          |
-| `!scenescore help`                | Show the full list of commands                   |
+| Command                           | What it does                                                      |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `!scenescore`                     | Open the menu                                                     |
+| `!scenescore play <playlist>`     | Play a playlist                                                   |
+| `!scenescore stopall`             | Stop everything                                                   |
+| `!scenescore auto`                | Give the music back to the triggers                               |
+| `!scenescore pause`               | Pause the triggers (`resume` starts them again)                   |
+| `!scenescore volume`              | Set how loud the Jukebox, YouTube and Syrinscape are for everyone |
+| `!scenescore board`               | Choose the soundboard's buttons                                   |
+| `!scenescore export` and `import` | Move your playlists and triggers to another game                  |
+| `!scenescore status`              | Show whether the extension is connected                           |
+| `!scenescore help`                | Show the full list of commands                                    |
 
 ---
 
@@ -253,6 +255,9 @@ You can do everything from the panel, or from the menus in chat. Only the GM can
 - Syrinscape's moods, music and SFX repeat until they are stopped.
 - Only one Syrinscape mood and one YouTube video can play at a time.
 - Some Syrinscape moods are much quieter than others, so set the volumes before the game.
+- The overall Jukebox volume covers only the tracks SceneScore plays, not ones you start yourself.
+- The panel's Jukebox and YouTube sliders need extension version 1.1.0. It's in the Chrome Web Store now and waiting for approval in Microsoft Edge Add-ons. Until then, use **Volume** in the `!scenescore` menu.
+- If you added the Mod before 26 December 2026, add it again to get the new volumes: replace the code in its script with the latest copy. Your playlists and triggers are kept.
 - YouTube's rules say its videos must stay in view, so a video has a small box of its own. Some videos can't be played on other sites, and some show adverts first.
 
 ---
