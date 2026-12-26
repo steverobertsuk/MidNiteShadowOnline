@@ -11,17 +11,17 @@ versions:
     url: ''
   - label: 'GitHub'
     version: 'v1.0.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/9434a566985dda8e371108834066ff46d873b1a3/ModPanel'
   - label: 'Chrome Web Store'
-    version: 'v1.0.6'
+    version: 'v1.1.0'
     url: 'https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi'
   - label: 'Firefox Add-ons'
-    version: 'v1.0.6'
+    version: 'v1.1.0'
     url: 'https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/'
   - label: 'Edge Add-ons'
     version: 'v1.0.6'
     url: 'https://microsoftedge.microsoft.com/addons/detail/mod-panel-for-roll20/elbpdnkepndneekifepkopcikbakbgpn'
-lastUpdated: 2026-12-24
+lastUpdated: 2026-12-26
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -93,7 +93,7 @@ This six-and-a-half-minute video shows what Mod Panel for Roll20 does, then goes
 
 The **extension alone** is enough to:
 
-- move the cards your Mods whisper to you into the panel
+- move the cards your Mods whisper to you into the panel, and the ones they send to everyone if you choose
 - show cards from Mods made to work with it, unless one of them needs ModPanel
 
 Add **ModPanel to the game as well** to:
@@ -112,7 +112,7 @@ Each person who wants the panel installs the extension in their own browser. The
 | Extension for Chrome         | [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi)                                |
 | Extension for Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mod-panel-for-roll20/elbpdnkepndneekifepkopcikbakbgpn)                 |
 | Extension for Firefox        | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/)                                                                 |
-| ModPanel Mod for Roll20      | [v1.0.0 on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel/1.0.0/ModPanel.js) |
+| ModPanel Mod for Roll20      | [v1.0.0 on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/9434a566985dda8e371108834066ff46d873b1a3/ModPanel/1.0.0/ModPanel.js) |
 
 ---
 
@@ -151,7 +151,7 @@ Firefox keeps the extension up to date.
 
 The Mod is optional: see [Which Parts Do I Need?](#which-parts-do-i-need) Adding it needs a Pro or Elite game, and only the GM does it.
 
-1. Open [`ModPanel.js` on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/7609eb7fba64dccda4cc97e57108bb6b65ca8d1e/ModPanel/1.0.0/ModPanel.js) and click **Copy raw file**, above the code.
+1. Open [`ModPanel.js` on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/blob/9434a566985dda8e371108834066ff46d873b1a3/ModPanel/1.0.0/ModPanel.js) and click **Copy raw file**, above the code.
 2. On your game's details page in Roll20, choose **Settings**, then **Mod (API) Scripts**.
 3. Click **New Mod Script** and name it `ModPanel.js`.
 4. Paste the code into the script box, then click **Save Mod Script**.
@@ -173,6 +173,8 @@ The extension shows Mod cards in a floating window, in a panel docked on the lef
 
 It changes only what you see. Everyone else's chat, and the chat archive, stay as they are. Untick one setting and every card goes back to chat.
 
+Cards that Mods send to everyone stay in chat at first. From version 1.1.0, you can tick **Include public messages from Mods** in the settings to move those to your panel too.
+
 <img
   src={docked.src}
   width={docked.width}
@@ -190,7 +192,7 @@ Type `!modpanel test` and pick a card:
 - **Status**: a card that refreshes in place.
 - **Note**: cards that stack up.
 - **Plain whispers**: for trying the extension's list of sender names.
-- **Public message**: always stays in chat.
+- **Public message**: stays in chat, unless you tick **Include public messages from Mods** in the extension's settings.
 
 Players can send them to themselves too, unless the GM turns that off.
 
