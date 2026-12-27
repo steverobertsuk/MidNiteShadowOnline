@@ -1,0 +1,68 @@
+---
+title: 'ModPanel v1.0.0'
+summary: 'ModPanel v1.0.0 is out of beta: the optional companion Mod to the Mod Panel for Roll20 browser extension, with test cards, a Help handout, a helper for Mod authors and 24 languages.'
+date: 2026-12-26T22:00:00Z
+category: 'ModPanel'
+tags: ['Roll20 API Mod', 'Initial Release']
+hero: '../../assets/images/mods/mod-modpanel-cover.jpg'
+heroAlt: 'ModPanel mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+**ModPanel** v1.0.0 is out of beta. It's the companion Mod to **Mod Panel for Roll20**, the free browser extension that moves Mod menus, prompts and status cards out of your chat and into a panel of their own.
+
+## Do I Need It?
+
+Not to use the extension, which works by itself with the Mods you already have. Add ModPanel to your game if you'd like to try the panel with test cards, give the GM a Help handout, or send your own Mod's cards to the panel.
+
+The GM adds the Mod to the game once. Each person who wants the panel installs the extension in their own browser, and everyone else sees the cards in chat as usual.
+
+## Change Log
+
+### Added
+
+- **Test cards**: type `!modpanel test` to send yourself a wizard, a status card, notes, plain whispers or a public message. Players can use them too, unless the GM turns that off.
+- **A Help handout** for the GM, covering how to install and use the extension, and how to mark cards for it.
+- **A helper for Mod authors**: `ModPanel.tag` makes the hidden marker that sends a card to the panel. A new card with the same Mod and key replaces the one before, so a wizard shows only its current step.
+- **24 languages** for the cards and the Help handout. The extension itself is in English.
+
+```
+!modpanel
+!modpanel test
+!modpanel set
+!modpanel help
+```
+
+### Changed Since the Beta
+
+- Every card, and the Help handout in the Journal, now shows the ModPanel icon.
+- The Help handout sends people to the Chrome, Microsoft Edge and Firefox stores for the extension.
+- The Help handout covers the extension's newer settings, including **Include public messages from Mods**.
+
+If you have the beta in your game, paste the new `ModPanel.js` over the old one and save.
+
+## Where to Get It
+
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/ModPanel-v1.0.0/ModPanel)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/ModPanel-v1.0.0/ModPanel_v1.0.0.zip)
+
+ModPanel isn't in the Roll20 One-Click installer yet. Until it is, follow the [installation steps](/projects/roll20-mods/mod-panel/#the-modpanel-mod) on the project page. As with any Mod, it needs a Roll20 Pro or Elite game. It works without any other Mods.
+
+The extension is in the [Chrome Web Store](https://chromewebstore.google.com/detail/mod-panel-for-roll20/opkeelgblgfeianjifppgbolfennkooi), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/mod-panel-for-roll20/elbpdnkepndneekifepkopcikbakbgpn) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mod-panel-for-roll20/).
+
+## Tell Me How It Goes
+
+Thank you to everyone who tried the beta. If something isn't right, let me know through my [contact page](https://steveroberts.me/contact/).
+
+You can learn more about the Mod and the extension on the project page below:
+
+➡️ [**ModPanel Project Page**](https://midniteshadow.online/projects/roll20-mods/mod-panel/)
+
+Mod Panel for Roll20 is unofficial. It is not made, endorsed or supported by Roll20.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
