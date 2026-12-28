@@ -1,0 +1,56 @@
+---
+title: 'Customizable Roll Listener v2.3.0'
+summary: 'Customizable Roll Listener v2.3.0 adds a placeholder for the ID of the character who rolled, and recognises rolls from the D&D 5E (2014) sheet as that character and not the player.'
+date: 2026-12-28T18:44:00Z
+category: 'Customizable Roll Listener'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-customizablerolllistener-cover.jpg'
+heroAlt: 'Customizable Roll Listener mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Customizable Roll Listener v2.3.0 is better at knowing who rolled. A new placeholder gives the ID of the character, so a listener can tell another mod exactly which character to use, even when two share a name. Rolls from the D&D 5E by Roll20 (2014) sheet are now recognised as the character's, not the player's.
+
+It was made to work with [SmartAoE v1.4.1](/posts/smartaoe-v141/): roll a spell's damage on the sheet, click the button in chat, and the area is placed for the right caster.
+
+## Change Log
+
+### Added
+
+- A `${characterid}` placeholder: the ID of the character who rolled, so a command can pass the right character to another mod when two share a name. Rolls clicked on the D&D 2014 and 2024 sheets carry the ID. A typed macro or token action on the 2014 sheet gives only a name, so the ID is filled in when one character has that name, or when the player who rolled controls only one of them. Otherwise it is left empty.
+
+### Fixed
+
+- **Rolls from the D&D 5E by Roll20 (2014) sheet are recognised as the character's, not the player's.** Unless the player speaks as the character, Roll20 sends the roll under the player's name, and the sheet writes the character's name after the template, where CRL did not look. `${character}` and `--who` now use the character for every roll from that sheet, and macros and token actions also fill in `${characterid}`.
+
+## Try the New Features
+
+This listener for the D&D 2024 sheet answers a Fireball damage roll with a button that places the area. It needs SmartAoE v1.4.0 or later:
+
+```
+!crl new Fireball area --fields title=Fireball Damage --commands /w "${player}" [Place Fireball (${total} damage)](!smartaoe spell fireball --selectedID|${characterid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${total} --damageType1|fire)
+```
+
+The [SmartAoE post](/posts/smartaoe-v141/) has the same listener for the 2014 sheet.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.3.0; until then One-Click installs v2.2.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.3.0/Customizable-Roll-Listener)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.3.0/CRL_v2.3.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/CustomizableRollListener-v2.3.0)
+
+Customizable Roll Listener has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Customizable Roll Listener Project Page**](https://midniteshadow.online/projects/roll20-mods/customizable-roll-listener/)
+
+Thank you to Scott C. for creating Customizable Roll Listener, and to The Aaron for keeping it going.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
