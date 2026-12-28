@@ -1,0 +1,77 @@
+---
+title: 'SmartAoE v1.4.1'
+summary: 'SmartAoE v1.4.1 lets you cast from a damage roll on the character sheet: click the button in chat and the area is placed for the right caster, with their own save DC.'
+date: 2026-12-28T20:20:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.4.1 makes it easier to go from a damage roll on the character sheet to an area on the map. Roll the damage, click the button that appears in chat, and SmartAoE places the area for the character who rolled, with the damage you rolled and their own save DC. You don't have to select a token first.
+
+The button comes from [Customizable Roll Listener](/posts/customizable-roll-listener-v230/), which has a new release to go with this one. Thank you to Keith Curtis for the idea, and to spolebitski, whose question led to the clearer cone message.
+
+It includes everything in [v1.3.0](/posts/smartaoe-v130/) and replaces it. If you already have v1.4.0 from GitHub, the only change is the cone message.
+
+## Change Log
+
+### Added
+
+- **`--dc` can name a value on the caster's sheet**, such as `--dc|spell_save_dc`. It works on the D&D 2014 and 2024 sheets, and reads the DC of the token that casts, whichever token is selected.
+- **Cast from a sheet's damage roll with nothing selected.** The README and the Help handout have new Customizable Roll Listener recipes that pass the caster by character ID, which still works when two characters share a name, or by name.
+
+### Changed
+
+- **`--selectedID` with a character ID looks on your own page first**, not only on the page with the player ribbon. If the character has several tokens there, SmartAoE uses the selected one, or asks you to select one. It used to take the first it found. A blank `--selectedID` uses the selected token.
+- **`--aoeImage` takes an address without its `https://`**, so it can be used in a chat button. Roll20 drops the link of any button that has `://` in its command.
+- A mod that calls SmartAoE can pass a character ID as `--selectedID` too.
+- **`--aoeType|cone, float` says what is wrong.** The message explains that a cone starts at the caster and can't float, and names `5econe` for the D&D cone. It used to say only that the cone width could not be worked out. A 90° cone is still drawn. With an angle as well, such as `cone, float, 60`, the angle is used.
+
+### Fixed
+
+- **A save DC that is blank, 0 or not a number is now refused with a message.** A blank DC made every target fail. A DC of 0, which is what a D&D 2024 sheet gives for a creature with no spells, made every target pass.
+- **`!smartremove` removes the control token too** when you select the control token or give its ID. It used to stay on the map.
+
+## Try the New Features
+
+These need Customizable Roll Listener v2.3.0 or later. Make one listener per spell. For the D&D 2024 sheet:
+
+```
+!crl new Fireball area --fields title=Fireball Damage --commands /w "${player}" [Place Fireball (${total} damage)](!smartaoe spell fireball --selectedID|${characterid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${total} --damageType1|fire)
+```
+
+For the D&D 2014 sheet:
+
+```
+!crl new Fireball area --templates dmg atkdmg --text Fireball --commands /w "${player}" [Place Fireball (${field:dmg1} damage)](!smartaoe spell fireball --selectedID|${characterid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${field:dmg1} --damageType1|fire)
+```
+
+Then roll the spell's damage on the sheet and click the button in chat. Change the spell, save and damage type to suit. A spell with no template needs `--aoeType` and `--radius`.
+
+- If the character has several tokens on the page, such as three mages from one NPC sheet, SmartAoE asks you to select one. Select it and click the button again.
+- Add `--spawnSound` for a Jukebox track, or `--aoeImage` for a picture in place of the squares. In a button, leave out the `https://` of the picture's address.
+- If a listener doesn't answer, run `!crl inspect` and roll again to see what the sheet sent.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.4.1; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.4.1/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.4.1/SmartAoE_v1.4.1.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.4.1)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
