@@ -1,0 +1,82 @@
+---
+title: 'SmartAoE v1.3.0'
+summary: 'SmartAoE v1.3.0 shows why a target took less damage, makes one-square areas easy, adds control token colours, and keeps creatures easy to click in Jumpgate games.'
+date: 2026-12-28T12:30:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.3.0 answers a question that comes up at the table: the spell rolled 32, so why did that target only take 8? Hover over the damage on the results card, and it tells you. This version also adds one-square areas for spells with a single target, more colours for the control token, and a setting for the layer areas are drawn on.
+
+Thank you to spolebitski, who asked for the one-square area, and to the players who said the red control token was hard to see.
+
+It includes everything in [v1.2.2](/posts/smartaoe-v122/) and replaces it. Your existing macros keep working, with one change to know about: in Jumpgate games, areas are now drawn below the tokens.
+
+## Change Log
+
+### Added
+
+- **See why a target took less damage.** Hover over a target's damage on the results card to see what was rolled and each thing that changed it, in order, such as "32 fire → 16 (resistance) → 8 (save passed)". It covers vulnerability, resistance, immunity, the save and Evasion, explains each damage type, and works with `--autoApply` too.
+- **`--size`: the full width of a circle or square.** `--size|5ft` is an area of one square on a 5 ft grid, for spells with a single target such as _Inflict Wounds_. `--radius` is half the width, so `--radius|5ft` makes a 10 ft square. An odd number of squares is centred on a square, and an even number on a grid intersection.
+- **Choose the control token's colour.** The new **Control token colour** setting changes it for every AoE in the game, and `--controlTokColor` changes it for one: red, blue, cyan, green, yellow, orange, purple, pink, white or black. Nothing changes until you pick a colour.
+- **Choose the layer areas are drawn on.** The new **AoE layer** setting can be Automatic, Map, Tokens or Foreground. `--aoeLayer` still chooses for one AoE, and now takes `foreground` too, which draws the area above the tokens (Jumpgate only).
+
+### Changed
+
+- **In Jumpgate games, AoEs are now drawn on the map layer.** On the token layer the squares lay over the creatures, tinted them and were often picked up instead of them. Legacy games still use the token layer, and an AoE already on the map stays where it is.
+
+## Try the New Features
+
+Make an area of one square. Move the control token onto the target, then trigger it:
+
+```
+!smartaoe {{
+  --title|Inflict Wounds
+  --aoeType|square, float
+  --size|5ft
+  --dc|@{selected|spell_save_dc}
+  --saveFormula|5eCON
+  --damageFormula1|[[2d10]]
+  --damageType1|necrotic
+  --instant|true
+}}
+```
+
+Change the control token's colour for the whole game:
+
+```
+!smartaoe set controlTokColor cyan
+```
+
+Draw areas on the token layer in Jumpgate, as before:
+
+```
+!smartaoe set aoeLayer tokens
+```
+
+On the map layer, a large creature hides the squares under it, and map art you place later can cover the area. On the foreground layer, Roll20 makes the area look paler around the tokens you control.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.3.0; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.3.0/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.3.0/SmartAoE_v1.3.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.3.0)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
