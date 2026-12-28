@@ -1,0 +1,50 @@
+---
+title: 'Aura/Tint HealthColors API v2.6.2'
+summary: 'HealthColors v2.6.2 keeps the health ring square on square tokens, while your other tokens keep a round one. Set it once in the token settings.'
+date: 2026-12-28T12:00:00Z
+category: 'HealthColors'
+tags: ['Roll20 API Mod', 'Bug Fix Release']
+hero: '../../assets/images/mods/mod-healthcolors-cover.jpg'
+heroAlt: 'HealthColors mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+HealthColors v2.6.2 is a small update for square tokens: the health ring can now stay square on them while your other tokens keep a round one. It includes everything in [v2.6.1](/posts/aura-tint-healthcolors-v261/), and your macros and settings keep working.
+
+## Change Log
+
+### Fixed
+
+- **Auto** and **Auto Border** keep the ring square on square tokens. Before, Auto changed a token you had set to Square back to Circle. Tokens you haven't set to Square look the same as before.
+- The README and Help handout no longer say that Square needs a bigger radius. It draws a thin ring at the default 0.35, like Circle.
+
+## Setting a Square Token
+
+Mods can't see the shape of a token's artwork, so tell HealthColors once for each square token:
+
+1. Open the token's settings in Roll20.
+2. Set the shape of Aura 1 to Square, and save.
+
+Save it in the character's default token, and new copies will be square too. To make the ring round again, set it back to Circle.
+
+This works when the HealthColors Aura 1 shape is Auto (the default for new games) or Auto Border. If you use Square for the whole game and then change to Auto, every token becomes round, so set your square tokens after that.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.6.2; until then One-Click installs v2.6.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/HealthColors-v2.6.2/HealthColors)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/HealthColors-v2.6.2/HealthColors_v2.6.2.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/HealthColors-v2.6.2)
+
+The [v2.4.0 How-To video](/posts/aura-tint-healthcolors-v240-how-to-video/) shows how to set the Mod up.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Aura/Tint HealthColors Project Page**](https://midniteshadow.online/projects/roll20-mods/aura-tint-healthcolors/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
