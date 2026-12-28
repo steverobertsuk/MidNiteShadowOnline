@@ -10,11 +10,11 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.3.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.3.0/SmartAoE'
+    version: 'v1.4.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.4.1/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.3.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.3.0/SmartAoE_v1.3.0.zip'
+    version: 'v1.4.1'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.4.1/SmartAoE_v1.4.1.zip'
 lastUpdated: 2026-12-28
 compatibility:
   - label: 'Jumpgate'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.3.0/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.4.1/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.3.0/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.4.1/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, version 1.2.0 adds Apply all, Undo, Evasion and your own images, version 1.2.1 corrects how cones are drawn on Jumpgate, version 1.2.2 keeps the control token on top there, and version 1.3.0 shows why a target took less damage, adds one-square areas and control token colours, and lets you choose the layer areas are drawn on.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, version 1.2.0 adds Apply all, Undo, Evasion and your own images, version 1.2.1 corrects how cones are drawn on Jumpgate, version 1.2.2 keeps the control token on top there, version 1.3.0 shows why a target took less damage, adds one-square areas and control token colours, and lets you choose the layer areas are drawn on, version 1.4.0 lets you cast from a damage roll on the character sheet with nothing selected, and version 1.4.1 explains why a cone can't float.
 
 ---
 
@@ -72,7 +72,7 @@ SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 
   title="SmartAoE v1.0.3 for Roll20: Areas of Effect, Saves and Damage on the Grid (How-To)"
 />
 
-This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 and the new features in versions 1.2.0 and 1.3.0 aren't in the video.
+This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 and the new features in versions 1.2.0 to 1.4.0 aren't in the video.
 
 ---
 
@@ -182,11 +182,28 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 
 ### Works With Other Mods
 
-**Customizable Roll Listener** can pass a damage roll made on the character sheet to SmartAoE. It answers the roll with a chat button that already holds the total: select your token, click it, and the area is placed. The README and Help handout have examples for the 2014 and 2024 sheets.
+**Customizable Roll Listener** can pass a damage roll made on the character sheet to SmartAoE. It answers the roll with a chat button that already holds the damage, the caster and their save DC: click it, and the area is placed, with nothing to select. This needs Customizable Roll Listener 2.3.0 or later. The README and Help handout have examples for the 2014 and 2024 sheets.
 
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
 ---
+
+## What's New in Version 1.4.1
+
+Version 1.4.1 has one change. `--aoeType|cone, float` now tells you that a cone starts at the caster and can't float, and names `5econe` for the D&D cone. It used to say only that the cone width could not be worked out.
+
+## What's New in Version 1.4.0
+
+Version 1.4.0 makes it easier to cast from a damage roll on the character sheet:
+
+- **Cast with nothing selected.** A Customizable Roll Listener button places the area for the character who rolled, even when two characters share a name.
+- **`--dc` can name a value on the caster's sheet**, such as `--dc|spell_save_dc`, on the 2014 and 2024 sheets.
+- **`--selectedID` with a character ID** looks on your own page first, and asks you to select a token if the character has several there.
+- **`--aoeImage` works in chat buttons** when you leave out the `https://` of the address.
+- **A save DC that is blank, 0 or not a number** is refused with a message, instead of making every target fail or pass.
+- **`!smartremove`** removes the control token too when you select it.
+
+The recipes and the full list are in the [release post](/posts/smartaoe-v141/).
 
 ## What's New in Version 1.3.0
 
