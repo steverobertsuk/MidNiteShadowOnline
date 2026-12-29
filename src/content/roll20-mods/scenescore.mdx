@@ -18,7 +18,10 @@ versions:
   - label: 'Edge Add-ons'
     version: 'v1.0.0'
     url: 'https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb'
-lastUpdated: 2026-12-26
+  - label: 'Firefox Add-ons'
+    version: 'v1.1.0'
+    url: 'https://addons.mozilla.org/firefox/addon/scenescore-for-roll20/'
+lastUpdated: 2026-12-29
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,6 +40,8 @@ featuredLinks:
     url: 'https://chromewebstore.google.com/detail/scenescore-for-roll20/kihnjinnkhgljigjddahknmcifnhneam'
   - label: 'Get it for Microsoft Edge'
     url: 'https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb'
+  - label: 'Get it for Firefox'
+    url: 'https://addons.mozilla.org/firefox/addon/scenescore-for-roll20/'
   - label: 'Get the Mod'
     url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/sr/scenescore-v1/SceneScore/SceneScore.js'
   - label: 'Extension privacy statement'
@@ -52,6 +57,7 @@ hero: '../../assets/images/mods/mod-scenescore-hero.jpg'
 heroAlt: 'SceneScore mod hero image'
 ---
 
+import YouTube from '../../components/YouTube.astro';
 import docked from '../../assets/images/mods/scenescore-docked.webp';
 import join from '../../assets/images/mods/scenescore-join.webp';
 import player from '../../assets/images/mods/scenescore-player.webp';
@@ -76,7 +82,18 @@ There are two parts:
   style="max-width: 100%; height: auto; margin-bottom: 1.5rem"
 />
 
-**You can try SceneScore early.** The extension is now in the [Chrome Web Store](https://chromewebstore.google.com/detail/scenescore-for-roll20/kihnjinnkhgljigjddahknmcifnhneam) and [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb). It isn't in Firefox Add-ons yet, and the Mod isn't in Roll20's One-Click library yet, so for now the GM [adds the Mod by hand](#install-it-early). Links will be added here when that changes.
+**You can try SceneScore early.** The extension is now in the [Chrome Web Store](https://chromewebstore.google.com/detail/scenescore-for-roll20/kihnjinnkhgljigjddahknmcifnhneam), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/nanbogochcbfgeicbbiojdgoljjhhmbb) and [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/scenescore-for-roll20/). The Mod isn't in Roll20's One-Click library yet, so for now the GM [adds the Mod by hand](#install-it-early). A link will be added here when that changes.
+
+---
+
+## How-To
+
+<YouTube
+  id="RZ2sVxhoYJg"
+  title="SceneScore for Roll20: Music and Sounds That Follow Your Game (Syrinscape, Jukebox, YouTube) How-To"
+/>
+
+This eleven-minute video shows what SceneScore does, then goes through every feature of the Mod's version 1.0.0 and the extension's version 1.1.0: installing them, playlists, triggers, controls during the game, what players see, the soundboard, and moving everything to another game.
 
 ---
 
@@ -205,7 +222,11 @@ Chrome keeps the extension up to date. If you installed the early download in Ch
 
 #### Firefox
 
-Firefox only keeps extensions that Mozilla has signed, so there's no early download for it. Until it's in Firefox Add-ons, use Chrome or Edge, or the player link in chat.
+1. Open [SceneScore for Roll20 in Firefox Add-ons](https://addons.mozilla.org/firefox/addon/scenescore-for-roll20/).
+2. Click **Add to Firefox**, then **Add**.
+3. If Roll20 is already open, refresh the page.
+
+Firefox keeps the extension up to date.
 
 ---
 
@@ -256,7 +277,7 @@ You can do everything from the panel, or from the menus in chat. Only the GM can
 - Only one Syrinscape mood and one YouTube video can play at a time.
 - Some Syrinscape moods are much quieter than others, so set the volumes before the game.
 - The overall Jukebox volume covers only the tracks SceneScore plays, not ones you start yourself.
-- The panel's Jukebox and YouTube sliders need extension version 1.1.0. It's in the Chrome Web Store now and waiting for approval in Microsoft Edge Add-ons. Until then, use **Volume** in the `!scenescore` menu.
+- The panel's Jukebox and YouTube sliders need extension version 1.1.0. It's in the Chrome Web Store and Firefox Add-ons now, and waiting for approval in Microsoft Edge Add-ons. Until then, in Edge, use **Volume** in the `!scenescore` menu.
 - If you added the Mod before 26 December 2026, add it again to get the new volumes: replace the code in its script with the latest copy. Your playlists and triggers are kept.
 - YouTube's rules say its videos must stay in view, so a video has a small box of its own. Some videos can't be played on other sites, and some show adverts first.
 
