@@ -10,12 +10,12 @@ versions:
     version: 'v2.2.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.3.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.3.0/Customizable-Roll-Listener'
+    version: 'v2.4.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.4.0/Customizable-Roll-Listener'
   - label: 'Direct Download'
-    version: 'v2.3.0'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.3.0/CRL_v2.3.0.zip'
-lastUpdated: 2026-12-28
+    version: 'v2.4.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.4.0/CRL_v2.4.0.zip'
+lastUpdated: 2027-01-01
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -41,7 +41,7 @@ featuredLinks:
   - label: 'GitHub'
     url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/Customizable-Roll-Listener'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CustomizableRollListener-v2.3.0/Customizable-Roll-Listener/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/CustomizableRollListener-v2.4.0/Customizable-Roll-Listener/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:Customizable_Roll_Listener'
 indexMedia: '../../assets/images/mods/mod-customizablerolllistener-cover.jpg'
@@ -102,10 +102,20 @@ Dropped dice from advantage and disadvantage, and rerolled dice, are ignored.
 
 ### Placeholders
 
-Commands can include details of the roll that triggered them: `${who}`, `${character}`, `${characterid}`, `${player}`, `${template}`, `${total}`, `${natural}`, `${result}`, `${expression}`, `${table}`, `${listener}`, and any roll template field with `${field:name}`.
+Commands can include details of the roll that triggered them: `${who}`, `${character}`, `${characterid}`, `${player}`, `${playerid}`, `${rollid}`, `${template}`, `${total}`, `${natural}`, `${result}`, `${expression}`, `${table}`, `${listener}`, and any roll template field with `${field:name}`.
 
 ```
 !crl new Big Hit --templates atkdmg --text dmg1=## --total >=20 --commands /desc ${character} hits for ${total}!
+```
+
+### Buttons
+
+A listener can answer a roll with a chat button, written `[label](!command)`. Buttons can use Roll20's pink or CRL's dark style, for the whole game or one listener.
+
+The GM can also hide what a button does. Players can normally find the command behind a button, with any damage total in it. With **Hide button commands** on, the button carries only a code. Its label still shows, so leave the total out of that too.
+
+```
+!crl new Fireball --fields title=Fireball Damage --buttons crl --hide on --commands /w "${player}" [Place Fireball](!smartaoe spell fireball --selectedID|${characterid} --playerID|${playerid} --damageFormula1|${total})
 ```
 
 ### The Inspector
@@ -133,6 +143,17 @@ Menus, messages and handouts are available in 24 languages, chosen with `!crl co
 CRL can run commands for any other mod, such as Roll20 Audio Master, ScriptCards or TokenMod. Other mods can send `!crl` commands too, and the replies are whispered to the GM. Other mods can also use CRL's API: `CRL.analyse`, `CRL.matches` and `CRL.onMatch`.
 
 ---
+
+## What's New in Version 2.4.0
+
+Version 2.4.0 is about the buttons your listeners post:
+
+- **Button style**: CRL's dark style as well as Roll20's pink (`!crl config buttonStyle crl`, or `--buttons crl` for one listener). Thanks to Keith Curtis for the idea.
+- **Hide button commands** (`!crl config hideButtonCommands on`, or `--hide on` for one listener) keeps a button's command, and any damage total in it, out of the players' sight. It is off by default.
+- **`${playerid}`** and **`${rollid}`** are new placeholders: the ID of the player who rolled, and a code that is new each time a listener triggers. SmartAoE 1.5.0 or later can use `${rollid}` to accept only the first click when the player and the GM both get a button.
+- **A GM who rolls gets a button once**, not twice, when a listener whispers it to the player and the GM.
+
+The [release post](/posts/customizable-roll-listener-v240/) has an example.
 
 ## What's New in Version 2.3.0
 
