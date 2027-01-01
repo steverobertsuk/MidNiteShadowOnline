@@ -10,12 +10,12 @@ versions:
     version: 'v1.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v1.4.1'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.4.1/SmartAoE'
+    version: 'v1.5.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.5.0/SmartAoE'
   - label: 'Direct Download'
-    version: 'v1.4.1'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.4.1/SmartAoE_v1.4.1.zip'
-lastUpdated: 2026-12-28
+    version: 'v1.5.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.5.0/SmartAoE_v1.5.0.zip'
+lastUpdated: 2027-01-01
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -37,9 +37,9 @@ credits:
     url: 'https://app.roll20.net/users/3987469'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.4.1/SmartAoE'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.5.0/SmartAoE'
   - label: 'Changelog'
-    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.4.1/SmartAoE/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SmartAoE-v1.5.0/SmartAoE/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SmartAoE'
 links:
@@ -61,7 +61,7 @@ SmartAoE solves both problems. Place a control token, aim it at any angle, and S
 
 It can be used simply to draw areas of effect, or it can go much further: rolling saving throws for every creature caught in the blast, applying damage with resistances, vulnerabilities and immunities, adding condition markers and posting a results card to chat. Effects can be applied straight away, or later from buttons on the chat card.
 
-SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, version 1.2.0 adds Apply all, Undo, Evasion and your own images, version 1.2.1 corrects how cones are drawn on Jumpgate, version 1.2.2 keeps the control token on top there, version 1.3.0 shows why a target took less damage, adds one-square areas and control token colours, and lets you choose the layer areas are drawn on, version 1.4.0 lets you cast from a damage roll on the character sheet with nothing selected, and version 1.4.1 explains why a cone can't float.
+SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 are maintenance releases by me, MidNiteShadow7, that fix long-standing bugs reported on the Roll20 forums, improve Jumpgate support, add D&D 2024 sheet support and tidy up the code, with no breaking changes to existing macros. Version 1.1.0 adds spell templates, a menu, settings and 24 languages, versions 1.1.1 and 1.1.2 fix errors that could stop the API sandbox, version 1.2.0 adds Apply all, Undo, Evasion and your own images, version 1.2.1 corrects how cones are drawn on Jumpgate, version 1.2.2 keeps the control token on top there, version 1.3.0 shows why a target took less damage, adds one-square areas and control token colours, and lets you choose the layer areas are drawn on, version 1.4.0 lets you cast from a damage roll on the character sheet with nothing selected, version 1.4.1 explains why a cone can't float, and version 1.5.0 adds more damage formulas, spell slots, results for the GM only and damage to NPCs only.
 
 ---
 
@@ -72,7 +72,7 @@ SmartAoE was created by **David M.** (djmoorehead), and versions 1.0.0 to 1.0.3 
   title="SmartAoE v1.0.3 for Roll20: Areas of Effect, Saves and Damage on the Grid (How-To)"
 />
 
-This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 and the new features in versions 1.2.0 to 1.4.0 aren't in the video.
+This twelve-and-a-half-minute video goes through every feature of SmartAoE v1.0.3: casting and aiming an area, triggering the saves, applying damage, cones, walls, and every parameter with an example. The spell templates, menu and settings from version 1.1.0 and the new features in versions 1.2.0 to 1.5.0 aren't in the video.
 
 ---
 
@@ -119,6 +119,10 @@ The **AoE layer** setting chooses where every area is drawn, and `--aoeLayer` ch
 
 Show a picture, such as a fireball, in place of the coloured squares of a circle or square with `--aoeImage`. It is sized to the area and sits below the creatures. The image has to be in your Roll20 library.
 
+### Spell Slots
+
+Add `--slot|3` to a spell template to mark a level 3 slot off the caster's 2014 or 2024 sheet, or `--slot|ask` to be asked which level. Turn on the **Spell slots** setting and every spell in the menu asks, with **No slot** as a choice. If an area is removed before it was triggered, the caster gets a button that gives the slot back. Pact Magic slots on the 2024 sheet can't be spent, because the sheet gives Mods no name for them.
+
 ### Stops at Walls
 
 With `--blockedBy|walls`, an AoE stops at dynamic lighting walls and closed doors and windows, so a fireball no longer reaches the next room. A square counts when a straight line from the point of origin reaches it, so a square seen through an open doorway is still hit. `--blockedBy|walls, spread` lets the AoE flow round corners instead, as the 2014 _Fireball_ does.
@@ -130,7 +134,8 @@ A grid square counts as inside the area when at least a set fraction of it is co
 ### Saving Throws and Damage
 
 - Per-target saving throws, with built-in shorthands for 5e (`5eDEX`, `5eWIS` and so on) or any custom formula.
-- Two damage formulas, each with its own damage type.
+- Up to ten damage formulas, each with its own damage type and checked against the target's own resistances.
+- `--globalDamage` adds the Global Damage Modifiers ticked on the caster's 2014 sheet, such as Rage.
 - A rule for successful saves (half damage by default).
 - Resistance, vulnerability and immunity checks against each target's attributes. AoEs count as magical, so resistances to nonmagical attacks are ignored.
 - 5e Magic Resistance is detected automatically on both the 2014 and 2024 sheets, and the save is rolled with advantage.
@@ -152,6 +157,14 @@ Apply damage and markers automatically as soon as the AoE is triggered, or revie
 - Hover over a target's damage to see what was rolled and what changed it, such as "32 fire → 16 (resistance) → 8 (save passed)".
 - Every damage message has an **Undo** button for each target. It puts back the hit points and markers, and keeps any damage or healing that came later.
 
+### Choose Who Sees the Results
+
+The **Results go to** setting sends the results card, and its damage, Apply and Undo messages, to everyone, the caster's player or the GM only. `--whisperAll` chooses for one area.
+
+### Players Track Their Own Hit Points
+
+If your players take damage off their own hit points, set **Apply damage to** to NPCs only. **Apply all** and `--autoApply` then leave player characters' hit points alone. They still roll their saves, get their markers and see their damage on the card, and each has an Apply button for when you want it. `--damageTo` chooses for one area. SmartAoE can tell who is an NPC on the D&D 2014 and 2024 sheets and the three Pathfinder sheets; elsewhere, a character that no player controls counts as one.
+
 ### Ready to Use Straight Away
 
 On first start, SmartAoE sets everything up for you:
@@ -165,7 +178,7 @@ On first start, SmartAoE sets everything up for you:
 
 ### Menu and Settings
 
-`!smartaoe menu` whispers the spell templates, the plain shapes menu, Help and Settings, and for the GM, buttons to make the AoESpells macro and to clear the AoE links. The settings card has **Language**, **Spell rules**, **Show the ready message at load**, **Control token colour**, **AoE layer** and **Default parameters**, also on the Mod's page in the API Scripts screen. Default parameters, such as `--aoeLayer|map`, are added to every spell template and menu shape.
+`!smartaoe menu` whispers the spell templates, the plain shapes menu, Help and Settings, and for the GM, buttons to make the AoESpells macro and to clear the AoE links. The settings card has **Language**, **Spell rules**, **Show the ready message at load**, **Control token colour**, **AoE layer**, **Spell slots**, **Results go to**, **Apply damage to**, **Damage through TokenMod** and **Default parameters**, also on the Mod's page in the API Scripts screen. Default parameters, such as `--aoeLayer|map`, are added to every spell template and menu shape.
 
 ### Available in 24 Languages
 
@@ -182,11 +195,30 @@ Menus, messages, chat cards and the Help handout come in 24 languages. Click a l
 
 ### Works With Other Mods
 
-**Customizable Roll Listener** can pass a damage roll made on the character sheet to SmartAoE. It answers the roll with a chat button that already holds the damage, the caster and their save DC: click it, and the area is placed, with nothing to select. This needs Customizable Roll Listener 2.3.0 or later. The README and Help handout have examples for the 2014 and 2024 sheets.
+**Customizable Roll Listener** can pass a damage roll made on the character sheet to SmartAoE. It answers the roll with a chat button that already holds the damage, the caster and their save DC: click it, and the area is placed, with nothing to select. This needs Customizable Roll Listener 2.3.0 or later. With 2.4.0 or later, `--once` lets the player and the GM both have a button, and only the first click places the area. The README and Help handout have examples for the 2014 and 2024 sheets.
 
 SmartAoE exposes `SmartAoE.ObserveTokenChange` so other mods can react to the token changes it makes. **Aura/Tint HealthColors** uses this to update health colours and dead markers as soon as SmartAoE applies area damage or healing, and respects SmartAoE's 0 HP markers.
 
+Some Mods only listen to **TokenMod**, such as ScriptCards with its `change:graphic` triggers. Turn on **Damage through TokenMod** and SmartAoE applies its damage, healing and markers with a `!token-mod` command, so they see those too.
+
 ---
+
+## What's New in Version 1.5.0
+
+Your macros keep working, and every new setting is off or set to Everyone until you change it:
+
+- **Up to ten damage formulas** in one area, each with its own damage type.
+- **Spell slots** spent from the 2014 or 2024 sheet, with a button to give one back if the area is removed before it was triggered.
+- **Results go to** everyone, the caster's player or the GM only.
+- **Apply damage to** NPCs only, for players who track their own hit points.
+- **Global Damage Modifiers** from the 2014 sheet, such as Rage, with `--globalDamage`.
+- **Damage through TokenMod**, for Mods that only listen to TokenMod.
+- **`--once`** lets only the first of several buttons place an area.
+- **Damage reaches the D&D 2024 sheet** when a token's bar is linked to it.
+- **`--dc` adds up a sum**, such as `13+4`, instead of reading only the first number.
+- **A save rolled with `[[…]]`** passes or fails by the roll on the card. It used to count as 0.
+
+Examples and the full list are in the [release post](/posts/smartaoe-v150/).
 
 ## What's New in Version 1.4.1
 

@@ -1,0 +1,98 @@
+---
+title: 'SmartAoE v1.5.0'
+summary: 'SmartAoE v1.5.0 can keep results for the GM, leave player hit points to the players, spend spell slots from the sheet and roll up to ten kinds of damage in one area.'
+date: 2027-01-01T18:00:00Z
+category: 'SmartAoE'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-smartaoe-cover.jpg'
+heroAlt: 'SmartAoE mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+SmartAoE v1.5.0 gives you more say over who sees the results and whose hit points change. The GM can keep the results card to themselves, and players who track their own hit points can keep doing so. Spell templates can also spend a spell slot, and one area can deal up to ten kinds of damage.
+
+Most of this release came from players. Thank you to Keith Curtis, Ed W., Simon G. and spolebitski for the ideas, and to Jason H. for the bug report.
+
+Your macros keep working, and every new setting is off or set to Everyone until you change it. The one thing to check is that `--whisperAll` and `--dc` now refuse values they can't read, where they used to guess. It includes everything in [v1.4.1](/posts/smartaoe-v141/) and replaces it.
+
+## Change Log
+
+### Added
+
+- **Up to ten damage formulas in one AoE.** `--damageFormula3` to `--damageFormula10`, each with its own `--damageType3` to `--damageType10`, work like the first two. Every type meets the target's own resistances, vulnerabilities and immunities, and the results card shows two rolls to a row. Commands with one or two formulas work as before.
+- **Spell templates can spend a spell slot.** `!smartaoe spell fireball --slot|3` marks a level 3 slot off the caster's D&D 2014 or 2024 sheet, and `--slot|ask` asks which level. With the new **Spell slots** setting on (`!smartaoe set spellSlots on`), every spell in the menu asks, with **No slot** as a choice. Cantrips, features and _Dragon's Breath_ never ask. Pact Magic slots on the 2024 sheet can't be spent, because the sheet gives Mods no name for them. The setting is off unless you change it.
+- **Give back the slot.** When an area is removed before it was triggered, the caster is whispered a button that gives back its spell slot, or whatever its `--resource` spent. It works once, and nothing is given back without a click.
+- **A "Damage through TokenMod" setting** (`!smartaoe set useTokenMod on`) applies damage, healing and markers with a `!token-mod` command, so that Mods which only listen to TokenMod see them, such as a ScriptCards `change:graphic` trigger. Each token gets one command, and a trigger that sets itself off is stopped. If TokenMod is missing or doesn't answer, SmartAoE applies the damage itself and tells the GM. It is off unless you change it. Thanks to Simon G. for the idea.
+- **`--globalDamage`** adds the Global Damage Modifiers ticked on the caster's D&D 5e (2014) sheet, such as Rage, each with its own damage type. The 2024 sheet has no such list that SmartAoE can read. Thanks to spolebitski for the idea.
+- **The results card can go to the GM alone.** `--whisperAll|gm` sends the GM one card with every target, and all its damage, Apply and Undo messages go to the GM too. Players see none of it and can't use its buttons. It works in the Default parameters setting. Thanks to Keith Curtis for the idea.
+- **A "Results go to" setting** (`!smartaoe set resultsTo gm`, or on the Mod's page) chooses who sees results: everyone, the caster's player or the GM only. It covers every AoE, commands typed in full included, unless the AoE has its own `--whisperAll`. It is Everyone unless you change it.
+- **An "Apply damage to" setting** (`!smartaoe set damageTo npcs`, or on the Mod's page) for players who take damage off their own hit points. With NPCs only, **Apply all** and `--autoApply` leave player characters' hit points alone. They still roll their saves, get their markers and see their damage on the card, and an Apply button of their own changes the hit points when you want it to. It covers healing and Damage through TokenMod too. The sheet says who is an NPC on the D&D 5e (2014 and 2024), Pathfinder by Roll20, Pathfinder Community and Pathfinder Second Edition sheets; elsewhere a character that no player controls is one. `--damageTo|npcs` or `--damageTo|everyone` chooses for one AoE. It is Everyone unless you change it. Thanks to Ed W. for the idea.
+- **`--once`** lets only the first of several buttons place an AoE. Give the buttons the same ID, such as CRL 2.4.0's `--once|${rollid}`: whoever clicks later is told that the button is no longer available. A try that fails doesn't use the button up.
+
+### Changed
+
+- `--whisperAll` takes `gm`, `caster` and `everyone` as well as true and false, and refuses any other word. It used to take one for false, so `--whisperAll|gm` showed the card to everyone.
+- An AoE that another Mod makes for a player (`--playerID`) whispers its messages to that player instead of posting them to everyone.
+- A `--resource` with a cost of 0 spends nothing and says nothing. It used to whisper that 0 was used.
+- An error while the results are rolled goes to whoever would have had the results.
+
+### Fixed
+
+- Another Mod's call with a `--playerID` that is blank or not a player's no longer posts "Cannot read properties of undefined" to everyone. The GM is whispered what is wrong, and so is the message about a missing `--selectedID` or `--playerID`.
+- **Damage reaches the D&D 2024 sheet when a token's bar is linked to it.** Apply, healing and Undo changed the bar but left the sheet's hit points as they were, unless **Damage through TokenMod** was on. With it on, the bar often went back to its old value. Roll20 still can't change the sheet of a character whose hit points have never been changed on it: change them there once.
+- **`--dc` adds up a sum.** `--dc|13+@{selected|intelligence_mod}` sends `13+4`, which was read as 13 without a word; it is now 17. Anything else that only starts with a number, such as `13*2`, is refused with a message instead of being cut short. Thanks to Jason H. for the report.
+- **A save rolled with `[[…]]` passes or fails by the roll on the card.** With `--saveFormula|[[1d20+5]]` the card showed the roll, but it counted as 0, so nearly every save failed, whatever the roll. Half damage, the markers and Evasion now follow it too. It is still rolled once for every target: use a named save or `<<…>>` to roll for each.
+- The README and the Help handout list the Pathfinder named saves, such as `pf1REF`, and the sheet each is for. They also say that `[[…]]` in `--saveFormula` is rolled once, so every target gets the same result.
+- The README and the Help handout explain the lost link of a chat button correctly. Roll20 drops the link when a colon comes before any `/`, `?` or `#` in the command, not whenever the command has `://`.
+
+## Try the New Features
+
+These settings cover the whole game. They are also on the Settings card and on the Mod's page:
+
+```
+!smartaoe set resultsTo gm
+!smartaoe set damageTo npcs
+!smartaoe set spellSlots on
+```
+
+To spend a level 3 slot with a single spell, select the caster and add `--slot`:
+
+```
+!smartaoe spell fireball --slot|3 --dc|15 --saveFormula|5eDEX --damageFormula1|[[8d6]] --damageType1|fire
+```
+
+An attack with several kinds of damage takes one formula and type for each:
+
+```
+!smartaoe --aoeType|circle, float --radius|20ft --dc|17 --saveFormula|5eDEX --damageFormula1|[[4d6]] --damageType1|fire --damageFormula2|[[4d6]] --damageType2|cold --damageFormula3|[[4d6]] --damageType3|lightning
+```
+
+With [Customizable Roll Listener](/projects/roll20-mods/customizable-roll-listener/) 2.4.0 or later, the player and the GM can both get a button for the same spell, and only the first click places the area. For the D&D 2024 sheet:
+
+```
+!crl new Fireball area --fields title=Fireball Damage --commands /w "${player}" [Place Fireball](!smartaoe spell fireball --selectedID|${characterid} --once|${rollid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${total} --damageType1|fire) \\ /w gm [Place Fireball](!smartaoe spell fireball --selectedID|${characterid} --once|${rollid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${total} --damageType1|fire)
+```
+
+If you upgrade by hand, replace the whole script and save it. The Help handout then updates itself.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v1.5.0; until then One-Click installs v1.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SmartAoE-v1.5.0/SmartAoE)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SmartAoE-v1.5.0/SmartAoE_v1.5.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SmartAoE-v1.5.0)
+
+SmartAoE requires the **libInline** mod, which the One-Click installer adds automatically.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**SmartAoE Project Page**](https://midniteshadow.online/projects/roll20-mods/smartaoe/)
+
+Thank you to David M. for creating SmartAoE. If you find it useful, you can support David's work on [Patreon](https://www.patreon.com/cw/djmoorehead).
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
