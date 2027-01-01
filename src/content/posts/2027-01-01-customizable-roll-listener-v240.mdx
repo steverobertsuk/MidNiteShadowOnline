@@ -1,0 +1,59 @@
+---
+title: 'Customizable Roll Listener v2.4.0'
+summary: 'Customizable Roll Listener v2.4.0 adds a dark style for the chat buttons your listeners post, and can hide the command behind a button from players.'
+date: 2027-01-01T17:04:00Z
+category: 'Customizable Roll Listener'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-customizablerolllistener-cover.jpg'
+heroAlt: 'Customizable Roll Listener mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Customizable Roll Listener v2.4.0 is about the chat buttons your listeners post. They can use CRL's dark style, and the GM can hide what a button does, so players can't read the damage total in its command.
+
+Thanks to Keith Curtis for the button style idea.
+
+## Change Log
+
+### Added
+
+- **Button style** (`!crl config buttonStyle crl`, or `--buttons crl` for one listener) draws buttons in CRL's dark style. Roll20's pink stays the default.
+- **Hide button commands** (`!crl config hideButtonCommands on`, or `--hide on` for one listener) keeps the command behind a button, and any damage total in it, out of the players' sight. It is off by default, and whispers to the GM are not changed.
+- A `${playerid}` placeholder: the ID of the player who rolled.
+- A `${rollid}` placeholder: a code that is new each time the listener triggers. SmartAoE 1.5.0 or later can use it (`--once|${rollid}`) to let only the first of several buttons place an effect.
+
+### Fixed
+
+- **A GM who rolls no longer gets the same button twice** from a listener that whispers it to both the player and the GM.
+
+## Try the New Features
+
+This listener for the D&D 2024 sheet answers a Fireball damage roll with a dark button that hides its command. It needs SmartAoE v1.4.0 or later:
+
+```
+!crl new Fireball area --fields title=Fireball Damage --buttons crl --hide on --commands /w "${player}" [Place Fireball](!smartaoe spell fireball --selectedID|${characterid} --playerID|${playerid} --dc|spell_save_dc --saveFormula|5eDEX --damageFormula1|${total} --damageType1|fire)
+```
+
+The button's label and the sheet's own damage roll still show. To keep the total secret, leave it out of the label and whisper the roll to the GM from the sheet.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.4.0; until then One-Click installs v2.2.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/CustomizableRollListener-v2.4.0/Customizable-Roll-Listener)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/CustomizableRollListener-v2.4.0/CRL_v2.4.0.zip).
+- [Release notes](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/CustomizableRollListener-v2.4.0)
+
+Customizable Roll Listener has no dependencies.
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Customizable Roll Listener Project Page**](https://midniteshadow.online/projects/roll20-mods/customizable-roll-listener/)
+
+Thank you to Scott C. for creating Customizable Roll Listener, and to The Aaron for keeping it going.
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
