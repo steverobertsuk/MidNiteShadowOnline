@@ -10,9 +10,12 @@ versions:
     version: 'v2.1.0'
     url: ''
   - label: 'GitHub'
-    version: 'v2.1.0'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/SwapTokenPositions/2.1.0'
-lastUpdated: 2026-06-14
+    version: 'v2.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SwapTokenPositions-v2.2.0/SwapTokenPositions'
+  - label: 'Direct Download'
+    version: 'v2.2.0'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SwapTokenPositions-v2.2.0/SwapTokenPositions_v2.2.0.zip'
+lastUpdated: 2027-01-02
 compatibility:
   - label: 'Jumpgate'
     url: 'https://pages.roll20.net/redesign'
@@ -26,11 +29,11 @@ credits:
     url: 'https://app.roll20.net/users/16506286/midniteshadow7'
 featuredLinks:
   - label: 'GitHub'
-    url: 'https://github.com/Roll20/roll20-api-scripts/tree/master/SwapTokenPositions'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/tree/SwapTokenPositions-v2.2.0/SwapTokenPositions'
   - label: 'Issues'
     url: 'https://github.com/users/steverobertsuk/projects/4/views/1'
   - label: 'Changelog'
-    url: 'https://github.com/Roll20/roll20-api-scripts/blob/master/SwapTokenPositions/CHANGELOG.md'
+    url: 'https://github.com/steverobertsuk/roll20-api-scripts/blob/SwapTokenPositions-v2.2.0/SwapTokenPositions/CHANGELOG.md'
   - label: 'Wiki'
     url: 'https://wiki.roll20.net/Script:SwapTokenPositions'
 links:
@@ -61,7 +64,7 @@ Whether used as a player ability, a monster power, a puzzle mechanic, or a Game 
   title="Swap Token Positions v2.1.0 for Roll20: Swap Two Tokens in One Command, with Effects (How-To)"
 />
 
-This four-and-a-half-minute video goes through every feature of Swap Token Positions v2.1.0: a basic swap, effects and presets, swapping by name, saved defaults, players, a swap macro, and resetting.
+This four-and-a-half-minute video goes through every feature of Swap Token Positions v2.1.0: a basic swap, effects and presets, swapping by name, saved defaults, players, a swap macro, and resetting. The menu, settings card, handouts and languages from version 2.2.0 aren't in the video, and the chat cards look different now.
 
 ---
 
@@ -98,6 +101,10 @@ The result is a movement system that can feel dramatically different depending o
 
 A teleportation spell can appear as an arcane portal, while a monster ability might manifest as smoke, fire, lightning, or shadow magic.
 
+### Hidden Swaps
+
+With the Transport preset, or with travel set to hidden, the tokens vanish and appear in their new places. They stay hidden for at least 1.2 seconds after they move, so that players do not see them slide across the map.
+
 ### Built-In Presets
 
 Several ready-to-use presets are included for common use cases:
@@ -108,9 +115,9 @@ Several ready-to-use presets are included for common use cases:
 - Fire
 - Magic
 - Transport
-- Instant
+- None, with no effects or waiting
 
-These presets allow Game Masters to quickly create distinctive visual styles without configuring individual effects.
+These presets allow Game Masters to quickly create distinctive visual styles without configuring individual effects. Each preset has a button in the menu, and the settings card can save one for every swap.
 
 ### Direct Token Targeting
 
@@ -124,6 +131,22 @@ This makes it particularly useful for:
 - Custom API integrations
 
 Game Masters can also control who has access to this functionality, allowing it to remain a GM-only tool or be shared with selected players.
+
+### Menu and Settings
+
+`!swap-tokens --menu` whispers buttons for a swap, an instant swap and every preset. For the GM, `!swap-tokens --settings` whispers a card with a button for every setting: the effects, the timings, hidden travel, who may swap by name or ID, the language, and whether to show a ready message when the game starts. All but the one for who may swap by name or ID are also on the Mod's page in the API Scripts screen.
+
+### Handouts
+
+The Mod writes two GM-only handouts in the Journal. **Help** has the full instructions, and **Command Deck** has buttons for every action.
+
+### Available in 24 Languages
+
+Menus, cards and handouts come in 24 languages. Choose one on the settings card, or click its code in the Help handout. Hebrew reads from right to left.
+
+### Puts Tokens Back
+
+If one of the tokens is deleted during a swap, the swap is cancelled and the other token goes back to where it started, on its own layer.
 
 ### Persistent Configuration
 
@@ -145,11 +168,28 @@ By combining movement with visual effects, the script helps transform a simple t
 
 ---
 
+## What's New in Version 2.2.0
+
+Every version 2.1.0 command still works, and your saved settings are kept:
+
+- **A menu and a settings card**, with buttons for every preset and setting.
+- **Help and Command Deck handouts** in the Journal.
+- **24 languages**, with Hebrew reading from right to left.
+- **No message at every start.** After one welcome card, the Mod says nothing at start-up unless you turn the ready message on.
+- **Hidden swaps stay hidden.** Players no longer see the tokens slide across. These swaps take about a second longer.
+- **A cancelled swap puts the other token back** where it started, on its own layer.
+- **The options on the Mod's page** in the API Scripts screen are used. They were never read.
+- **The `SwapTokens` macro** is visible to every player.
+
+Examples and the full list are in the [release post](/posts/swap-token-positions-v220/).
+
+---
+
 ## Development
 
 Swap Token Positions was developed and is actively maintained by MidNiteShadow7.
 
-The modern v2.x series introduced a complete internal redesign, adding a configurable animation pipeline, visual presets, persistent settings, enhanced validation, and support for direct token targeting while maintaining compatibility with earlier versions of the script.
+The modern v2.x series introduced a complete internal redesign, adding a configurable animation pipeline, visual presets, persistent settings, enhanced validation, and support for direct token targeting while maintaining compatibility with earlier versions of the script. Version 2.2.0 adds the menu, settings card, handouts and languages.
 
 The project continues to focus on reliability, ease of use, and creating visually satisfying movement effects for Roll20 campaigns.
 
