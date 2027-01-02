@@ -1,0 +1,99 @@
+---
+title: 'Swap Token Positions v2.2.0'
+summary: 'Swap Token Positions v2.2.0 adds a menu, a settings card, handouts and 24 languages, stops the message at every start, and keeps hidden swaps hidden from players.'
+date: 2027-01-02T17:00:00Z
+category: 'SwapTokenPositions'
+tags: ['Roll20 API Mod', 'Feature Release']
+hero: '../../assets/images/mods/mod-swaptokenpositions-cover.jpg'
+heroAlt: 'Swap Token Positions mod hero image'
+---
+
+import InfoNotice from '../../components/InfoNotice.astro';
+
+Swap Token Positions v2.2.0 puts everything on buttons. There is now a menu for swapping, a settings card for choosing how every swap looks, two handouts, and a choice of 24 languages. It also stops whispering "MOD READY" every time the game starts.
+
+Hidden swaps, such as the Transporter preset, now look the way they should. Players used to see the tokens come back in their old places and slide across. Now the tokens vanish and appear in their new places.
+
+Every v2.1.0 command still works, and your saved settings are kept.
+
+## Change Log
+
+### Added
+
+- **A menu** (`!swap-tokens --menu`) with buttons for a swap, an instant swap and every preset.
+- **A settings card** (`!swap-tokens --settings`) with a button for every setting, and `--set <setting> <value>` to change one by command.
+- **A "Use a preset" button**, and `--set preset <name>`, to save a preset for every swap. They never swap tokens, whatever is selected.
+- **Help and Command Deck handouts**, rebuilt at each start or with `--rebuild-handouts`.
+- **24 languages**, chosen in the settings, on the Mod's page in the API Scripts screen, or from the Help handout. Hebrew reads from right to left.
+- **A "Show the ready message at load" setting** (`showReadyMessage`), off unless you turn it on.
+- The Mod's icon on every chat card, and as the handouts' Journal icon.
+- A welcome card, shown once after installing or upgrading.
+
+### Changed
+
+- After its welcome card, the Mod says nothing at start-up unless you turn the ready message on. Version 2.1.0 whispered "MOD READY" at every start.
+- Chat cards use the same dark-slate colours as my other Mods, and short confirmations are a one-line box.
+- `--save` works without selecting tokens.
+
+### Fixed
+
+- **Players no longer see the tokens slide in a hidden swap**, such as the Transporter preset. Hidden tokens stay hidden for at least 1.2 seconds after they move, so these swaps take about a second longer. A longer wait you set is kept as it is.
+- **Hidden travel works on its own.** It was ignored when no effect or wait was set.
+- **When one token is deleted during a swap, the other goes back to where it started**, on its own layer. It used to stop part-way, or stay on the GM layer in a hidden swap.
+- **The options on the Mod's page in the API Scripts screen are used.** They were never read. A setting already changed in chat wins over them the first time.
+- A time that is not a number, or is below 0, is refused with a message.
+- The `SwapTokens` macro is visible to every player. It was visible only to the GM who made it.
+- Token and player names holding chat syntax, such as `[[1d6]]`, are shown as written.
+- The documentation says when `--swap-delay` waits: after travelling, before the swap.
+
+## Try the New Features
+
+Select two tokens on the same page and open the menu. The GM can open the settings card too:
+
+```
+!swap-tokens --menu
+!swap-tokens --settings
+```
+
+To use one preset for every swap, save it once. After that, `!swap-tokens` on its own uses it:
+
+```
+!swap-tokens --set preset transport
+```
+
+Any option you add to a swap replaces the saved one for that swap only:
+
+```
+!swap-tokens --preset portal --travel-time 3
+```
+
+To hide the tokens as they change places:
+
+```
+!swap-tokens --travel-mode invisible
+```
+
+To change the language, here to French:
+
+```
+!swap-tokens --set language fr
+```
+
+If you upgrade by hand, replace the whole script and save it. Don't run both versions.
+
+## Where to install the mod from?
+
+- Roll20 One-Click Installer (once Roll20 merges v2.2.0; until then One-Click installs v2.1.0).
+- [GitHub](https://github.com/steverobertsuk/roll20-api-scripts/tree/SwapTokenPositions-v2.2.0/SwapTokenPositions)
+- [Download and install manually via GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/download/SwapTokenPositions-v2.2.0/SwapTokenPositions_v2.2.0.zip).
+- [Release notes on GitHub](https://github.com/steverobertsuk/roll20-api-scripts/releases/tag/SwapTokenPositions-v2.2.0)
+
+You can learn more about the mod, explore the full feature set and access download links on the project page below:
+
+➡️ [**Swap Token Positions Project Page**](https://midniteshadow.online/projects/roll20-mods/swap-token-positions/)
+
+<InfoNotice>
+  The mod API is offered under the MIT License, and it allows users to freely use, copy, modify,
+  merge, publish, distribute, sublicense, and sell the software, provided the original copyright and
+  license notice are included.
+</InfoNotice>
